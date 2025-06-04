@@ -65,6 +65,8 @@ public class Cv : CvBase
     [XmlIgnore]
     public bool HasChanges => Value != NewValue;
 
+    [XmlIgnore] public bool HasValidValue { get; set; } = true;
+
     #region Overrides of Object
 
     public override string ToString()
