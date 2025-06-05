@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -25,6 +26,7 @@ public class CvGroup : CvBase
     public CvGroupTypeOptions Options { get; set; }
 
     [XmlIgnore]
+    [JsonIgnore]
     public string TypeShortName
     {
         get

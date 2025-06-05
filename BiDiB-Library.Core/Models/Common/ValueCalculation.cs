@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -20,6 +21,7 @@ public class ValueCalculation
     public int Digits { get; set; }
 
     [XmlAttribute("digits")]
+    [JsonIgnore]
     public string DigitsValue
     {
         get => Digits == 0 ? null : Digits.ToString();
