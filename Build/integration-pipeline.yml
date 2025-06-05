@@ -45,7 +45,7 @@ steps:
       solution: '$(solution)'
       platform: "$(buildPlatform)"
       configuration: "$(buildConfiguration)"
-      msbuildArgs: "/p:DeployOnBuild=true /p:DeployTarget=Package;CreatePackageOnPublish=true"
+      msbuildArgs: "/p:DeployOnBuild=true /p:DeployTarget=Package;CreatePackageOnPublish=true /p:BuildWithNetFrameworkHostedCompiler=true"
 
   - task: VSTest@2
     displayName: "Run UT & IT"
