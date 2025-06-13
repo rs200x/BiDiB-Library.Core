@@ -21,12 +21,12 @@ public class ValueCalculationItem
     [XmlAttribute("value")]
     public string Value { get; set; }
 
-    [XmlAttribute("number")]
-    public ushort Number { get; set; }
+    [XmlElement("number", IsNullable = true)]
+    public ushort? Number { get; set; }
 
-    [XmlAttribute("indexLow")]
-    public byte IndexLow { get; set; }
+    [XmlElement("indexLow", IsNullable = true)]
+    public byte? IndexLow { get; set; }
 
-    [XmlAttribute("indexHigh")]
-    public byte IndexHigh { get; set; }
+    [XmlElement("indexHigh", IsNullable = true)]
+    public byte? IndexHigh { get; set; }
 }
