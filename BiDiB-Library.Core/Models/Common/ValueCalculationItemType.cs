@@ -16,22 +16,17 @@ namespace org.bidib.Net.Core.Models.Common;
 public enum ValueCalculationItemType
 {
     [XmlEnum("self")]
-    //[EnumMember(Value = "self")]
     Self,
 
     [XmlEnum("operator")]
-    //[EnumMember(Value = "operator")]
     Operator,
 
     [XmlEnum("constant")]
-    //[EnumMember(Value = "constant")]
     Constant,
 
     [XmlEnum("cv")]
-    //[EnumMember(Value = "cv")]
     CvValue,
 
     [XmlEnum("bracket")]
-    //[EnumMember(Value = "bracket")]
     Bracket
 }
