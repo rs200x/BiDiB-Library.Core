@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Xml.Serialization;
 
 namespace org.bidib.Net.Core.Models.Common;
@@ -7,6 +8,7 @@ namespace org.bidib.Net.Core.Models.Common;
 /// Base class for CV objects
 /// </summary>
 [Serializable]
+[JsonConverter(typeof(CvBaseConverter))]
 public class CvBase : ModelBase
 {
     [XmlAttribute("id")]
