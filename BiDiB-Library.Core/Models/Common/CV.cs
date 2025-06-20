@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
+using org.bidib.Net.DecoderDB.Models.Firmware;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -20,6 +21,7 @@ public class Cv : CvBase
     [XmlElement("bitSelection", typeof(BitSelection))]
     [XmlElement("group", typeof(Group))]
     [XmlElement("partial", typeof(Partial))]
+    [JsonConverter(typeof(CvOptionItemConverter))]
     public object[] Items { get; set; }
 
     [XmlAttribute("number")]
