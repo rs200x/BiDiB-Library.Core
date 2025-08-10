@@ -15,7 +15,7 @@ public class BoosterMessageReceiver : IMessageReceiver
 {
     private readonly IBiDiBBoosterNodesManager boosterNodesManager;
 
-    private readonly Dictionary<BiDiBMessage, Action<BiDiBInputMessage>> messageHandlers = new();
+    private readonly Dictionary<BiDiBMessage, Action<BiDiBInputMessage>> messageHandlers = [];
 
     [ImportingConstructor]
     public BoosterMessageReceiver(IBiDiBBoosterNodesManager boosterNodesManager)
@@ -33,12 +33,11 @@ public class BoosterMessageReceiver : IMessageReceiver
 
     public void ProcessMessage(BiDiBInputMessage message)
     {
-        if (message == null || !messageHandlers.ContainsKey(message.MessageType))
+        if (message == null || !messageHandlers.TryGetValue(message.MessageType, out var handler))
         {
             return;
         }
 
-        var handler = messageHandlers[message.MessageType];
         handler(message);
     }
 

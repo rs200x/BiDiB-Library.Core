@@ -22,7 +22,7 @@ public class LocalLinkMessage : BiDiBOutputMessage
 
         if (LinkType == LocalLinkType.DESCRIPTOR_P_VERSION)
         {
-            data = data.Reverse().ToList();
+            data = [.. data.Reverse()];
         }
 
         if (LinkType == LocalLinkType.PAIRING_REQUEST)
@@ -31,7 +31,7 @@ public class LocalLinkMessage : BiDiBOutputMessage
         }
 
         parameters.AddRange(data);
-        Parameters = parameters.ToArray();
+        Parameters = [.. parameters];
     }
 
     public LocalLinkType LinkType { get; }

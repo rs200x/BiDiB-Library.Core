@@ -12,7 +12,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 public class FeedbackPort : ModelBase, IOccupanciesHost
 {
     private bool isFree;
-    private OccupancyInfo[] occupancies;
+    private OccupancyInfo[] occupancies = [];
     private ushort timeOccupied;
     private string name;
 
@@ -59,7 +59,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
 
     public OccupancyInfo GetOccupancy(ushort address)
     {
-        return Occupancies?.FirstOrDefault(x => x.Address == address);
+        return Array.Find(Occupancies, x => x.Address == address);
     }
 
     public ICollection<OccupancyInfo> GetOccupanciesByFilter(Func<OccupancyInfo, bool> filter)
@@ -70,7 +70,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     public virtual void AddOccupancy(OccupancyInfo occupancy)
     {
         if (occupancy == null) { return; }
-        var currentOccupancies = Occupancies?.ToList() ?? new List<OccupancyInfo>();
+        var currentOccupancies = Occupancies?.ToList() ?? [];
         currentOccupancies.Add(occupancy);
         Occupancies = currentOccupancies.ToArray();
         RaisePropertyChanged(() => IsOccupied);
@@ -79,7 +79,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     public void RemoveOccupancy(OccupancyInfo occupancy)
     {
         if (occupancy == null) { return; }
-        var currentOccupancies = Occupancies?.ToList() ?? new List<OccupancyInfo>();
+        var currentOccupancies = Occupancies?.ToList() ?? [];
         currentOccupancies.Remove(occupancy);
         Occupancies = currentOccupancies.ToArray();
         RaisePropertyChanged(() => IsOccupied);

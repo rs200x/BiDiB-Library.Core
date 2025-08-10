@@ -31,23 +31,24 @@ public class LocalLinkMessage : BiDiBInputMessage
             case LocalLinkType.DESCRIPTOR_P_VERSION:
             case LocalLinkType.NODE_UNAVAILABLE:
             {
-                Data = MessageParameters.Skip(1).ToArray();
+                Data = [.. MessageParameters.Skip(1)];
                 break;
             }
             case LocalLinkType.PAIRING_REQUEST:
             {
-                Data = MessageParameters.Skip(1).Take(7).ToArray();
-                RemoteId = MessageParameters.Skip(8).Take(7).ToArray();
-                Timeout = MessageParameters.Last();
+                Data = [.. MessageParameters.Skip(1).Take(7)];
+                RemoteId = [.. MessageParameters.Skip(8).Take(7)];
+                Timeout = MessageParameters[^1];
                 break;
             }
             case LocalLinkType.STATUS_UNPAIRED:
             case LocalLinkType.STATUS_PAIRED:
             {
-                Data = MessageParameters.Skip(1).Take(7).ToArray();
-                RemoteId = MessageParameters.Skip(8).ToArray();
+                Data = [.. MessageParameters.Skip(1).Take(7)];
+                RemoteId = [.. MessageParameters.Skip(8)];
                 break;
             }
+            case LocalLinkType.DESCRIPTOR_ROLE:
             case LocalLinkType.NODE_AVAILABLE:
             {
                 // no data

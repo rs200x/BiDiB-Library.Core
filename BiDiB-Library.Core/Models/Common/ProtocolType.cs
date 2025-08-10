@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Serialization;
+using System;
 using System.Xml.Serialization;
 
 // ReSharper disable InconsistentNaming
@@ -7,6 +10,7 @@ namespace org.bidib.Net.Core.Models.Common;
 
 [Serializable]
 [XmlType(Namespace = Namespaces.CommonTypesNamespaceUrl, TypeName = "ProtocolTypeType")]
+[JsonConverter(typeof(StringEnumConverter), converterParameters: typeof(CamelCaseNamingStrategy))]
 public enum ProtocolType
 {
     [XmlEnum("dcc")]

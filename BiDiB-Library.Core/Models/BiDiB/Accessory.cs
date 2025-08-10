@@ -20,6 +20,7 @@ public class Accessory : ModelBase
     private AccessoryExecutionState executionState;
     private byte activeAspect;
     private string name;
+    private byte? switchTime;
 
 
     [XmlArray("aspects")]
@@ -38,6 +39,13 @@ public class Accessory : ModelBase
 
     [XmlAttribute("startupState")]
     public int StartupState { get; set; }
+
+    [XmlIgnore]
+    public byte? SwitchTime
+    {
+        get => switchTime;
+        set => Set(()=>SwitchTime, ref switchTime, value);
+    }
 
     [XmlIgnore]
     public AccessoryExecutionState ExecutionState

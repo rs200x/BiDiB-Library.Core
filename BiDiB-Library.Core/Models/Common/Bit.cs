@@ -7,10 +7,12 @@ namespace org.bidib.Net.Core.Models.Common;
 [Serializable]
 [DebuggerStepThrough]
 [XmlType(Namespace = Namespaces.CommonTypesNamespaceUrl, TypeName = "BitType")]
-public class Bit
+public class Bit : ICvItem
 {
+    public CvItemType Type => CvItemType.Bit;
+    
     [XmlElement("description")]
-    public Description[] Description { get; set; }
+    public Description[] Descriptions { get; set; }
 
     [XmlAttribute("number")]
     public byte Number { get; set; }

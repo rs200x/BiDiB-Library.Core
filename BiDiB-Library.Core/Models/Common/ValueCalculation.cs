@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -20,10 +22,11 @@ public class ValueCalculation
     public int Digits { get; set; }
 
     [XmlAttribute("digits")]
+    [JsonIgnore]
     public string DigitsValue
     {
-        get => Digits == 0 ? null : Digits.ToString();
-        set => Digits = int.Parse(value);
+        get => Digits == 0 ? null : Digits.ToString(CultureInfo.CurrentCulture);
+        set => Digits = int.Parse(value, CultureInfo.CurrentCulture);
     }
 
     [XmlElement("item")]

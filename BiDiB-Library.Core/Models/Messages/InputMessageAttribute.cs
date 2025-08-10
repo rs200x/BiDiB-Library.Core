@@ -3,12 +3,7 @@
 namespace org.bidib.Net.Core.Models.Messages;
 
 [AttributeUsage(AttributeTargets.Class)]
-internal class InputMessageAttribute : Attribute
+internal class InputMessageAttribute(BiDiBMessage messageType) : Attribute
 {
-    public InputMessageAttribute(BiDiBMessage messageType)
-    {
-        MessageType = messageType;
-    }
-
-    public BiDiBMessage MessageType { get; set; }
+    internal BiDiBMessage MessageType { get; } = messageType;
 }

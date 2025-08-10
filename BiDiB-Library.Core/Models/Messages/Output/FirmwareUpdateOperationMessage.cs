@@ -1,41 +1,40 @@
 ﻿using System.Collections.Generic;
 using org.bidib.Net.Core.Enumerations;
-using org.bidib.Net.Core.Models.BiDiB;
 using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Models.Messages.Output;
 
 public class FirmwareUpdateOperationMessage : BiDiBOutputMessage
 {
-    public FirmwareUpdateOperationMessage(Node node, FirmwareUpdateOperation operation) : base(node.Address, BiDiBMessage.MSG_FW_UPDATE_OP)
+    public FirmwareUpdateOperationMessage(byte[] address, byte[] uniqueId, FirmwareUpdateOperation operation) : base(address, BiDiBMessage.MSG_FW_UPDATE_OP)
     {
         Operation = operation;
 
         if (operation == FirmwareUpdateOperation.BIDIB_MSG_FW_UPDATE_OP_ENTER)
         {
-            var parameters = new List<byte>(node.UniqueIdBytes);
+            var parameters = new List<byte>(uniqueId);
             parameters.Insert(0, (byte)operation);
-            Parameters = parameters.ToArray();
+            Parameters = [.. parameters];
         }
 
-        if (operation == FirmwareUpdateOperation.BIDIB_MSG_FW_UPDATE_OP_DONE || operation == FirmwareUpdateOperation.BIDIB_MSG_FW_UPDATE_OP_EXIT)
+        if (operation is FirmwareUpdateOperation.BIDIB_MSG_FW_UPDATE_OP_DONE or FirmwareUpdateOperation.BIDIB_MSG_FW_UPDATE_OP_EXIT)
         {
-            Parameters = new[] { (byte)operation };
+            Parameters = [(byte)operation];
         }
     }
 
-    public FirmwareUpdateOperationMessage(Node node, FirmwareUpdateOperation operation, byte destination) : base(node.Address, BiDiBMessage.MSG_FW_UPDATE_OP)
+    public FirmwareUpdateOperationMessage(byte[] address, FirmwareUpdateOperation operation, byte destination) : base(address, BiDiBMessage.MSG_FW_UPDATE_OP)
     {
         Operation = operation;
-        Parameters = new[] {(byte) operation, destination};
+        Parameters = [(byte) operation, destination];
     }
 
-    public FirmwareUpdateOperationMessage(Node node, FirmwareUpdateOperation operation, byte[] data) : base(node.Address, BiDiBMessage.MSG_FW_UPDATE_OP)
+    public FirmwareUpdateOperationMessage(byte[] address, FirmwareUpdateOperation operation, byte[] data) : base(address, BiDiBMessage.MSG_FW_UPDATE_OP)
     {
         Operation = operation;
         var parameters = new List<byte>(data);
         parameters.Insert(0, (byte)operation);
-        Parameters = parameters.ToArray();
+        Parameters = [.. parameters];
     }
 
     public FirmwareUpdateOperation Operation { get; }

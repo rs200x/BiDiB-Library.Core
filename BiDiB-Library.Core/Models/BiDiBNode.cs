@@ -114,7 +114,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
     public Dictionary<ushort, OccupancyInfo> GlobalOccupancies { get; } = [];
 
     /// <summary>
-    /// Determines if node is running in simple boot loader mode
+    /// Determines if node is running in simple bootloader mode
     /// </summary>
     public bool BootLoaderActive { get; set; }
 
@@ -377,15 +377,16 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
                 accessory.ActiveAspect = accessoryState.Aspect;
             }
 
-            var accessoryPara = SendMessage<AccessoryParaMessage>(new AccessoryParaGetMessage(Address, i, AccessoryParameter.ACCESSORY_PARA_STARTUP));
-            if (accessoryPara != null)
-            {
-                accessory.StartupState = accessoryPara.Data?[0] ?? 255;
-            }
             accessories.Add(accessory);
         }
 
-        Accessories = accessories.ToArray();
+        Accessories = [.. accessories];
+
+        foreach (var accessory in Accessories.Select(a => a.Number))
+        {
+            MessageProcessor.SendMessage(new AccessoryParaGetMessage(Address, accessory, AccessoryParameter.ACCESSORY_PARA_STARTUP));
+            MessageProcessor.SendMessage<AccessoryParaMessage>(new AccessoryParaGetMessage(Address, accessory, AccessoryParameter.ACCESSORY_SWITCH_TIME));
+        }
     }
 
 

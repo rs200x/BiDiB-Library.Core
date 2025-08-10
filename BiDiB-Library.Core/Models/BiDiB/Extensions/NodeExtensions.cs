@@ -72,7 +72,7 @@ public static class NodeExtensions
 
     public static byte[] GetUniqueIdBytesWithoutClass(this Node node)
     {
-        if (node == null) { return Array.Empty<byte>(); }
+        if (node == null) { return []; }
 
         var shortId = new byte[7];
         Array.Copy(node.UniqueIdBytes, 2, shortId, 2, 5);
@@ -111,11 +111,11 @@ public static class NodeExtensions
             }
             else
             {
-                sb.Append("0");
+                sb.Append('0');
             }
             if (index < 3)
             {
-                sb.Append(".");
+                sb.Append('.');
             }
         }
         return sb.ToString();

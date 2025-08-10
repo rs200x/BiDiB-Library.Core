@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -19,6 +20,7 @@ public class Cv : CvBase
     [XmlElement("bitSelection", typeof(BitSelection))]
     [XmlElement("group", typeof(Group))]
     [XmlElement("partial", typeof(Partial))]
+    [JsonConverter(typeof(CvOptionItemConverter))]
     public object[] Items { get; set; }
 
     [XmlAttribute("number")]
@@ -43,6 +45,7 @@ public class Cv : CvBase
     public bool IsCustom { get; set; }
 
     [XmlIgnore]
+    [JsonIgnore]
     public byte Value
     {
         get => value;
@@ -50,6 +53,7 @@ public class Cv : CvBase
     }
 
     [XmlIgnore]
+    [JsonIgnore]
     public byte NewValue
     {
         get => newValue;
@@ -57,13 +61,20 @@ public class Cv : CvBase
     }
 
     [XmlIgnore]
+    [JsonIgnore]
     public string FullNumber => $"{Number}.{IndexHigh}.{IndexLow}";
 
     [XmlIgnore]
+    [JsonIgnore]
     public Description[] GroupDescriptions { get; set; }
 
     [XmlIgnore]
+    [JsonIgnore]
     public bool HasChanges => Value != NewValue;
+
+    [XmlIgnore]
+    [JsonIgnore]
+    public bool HasValidValue { get; set; } = true;
 
     #region Overrides of Object
 

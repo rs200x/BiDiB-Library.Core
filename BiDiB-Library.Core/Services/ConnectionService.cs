@@ -16,32 +16,24 @@ namespace org.bidib.Net.Core.Services;
 
 [Export(typeof(IConnectionService))]
 [PartCreationPolicy(CreationPolicy.Shared)]
-internal sealed class ConnectionService : IConnectionService
+[method: ImportingConstructor]
+internal sealed class ConnectionService(
+    [ImportMany] IEnumerable<IConnectionControllerFactory> connectionControllerFactories,
+    ILoggerFactory loggerFactory)
+    : IConnectionService
 {
-    private readonly ILogger<ConnectionService> logger;
+    private readonly ILogger<ConnectionService> logger = loggerFactory.CreateLogger<ConnectionService>();
     private IConnectionController activeConnectionController;
-    private readonly IEnumerable<IConnectionControllerFactory> connectionControllerFactories;
-
-    [ImportingConstructor]
-    public ConnectionService(
-        [ImportMany]IEnumerable<IConnectionControllerFactory> connectionControllerFactories, 
-        ILoggerFactory loggerFactory)
-    {
-        logger = loggerFactory.CreateLogger<ConnectionService>();
-        this.connectionControllerFactories = connectionControllerFactories;
-    }
 
     public void ConfigureConnection(IConnectionConfig connectionConfig)
     {
-        logger.LogDebug($"initialize with {connectionConfig.ConnectionType}");
+        logger.LogDebug("initialize with {ConnectionConfigConnectionType}", connectionConfig.ConnectionType);
         MessageSecurity = true;
 
-        var controllerFactory = connectionControllerFactories.FirstOrDefault(x => x.ConnectionType == connectionConfig.ConnectionType);
-        if (controllerFactory == null)
-        {
-            throw new InvalidOperationException($"There is no factory provided for connection type {connectionConfig.ConnectionType}");
-        }
-
+        var controllerFactory =
+            connectionControllerFactories.FirstOrDefault(x => x.ConnectionType == connectionConfig.ConnectionType) ??
+            throw new InvalidOperationException(
+                $"There is no factory provided for connection type {connectionConfig.ConnectionType}");
         activeConnectionController = controllerFactory.GetController(connectionConfig);
         if (activeConnectionController == null)
         {

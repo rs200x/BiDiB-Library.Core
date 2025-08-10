@@ -17,19 +17,11 @@ namespace org.bidib.Net.Core.Services;
 /// </summary>
 [Export(typeof(IBiDiBBoosterNodesManager))]
 [PartCreationPolicy(CreationPolicy.Shared)]
-public class BiDiBBoosterNodesManager : IBiDiBBoosterNodesManager
+[method: ImportingConstructor]
+public class BiDiBBoosterNodesManager(ILoggerFactory loggerFactory) : IBiDiBBoosterNodesManager
 {
-    private readonly ILogger<BiDiBBoosterNodesManager> logger;
-    private readonly IList<BiDiBBoosterNode> boosters;
-    private readonly ILoggerFactory loggerFactory;
-
-    [ImportingConstructor]
-    public BiDiBBoosterNodesManager(ILoggerFactory loggerFactory)
-    {
-        logger = loggerFactory.CreateLogger<BiDiBBoosterNodesManager>();
-        boosters = new List<BiDiBBoosterNode>();
-        this.loggerFactory = loggerFactory;
-    }
+    private readonly ILogger<BiDiBBoosterNodesManager> logger = loggerFactory.CreateLogger<BiDiBBoosterNodesManager>();
+    private readonly IList<BiDiBBoosterNode> boosters = [];
 
     public IEnumerable<BiDiBBoosterNode> Boosters => boosters;
     public Action<BiDiBBoosterNode> BoosterAdded { get; set; }
@@ -46,7 +38,7 @@ public class BiDiBBoosterNodesManager : IBiDiBBoosterNodesManager
 
         if (boosters.Any(x => x.Node.UniqueId == node.UniqueId))
         {
-            logger.LogWarning($"Booster item with Id '{node.UniqueId} already exists");
+            logger.LogWarning("Booster item with Id '{NodeUniqueId} already exists", node.UniqueId);
             return;
         }
 

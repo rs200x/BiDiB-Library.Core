@@ -105,7 +105,7 @@ public class IoService(ILogger<IoService> logger) : IIoService
     /// <inheritdoc />
     public string[] GetFiles(string directoryPath, string filter)
     {
-        return !DirectoryExists(directoryPath) ? Array.Empty<string>() : Directory.GetFiles(directoryPath, filter);
+        return !DirectoryExists(directoryPath) ? [] : Directory.GetFiles(directoryPath, filter);
     }
 
     /// <inheritdoc />
@@ -235,7 +235,7 @@ public class IoService(ILogger<IoService> logger) : IIoService
         }
 
         var dataStream = entry.Open();
-        MemoryStream readerStream = new MemoryStream();
+        var readerStream = new MemoryStream();
         dataStream.CopyTo(readerStream);
         readerStream.Position = 0;
 
@@ -289,7 +289,7 @@ public class IoService(ILogger<IoService> logger) : IIoService
 
         entry = archive.CreateEntry(fileName);
 
-        using StreamWriter writer = new StreamWriter(entry.Open());
+        using var writer = new StreamWriter(entry.Open());
         writer.Write(fileContent);
     }
 

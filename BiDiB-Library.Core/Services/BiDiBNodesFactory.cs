@@ -14,20 +14,12 @@ namespace org.bidib.Net.Core.Services;
 
 [Export(typeof(IBiDiBNodesFactory))]
 [PartCreationPolicy(CreationPolicy.Shared)]
-public class BiDiBNodesFactory : IBiDiBNodesFactory
+[method: ImportingConstructor]
+public class BiDiBNodesFactory(ILoggerFactory loggerFactory) : IBiDiBNodesFactory
 {
-    private readonly ConcurrentDictionary<int, BiDiBNode> nodes;
-    private static readonly byte[] RootAddress = { 0 };
-    private readonly ILogger<BiDiBNodesFactory> logger;
-    private readonly ILoggerFactory loggerFactory;
-
-    [ImportingConstructor]
-    public BiDiBNodesFactory(ILoggerFactory loggerFactory)
-    {
-        logger = loggerFactory.CreateLogger<BiDiBNodesFactory>();
-        nodes = new ConcurrentDictionary<int, BiDiBNode>();
-        this.loggerFactory = loggerFactory;
-    }
+    private readonly ConcurrentDictionary<int, BiDiBNode> nodes = new();
+    private static readonly byte[] RootAddress = [0];
+    private readonly ILogger<BiDiBNodesFactory> logger = loggerFactory.CreateLogger<BiDiBNodesFactory>();
 
     public IBiDiBMessageProcessor MessageProcessor { get; set; }
 
@@ -52,7 +44,7 @@ public class BiDiBNodesFactory : IBiDiBNodesFactory
             return node;
         }
 
-        logger.LogWarning($"node with address {NodeExtensions.GetFullAddressString(address)} could not be added");
+        logger.LogWarning("node with address {GetFullAddressString} could not be added", NodeExtensions.GetFullAddressString(address));
         return null;
     }
 
@@ -112,7 +104,7 @@ public class BiDiBNodesFactory : IBiDiBNodesFactory
     {
         var node = GetNodeByShortId(uniqueId);
 
-        return node != null ? node.Address : new byte[] { 0 };
+        return node != null ? node.Address : [0];
     }
 
     private void RemoveNode(int nodeAddressValue)
@@ -123,7 +115,7 @@ public class BiDiBNodesFactory : IBiDiBNodesFactory
         }
         else
         {
-            logger.LogWarning($"node with address {nodeAddressValue} could not be removed");
+            logger.LogWarning("node with address {NodeAddressValue} could not be removed", nodeAddressValue);
         }
     }
 }

@@ -7,10 +7,12 @@ namespace org.bidib.Net.Core.Models.Common;
 [Serializable]
 [DebuggerStepThrough]
 [XmlType(Namespace = Namespaces.CommonTypesNamespaceUrl, TypeName = "GroupType")]
-public class Group
+public class Group : ICvItem
 {
+    public CvItemType Type => CvItemType.Group;
+    
     [XmlElement("description")]
-    public Description[] Description { get; set; }
+    public Description[] Descriptions { get; set; }
 
     [XmlElement("option")]
     public Option[] Options { get; set; }
