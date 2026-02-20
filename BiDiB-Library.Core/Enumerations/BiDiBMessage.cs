@@ -50,7 +50,8 @@ public enum BiDiBMessage : byte
     MSG_BM_MIRROR_FREE = 35,        // 1:mnum
     MSG_BM_ADDR_GET_RANGE = 36,        // 1:start, 2:end
     MSG_BM_GET_CONFIDENCE = 37,        // -
-    MSG_BM_MIRROR_POSITION = 38,        // experimental
+    MSG_BM_MIRROR_POSITION = 38,        // 1:addr_l, 2:addr_h, 3:type, 4:location_id_l, 5:location_id_h
+
 
     //-- booster messages
     MSG_BOOST_OFF = 48,    //*// 1:bc or node
@@ -62,6 +63,7 @@ public enum BiDiBMessage : byte
     MSG_ACCESSORY_GET = 57,       // 1:anum
     MSG_ACCESSORY_PARA_SET = 58,       // 1:anum, 2:para_num, 3..n: data
     MSG_ACCESSORY_PARA_GET = 59,       // 1:anum, 2:para_num
+    MSG_ACCESSORY_GETALL = 60,
 
     //-- switch/light/servo control messages
     MSG_LC_PORT_QUERY_ALL = 63,     // 1:selL, 2:selH, [3:startL, 4:startH, 5:endL, 6:endH]
@@ -109,6 +111,7 @@ public enum BiDiBMessage : byte
     MSG_LOCAL_ACCESSORY = 115,  //*// 1:status flag, 2,3: DCC-accessory addr
     MSG_LOCAL_SYNC = 116,     // 1:time_l, 2:time_h
 
+    MSG_LOCAL_BIDIB_DOWN = 124,
     MSG_LOCAL_EMITTER = 127,
 
     //===============================================================================
@@ -156,7 +159,7 @@ public enum BiDiBMessage : byte
     MSG_BM_XPOM = 168,        // 1:decvid, 2..5:decuid, 6:offset, 7:idxl, 8:idxh, 9..12:data
     MSG_BM_CONFIDENCE = 169,        // 1:void, 2:freeze, 3:signal
     MSG_BM_DYN_STATE = 170,        // 1:mnum, 2:addr_l, 3:addr_h, 4:dyn_num, 5:value (from loco),
-    MSG_BM_RCPLUS = 171,        // 1:mnum, 2:opcode, [3..n:parameter]
+    MSG_BM_DCCA = 171,        // 1:mnum, 2:opcode, [3..n:parameter]
     MSG_BM_POSITION = 172,       // 1:type, 2,3:addr_l, addr_h, 4,5:locid_l, locid_h, 6 locid_type (experimental)
 
     //-- booster messages
@@ -211,8 +214,9 @@ public enum BiDiBMessage : byte
     //-- local message     // only locally used
     MSG_LOCAL_LOGON = 240,
     MSG_LOCAL_PONG = 241,    // only locally used
-    MSG_LOCAL_LOGOFF = 242,
-    MSG_LOCAL_ANNOUNCE = 243,
+    MSG_LOCAL_LOGOFF = 242, // 1..7:unique_id
+    MSG_LOCAL_ANNOUNCE = 243, //*// 1:opcode, 2..n:parameter
+    MSG_LOCAL_BIDIB_UP = 252, // 0xFC; serial mode wrapper, used for local queries
 
     //-- special local messages
     MSG_LOCAL_PROTOCOL_SIGNATURE = 254,

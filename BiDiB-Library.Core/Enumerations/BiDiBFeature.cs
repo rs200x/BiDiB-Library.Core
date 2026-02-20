@@ -44,7 +44,7 @@ public enum BiDiBFeature : byte
 
     //-- bidi detection & occupacy
     FEATURE_BM_DYN_STATE_INTERVAL = 28,   // transmit interval of MSG_BM_DYN_STATE (unit 100ms)
-    FEATURE_BM_RCPLUS_AVAILABLE = 29,   // 1: RailcomPlus messages available
+    FEATURE_BM_EXT_AVAILABLE = 29,   // Bit 0: RCPLUS available; Bit 2: DCCA available.
     FEATURE_BM_TIMESTAMP_ON = 30,   // 1: OCC will be sent with timestamp
     FEATURE_BM_POSITION_ON = 31,   // position messages enabled
     FEATURE_BM_POSITION_SECACK = 32,   // secure position ack interval (unit: 10ms), 0: none
@@ -81,17 +81,19 @@ public enum BiDiBFeature : byte
     FEATURE_GEN_WATCHDOG = 101,   // 0: no watchdog, 1: permanent update of MSG_CS_SET_STATE required, unit 100ms
     FEATURE_GEN_DRIVE_ACK = 102,   // not used
     FEATURE_GEN_SWITCH_ACK = 103,   // not used
-    FEATURE_GEN_LOK_DB_SIZE = 104,   
-    FEATURE_GEN_LOK_DB_STRING = 105,   
+    FEATURE_GEN_LOK_DB_SIZE = 104,
+    FEATURE_GEN_LOK_DB_STRING = 105,
     FEATURE_GEN_POM_REPEAT = 106,   // supported service modes
     FEATURE_GEN_DRIVE_BUS = 107,   // 1: this node drive the dcc bus.
     FEATURE_GEN_LOK_LOST_DETECT = 108,   // 1: command station announces lost loco
     FEATURE_GEN_NOTIFY_DRIVE_MANUAL = 109,   // 1: dcc gen reports manual operation
     FEATURE_GEN_START_STATE = 110,   // 1: power up state, 0=off, 1=on
-    FEATURE_GEN_EXT_AVAILABLE = 111,   // 1: supports rcplus messages
+    FEATURE_GEN_EXT_AVAILABLE = 111,   // 0 - RCPLUS, 1 - M4, 2 - DCCA, 3 - SDF, F68, analog, 4 - MM, 7 - MSG_CS_QUERY, other: reserved
     FEATURE_CELL_NUMBER = 112,  // (logical) reference mark of generator (0=single system, 1..n:'area mark')
     FEATURE_RF_CHANNEL = 113,  // used rf channel, 0..83 channel assignment in 2.4 GHz band
+    FEATURE_GEN_EXT_ENABLED = 114, //0 - RCPLUS, 1 - M4, 2 - DCCA, other: reserved
 
+    FEATURE_STRING_NAMESPACES_AVAILABLE = 250, // bitfield, bit index corresponds to namespace
     FEATURE_STRING_DEBUG = 251,  // use namespace 1 for debug strings, 0:n.a./silent (default); 1=mode 1
     FEATURE_STRING_SIZE = 252,   // length of user strings, 0:n.a (default); allowed 8..24
     FEATURE_RELEVANT_PID_BITS = 253,   // how many bits of 'vendor32' are relevant for PID (default 16, LSB aligned)

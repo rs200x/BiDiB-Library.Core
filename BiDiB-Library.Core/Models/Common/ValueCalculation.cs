@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
+using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -16,7 +17,28 @@ namespace org.bidib.Net.Core.Models.Common;
 public class ValueCalculation
 {
     [XmlAttribute("unit")]
-    public UnitType Unit { get; set; }
+    [JsonIgnore]
+    public string UnitString
+    {
+        get => Unit?.ToString() ?? "-";
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                Unit = null;
+                return;
+            }
+
+            Unit = XmlObjectUtils.GetEnumValue(value, UnitType.Unknown);
+        }
+    }
+
+    [XmlIgnore]
+    public UnitType? Unit
+    {
+        get;
+        set;
+    }
 
     [XmlIgnore]
     public int Digits { get; set; }

@@ -127,4 +127,15 @@ public static class ByteUtils
 
         return messages;
     }
+
+    public static byte[] Reversed(this byte[] bytes)
+    {
+        if (bytes == null)
+        {
+            return [];
+        }
+        var reversedBytes = bytes.ToArray();
+        Array.Reverse(reversedBytes);
+        return reversedBytes;
+    }
 }

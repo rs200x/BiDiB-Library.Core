@@ -1,6 +1,8 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -22,10 +24,14 @@ public class Condition
     public string Cv { get; set; }
 
     [XmlAttribute("indexHigh")]
-    public byte IndexHigh { get; set; }
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(0)]
+    public int IndexHigh { get; set; }
 
     [XmlAttribute("indexLow")]
-    public byte IndexLow { get; set; }
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(0)]
+    public int IndexLow { get; set; }
 
     [XmlAttribute("selection")]
     public string Selection { get; set; }

@@ -790,4 +790,67 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         message.MacroNumber.Should().Be(1);
         message.MacroParameter.Should().Be(MacroParameter.MACRO_PARA_START_CLK);
     }
+
+    [TestMethod]
+    public void CreateInputMessage_ShouldReturnResponseCommandStationDriveStateMessage()
+    {
+        // Arrange
+        //var bytes = GetBytes("0D-00-2C-EA-41-0D-00-03-01-A7-80-00-72-85");
+        var bytes = GetBytes("0E-01-00-65-EA-81-03-00-03-3F-B3-15-00-04-40");
+
+        // Act
+        var inputMessage = Target.CreateInputMessage(bytes);
+        var message = inputMessage as CommandStationDriveStateMessage;
+
+        // Assert
+        Assert.IsNotNull(message);
+        message.Address.GetArrayValue().Should().Be(1);
+        message.DecoderAddress.Should().Be(3);
+        message.SpeedStep.Should().Be(3);
+        message.Speed.Should().Be(51);
+        message.Direction.Should().Be(DecoderDirection.ForwardDirection);
+        message.FState04.Should().Be(0x15);
+        message.FState512.Should().Be(0x00);
+        message.FState1320.Should().Be(0x04);
+        message.FState2128.Should().Be(0x40);
+    }
+
+    [TestMethod]
+    public void CreateInputMessage_ShouldReturnResponseCommandStationDriveManualMessage()
+    {
+        // Arrange
+        var bytes = GetBytes("0D-01-00-7B-E5-5A-00-03-3F-C3-11-00-10-40");
+
+        // Act
+        var inputMessage = Target.CreateInputMessage(bytes);
+        var message = inputMessage as CommandStationDriveManualMessage;
+
+        // Assert
+        Assert.IsNotNull(message);
+        message.Address.GetArrayValue().Should().Be(1);
+        message.DecoderAddress.Should().Be(90);
+        message.SpeedStep.Should().Be(3);
+        message.Speed.Should().Be(67);
+        message.Direction.Should().Be(DecoderDirection.ForwardDirection);
+        message.FState04.Should().Be(0x11);
+        message.FState512.Should().Be(0x00);
+        message.FState1320.Should().Be(0x10);
+        message.FState2128.Should().Be(0x40);
+    }
+    
+    [TestMethod]
+    public void CreateInputMessage_ShouldReturnResponseFeedbackCurrentMessage()
+    {
+        // Arrange
+        var bytes = GetBytes("09-08-06-00-00-A7-03-FE-FB-0C");
+
+        // Act
+        var inputMessage = Target.CreateInputMessage(bytes);
+        var message = inputMessage as FeedbackCurrentMessage;
+
+        // Assert
+        Assert.IsNotNull(message);
+        message.FeedbackNumber.Should().Be(3);
+        message.Value.Should().Be(-2);
+    }
 }

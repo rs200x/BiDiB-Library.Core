@@ -89,7 +89,7 @@ public class LocalLinkMessage : BiDiBInputMessage
             }
             case LocalLinkType.DESCRIPTOR_P_VERSION:
             {
-                dataString = $"V: {string.Join(".", Data.Reverse().Select(x => x.ToString(CultureInfo.CurrentCulture)))}";
+                dataString = $"V: {string.Join(".", Data.Reversed().Select(x => x.ToString(CultureInfo.CurrentCulture)))}";
                 break;
             }
             case LocalLinkType.PAIRING_REQUEST:

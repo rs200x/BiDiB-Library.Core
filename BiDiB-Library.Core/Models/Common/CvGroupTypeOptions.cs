@@ -14,6 +14,8 @@ namespace org.bidib.Net.Core.Models.Common;
 [JsonConverter(typeof(StringEnumConverter), converterParameters: typeof(CamelCaseNamingStrategy))]
 public enum CvGroupTypeOptions
 {
+    Unknown,
+
     [XmlEnum("bitList")]
     BitList,
 

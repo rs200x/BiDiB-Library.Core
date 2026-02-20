@@ -67,7 +67,7 @@ steps:
       failBuildOnCodeIssues: false
       additionalArguments: '--properties:Configuration=$(buildConfiguration)'
 
-  - task: BuildQualityChecks@9
+  - task: BuildQualityChecks@10
     inputs:
       checkWarnings: true
       warningFailOption: "build"

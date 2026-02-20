@@ -1,6 +1,8 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -21,12 +23,18 @@ public class ValueCalculationItem
     [XmlAttribute("value")]
     public string Value { get; set; }
 
-    [XmlElement("number", IsNullable = true)]
-    public ushort? Number { get; set; }
+    [XmlAttribute("number")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue((ushort)0)]
+    public ushort Number { get; set; }
 
-    [XmlElement("indexLow", IsNullable = true)]
-    public byte? IndexLow { get; set; }
+    [XmlAttribute("indexLow")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(0)]
+    public int IndexLow { get; set; }
 
-    [XmlElement("indexHigh", IsNullable = true)]
-    public byte? IndexHigh { get; set; }
+    [XmlAttribute("indexHigh")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(0)]
+    public int IndexHigh { get; set; }
 }

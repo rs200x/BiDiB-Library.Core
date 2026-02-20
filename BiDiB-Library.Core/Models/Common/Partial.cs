@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Xml.Serialization;
 
@@ -12,6 +14,8 @@ namespace org.bidib.Net.Core.Models.Common;
 [XmlType(Namespace = Namespaces.CommonTypesNamespaceUrl, TypeName = "PartialType")]
 public class Partial : ICvItem
 {
+    [JsonProperty("type")]
+    [XmlIgnore]
     public CvItemType Type => CvItemType.Partial;
     
     [XmlElement("valueCalculation")]
@@ -27,11 +31,17 @@ public class Partial : ICvItem
     public string PossibleValues { get; set; }
 
     [XmlAttribute("reset")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(false)]
     public bool Reset { get; set; }
 
     [XmlAttribute("disableOther")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(false)]
     public bool DisableOther { get; set; }
 
     [XmlAttribute("multiply")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue((byte)0)]
     public byte Multiply { get; set; }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using org.bidib.Net.Core.Models.Common;
@@ -168,8 +169,8 @@ public class CvOptionItemConverterTests : TestClass<CvOptionItemConverter>
         var serializer = new JsonSerializer();
 
         // Act & Assert
-        Assert.ThrowsException<NotSupportedException>(() =>
-            Target.WriteJson(writer, Array.Empty<object>(), serializer));
+        var action = () => Target.WriteJson(writer, Array.Empty<object>(), serializer);
+        action.Should().Throw<NotSupportedException>();
     }
 
     [TestMethod]

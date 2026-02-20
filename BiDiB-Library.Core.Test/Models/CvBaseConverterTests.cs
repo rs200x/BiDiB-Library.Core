@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using org.bidib.Net.Core.Models.Common;
@@ -60,7 +61,7 @@ public class CvBaseConverterTests : TestClass<CvBaseConverter>
         var result = Target.ReadJson(reader, typeof(CvBase), null, serializer);
 
         // Assert
-        Assert.IsInstanceOfType(result, typeof(CvGroup));
+        result.Should().BeOfType<CvGroup>();
     }
 
     [TestMethod]
@@ -71,8 +72,8 @@ public class CvBaseConverterTests : TestClass<CvBaseConverter>
         var serializer = new JsonSerializer();
 
         // Act & Assert
-        Assert.ThrowsException<NotSupportedException>(() =>
-            Target.WriteJson(writer, new Cv(), serializer));
+        var action = () => Target.WriteJson(writer, new Cv(), serializer);
+        action.Should().Throw<NotSupportedException>();
     }
 
     [TestMethod]
@@ -82,13 +83,13 @@ public class CvBaseConverterTests : TestClass<CvBaseConverter>
         var result = Target.CanConvert(typeof(CvBase));
 
         // Assert
-        Assert.IsTrue(result);
+        result.Should().BeTrue();
     }
 
     [TestMethod]
     public void CanWrite_ReturnsFalse()
     {
         // Act & Assert
-        Assert.IsFalse(Target.CanWrite);
+        Target.CanWrite.Should().BeFalse();
     }
 }

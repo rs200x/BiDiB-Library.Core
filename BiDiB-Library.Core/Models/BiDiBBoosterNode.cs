@@ -14,7 +14,6 @@ public sealed class BiDiBBoosterNode : ModelBase, IDisposable
 {
     private readonly ILogger<BiDiBBoosterNode> logger;
     private CommandStationState dccState;
-    private WatchdogState watchdogState;
     private int temp;
     private double voltage;
     private int current;
@@ -53,8 +52,8 @@ public sealed class BiDiBBoosterNode : ModelBase, IDisposable
 
     public WatchdogState WatchdogState
     {
-        get => watchdogState;
-        set { Set(() => WatchdogState, ref watchdogState, value); }
+        get;
+        set { Set(() => WatchdogState, ref field, value); }
     }
 
     public BoosterState BoosterState

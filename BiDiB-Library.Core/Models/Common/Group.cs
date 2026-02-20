@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Diagnostics;
 using System.Xml.Serialization;
 
@@ -9,6 +10,8 @@ namespace org.bidib.Net.Core.Models.Common;
 [XmlType(Namespace = Namespaces.CommonTypesNamespaceUrl, TypeName = "GroupType")]
 public class Group : ICvItem
 {
+    [JsonProperty("type")]
+    [XmlIgnore]
     public CvItemType Type => CvItemType.Group;
     
     [XmlElement("description")]

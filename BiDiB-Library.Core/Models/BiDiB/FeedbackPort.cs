@@ -59,7 +59,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
 
     public OccupancyInfo GetOccupancy(ushort address)
     {
-        return Array.Find(Occupancies, x => x.Address == address);
+        return Occupancies != null ? Array.Find(Occupancies, x => x.Address == address) : null;
     }
 
     public ICollection<OccupancyInfo> GetOccupanciesByFilter(Func<OccupancyInfo, bool> filter)

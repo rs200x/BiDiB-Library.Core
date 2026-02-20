@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
@@ -30,18 +31,26 @@ public class Cv : CvBase
     public CvType Type{ get; set; }
 
     [XmlAttribute("indexHigh")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue((byte)0)]
     public byte IndexHigh { get; set; }
 
     [XmlAttribute("indexLow")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue((byte)0)]
     public byte IndexLow { get; set; }
 
     [XmlAttribute("initialRead")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(false)]
     public bool InitialRead { get; set; }
         
     [XmlElement("image")]
     public Image[] Images { get; set; }
 
     [XmlAttribute("isCustom")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(false)]
     public bool IsCustom { get; set; }
 
     [XmlIgnore]

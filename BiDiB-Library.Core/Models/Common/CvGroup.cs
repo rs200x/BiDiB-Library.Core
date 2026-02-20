@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
+using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Models.Common;
 
@@ -23,7 +24,23 @@ public class CvGroup : CvBase
     public string StringEncoding { get; set; }
 
     [XmlAttribute("options")]
-    public CvGroupTypeOptions Options { get; set; }
+    [JsonIgnore]
+    public string OptionsString
+    {
+        get => Options.ToString();
+        set {
+            if (string.IsNullOrEmpty(value))
+            {
+                Options = null;
+                return;
+            }
+
+            Options = XmlObjectUtils.GetEnumValue(value, CvGroupTypeOptions.Unknown);
+        }
+    }
+
+    [XmlIgnore]
+    public CvGroupTypeOptions? Options { get; set; }
 
     [XmlIgnore]
     [JsonIgnore]

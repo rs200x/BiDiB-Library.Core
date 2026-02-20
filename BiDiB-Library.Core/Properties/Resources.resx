@@ -345,7 +345,7 @@ Please check the interface settings and the connection.
     <value>netBiDiB</value>
   </data>
   <data name="Error_CouldNotConnectToSocket" xml:space="preserve">
-    <value>Could not establish interface connection on IP '{0}'</value>
+    <value>Could not establish connection to interface with IP '{0}'</value>
   </data>
   <data name="Available" xml:space="preserve">
     <value>Available</value>
@@ -402,13 +402,13 @@ Please check the writing rights for '{0}'.</value>
   <data name="Error_FileSaveException" xml:space="preserve">
     <value>Content could not be exported to '{0}'.</value>
   </data>
-  <data name="Please check the writing rights for '{0}'." xml:space="preserve">
-    <value />
-  </data>
   <data name="Microsecond" xml:space="preserve">
     <value>μs</value>
   </data>
   <data name="CarSound" xml:space="preserve">
     <value>Car w. Sound</value>
+  </data>
+  <data name="SerialPortConnectionError" xml:space="preserve">
+    <value>Connection to serial port '{0}' could not be opened! {1}</value>
   </data>
 </root>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text;
+using org.bidib.Net.Core.Enumerations;
 
 namespace org.bidib.Net.Core.Models.Messages.Input;
 
@@ -8,7 +9,7 @@ public class StringMessage : BiDiBInputMessage
 {
     public StringMessage(byte[] messageBytes) : base(messageBytes, BiDiBMessage.MSG_STRING, 3)
     {
-        Namespace = MessageParameters[0];
+        Namespace = (StringNamespace)MessageParameters[0];
         StringId = MessageParameters[1];
         StringSize = MessageParameters[2];
 
@@ -28,7 +29,7 @@ public class StringMessage : BiDiBInputMessage
 
     public byte StringId { get; }
 
-    public byte Namespace { get; }
+    public StringNamespace Namespace { get; }
 
     public override string ToString() => $"{base.ToString()}, NS: {Namespace}, Id: {StringId}, Size: {StringSize}, Value: {StringValue}";
 }

@@ -1,5 +1,4 @@
-﻿using org.bidib.Net.Core;
-using System;
+﻿using System;
 
 namespace org.bidib.Net.Core.Models.Messages.Input;
 
@@ -18,4 +17,11 @@ public class CommandStationDriveAckMessage : BiDiBInputMessage
     public byte AddressHigh { get; }
 
     public byte Receipt { get; }
+
+    public int DecoderAddress => AddressHigh * 256 + AddressLow;
+
+    public override string ToString()
+    {
+        return $"{base.ToString()} Dec:{DecoderAddress} Data:{Receipt}";
+    }
 }

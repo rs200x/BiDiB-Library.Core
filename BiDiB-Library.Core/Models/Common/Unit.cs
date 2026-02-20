@@ -11,6 +11,7 @@ namespace org.bidib.Net.Core.Models.Common;
 [JsonConverter(typeof(StringEnumConverter), converterParameters: typeof(CamelCaseNamingStrategy))]
 public enum UnitType
 {
+    Unknown,
     [XmlEnum("-")]
     NoUnit,
     [XmlEnum("sec")]
@@ -58,5 +59,7 @@ public enum UnitType
     [XmlEnum("rpm/V")]
     RevolutionsPerMinutePerVolt,
     [XmlEnum("h")]
-    Henry
+    Henry,
+    [XmlEnum("dBm")]
+    DecibelMilliWatt
 }

@@ -11,13 +11,13 @@ public class DeviceNode : Node
     public string CvFilename { get; set; }
 
     [XmlAttribute("VID")]
-    public string ManufacturerId { get; set; }
+    public int ManufacturerId { get; set; }
         
     [XmlAttribute("EVID")]
-    public string ExtendedManufacturerId { get; set; }
+    public int ExtendedManufacturerId { get; set; }
 
     [XmlAttribute("PID")]
-    public string ProductId { get; set; }
+    public int ProductId { get; set; }
 
     [XmlArray("NodeImages")]
     [XmlArrayItem("Image")]
@@ -26,4 +26,9 @@ public class DeviceNode : Node
     [XmlArray("DefaultLabels")]
     [XmlArrayItem("DefaultLabelsFile")]
     public DefaultLabelFile[] DefaultLabelFiles { get; set; }
+
+    public override string ToString()
+    {
+        return $"{ManufacturerId}_{ExtendedManufacturerId}-{ProductId}";
+    }
 }
