@@ -30,4 +30,6 @@ public class Feature : ModelBase
 
     [XmlIgnore]
     public BiDiBFeature FeatureType { get; private set; }
+
+    public override string ToString() => $"{FeatureType}:{Value}";
 }
