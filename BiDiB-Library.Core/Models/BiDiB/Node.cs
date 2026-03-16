@@ -25,7 +25,7 @@ public class Node : ModelBase
 
     protected Node()
     {
-        Address = new byte[] { 0 };
+        Address = [0];
         UniqueIdBytes = new byte[7];
         NumberOfProductIdBits = 16;
     }
@@ -192,7 +192,7 @@ public class Node : ModelBase
         ClassIdExtended = UniqueIdBytes[1];
         ManufacturerId = UniqueIdBytes[2];
 
-        var pidBits = new BitArray(new[] { UniqueIdBytes[3], UniqueIdBytes[4], UniqueIdBytes[5], UniqueIdBytes[6] });
+        var pidBits = new BitArray([UniqueIdBytes[3], UniqueIdBytes[4], UniqueIdBytes[5], UniqueIdBytes[6]]);
 
         var newPid = 0;
 

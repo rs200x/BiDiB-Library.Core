@@ -5,7 +5,7 @@ namespace org.bidib.Net.Core.Models.Messages.Input;
 [InputMessage(BiDiBMessage.MSG_CS_DCCA_ACK)]
 public class CommandStationDccaAckMessage : BiDiBInputMessage
 {
-    public CommandStationDccaAckMessage(byte[] messageBytes) : base(messageBytes, BiDiBMessage.MSG_CS_DCCA_ACK, 0)
+    public CommandStationDccaAckMessage(byte[] messageBytes) : base(messageBytes, BiDiBMessage.MSG_CS_DCCA_ACK, 2)
     {
         OptCode = (DccaOptCode)MessageParameters[0];
         Ack = MessageParameters[1];

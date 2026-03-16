@@ -83,7 +83,7 @@ public static class NodeExtensions
     {
         if (node == null) { return 0; }
 
-        var shortIdBytes = GetUniqueIdBytesWithoutClass(node);
+        var shortIdBytes = node.GetUniqueIdBytesWithoutClass();
         var shortId = new byte[8];
         Array.Copy(shortIdBytes, 0, shortId, 1, 7);
         if (BitConverter.IsLittleEndian)
@@ -188,5 +188,17 @@ public static class NodeExtensions
         }
 
         return false;
+    }
+
+    public static bool IsDccAEnabled(this Node node)
+    {
+        if(!node.IsFeatureActive(BiDiBFeature.FEATURE_GEN_EXT_AVAILABLE)) { return false; }
+        
+        var extFeature = node.GetFeature(BiDiBFeature.FEATURE_GEN_EXT_AVAILABLE);
+        var enabledFeature = node.GetFeature(BiDiBFeature.FEATURE_GEN_EXT_ENABLED);
+        
+        return enabledFeature != null
+               && (enabledFeature.Value & 4) == 4
+               && (extFeature.Value & 4) == 4;
     }
 }
