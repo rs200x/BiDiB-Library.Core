@@ -166,14 +166,14 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             logger.LogError(e, "Message could not be processed by {ReceiverName}. {MessageItem}", receiver.GetType().Name, messageItem);
         }
 
-        inputProcessWatch.Stop();
+        receiverWatch.Stop();
 
-        if (inputProcessWatch.ElapsedMilliseconds > 100)
+        if (receiverWatch.ElapsedMilliseconds > 100)
         {
             logger.LogWarning(
                 "Message processing of '{Sequence}-{MessageType}' for {Receiver} took {ElapsedMilliseconds}ms",
                 messageItem.SequenceNumber, messageItem.MessageType, receiver.GetType().Name,
-                inputProcessWatch.ElapsedMilliseconds);
+                receiverWatch.ElapsedMilliseconds);
         }
     }
 
