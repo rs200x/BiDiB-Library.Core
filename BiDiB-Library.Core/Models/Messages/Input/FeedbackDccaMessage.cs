@@ -25,6 +25,6 @@ public class FeedbackDccaMessage : BiDiBInputMessage
 
     public override string ToString()
     {
-        return $"{base.ToString()}, Opt: {OptCode},  DID: {DecoderId.GetDataString()}, MID: {ManufacturerId}, Payload: {PayLoad.GetDataString()}";
+        return $"{base.ToString()}, Opt: {OptCode},  DID: {DecoderId.GetDataString()}, MID: {ManufacturerId.GetDataString()}, Payload: {PayLoad.GetDataString()}";
     }
 }

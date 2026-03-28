@@ -853,4 +853,21 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         message.FeedbackNumber.Should().Be(3);
         message.Value.Should().Be(-2);
     }
+
+    [TestMethod]
+    public void CreateInputMessage_ShouldReturnFeedbackDccaMessage()
+    {
+        // Arrange
+        var bytes = GetBytes("12-0A-01-00-51-AB-06-83-FC-BE-FF-7B-91-00-D0-00-00-00-00");
+
+        // Act
+        var message = Target.CreateInputMessage(bytes) as FeedbackDccaMessage;
+
+        // Assert
+        Assert.IsNotNull(message);
+        message.OptCode.Should().Be(DccaOptCode.LogonAssignAck);
+        message.DecoderId.GetDataString().Should().Be("FC-BE-FF-7B");
+        message.ManufacturerId.GetDataString().Should().Be("91-00");
+        message.PayLoad.GetDataString().Should().Be("D0-00-00-00-00");
+    }
 }
