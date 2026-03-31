@@ -41,6 +41,7 @@ public class MainMessageReceiver : IMessageReceiver
         messageHandlers.Add(BiDiBMessage.MSG_BM_ADDRESS, message => HandleFeedbackAddressMessage(message as FeedbackAddressMessage));
         messageHandlers.Add(BiDiBMessage.MSG_BM_SPEED, message => HandleFeedbackSpeedMessage(message as FeedbackSpeedMessage));
         messageHandlers.Add(BiDiBMessage.MSG_BM_DYN_STATE, message => HandleFeedbackDynStateMessage(message as FeedbackDynStateMessage));
+        messageHandlers.Add(BiDiBMessage.MSG_BM_CURRENT, message => HandleFeedbackCurrentMessage(message as FeedbackCurrentMessage));
         messageHandlers.Add(BiDiBMessage.MSG_BM_POSITION, message => HandleFeedbackPositionMessage(message as FeedbackPositionMessage));
         messageHandlers.Add(BiDiBMessage.MSG_SYS_IDENTIFY_STATE, message => HandleIdentifyState(message as SysIdentifyStateMessage));
     }
@@ -314,8 +315,23 @@ public class MainMessageReceiver : IMessageReceiver
 
         var node = nodesFactory.GetNode(message.Address);
 
-        if (node == null) { return; }
+        node?.State = message.Enabled ? NodeState.Identifying : NodeState.Ok;
+    }
+    
+    private void HandleFeedbackCurrentMessage(FeedbackCurrentMessage message)
+    {
+        var node = nodesFactory.GetNode(message.Address);
+        if (node?.FeedbackPorts == null) { return; }
 
-        node.State = message.Enabled ? NodeState.Identifying : NodeState.Ok;
+        if (message.FeedbackNumber >= node.FeedbackPorts.Length)
+        {
+            logger.LogWarning(
+                "Feedback port '{FeedbackNumber}' is out of range ({NumberOfPorts}) of node {NodeAddress}",
+                message.FeedbackNumber, node.FeedbackPorts.Length, node.GetFullAddressString());
+            return;
+        }
+
+        var port = node.FeedbackPorts[message.FeedbackNumber];
+        port.CurrentValue = message.Value;
     }
 }

@@ -14,6 +14,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     private bool isFree;
     private OccupancyInfo[] occupancies = [];
     private ushort timeOccupied;
+    private int currentValue;
     private string name;
 
     [XmlAttribute("number")]
@@ -49,6 +50,24 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
 
     [XmlIgnore]
     public bool IsOccupied => Occupancies is { Length: > 0 };
+
+    [XmlIgnore]
+    public int CurrentValue
+    {
+        get => currentValue;
+        set
+        {
+            Set(() => CurrentValue, ref currentValue, value);
+            RaisePropertyChanged(()=>HasCurrentValue);
+            RaisePropertyChanged(()=>HasOvercurrent);
+        }
+    }
+    
+    [XmlIgnore]
+    public bool HasCurrentValue => CurrentValue > 0;    
+    
+    [XmlIgnore]
+    public bool HasOvercurrent => CurrentValue == -2;
 
     public override string ToString()
     {
