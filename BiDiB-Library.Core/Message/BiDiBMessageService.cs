@@ -34,11 +34,19 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private readonly BlockingCollection<BiDiBOutputMessage> outputMessageQueue;
     private readonly ConcurrentDictionary<int, byte> addressSequenceNumbers;
     private readonly ConcurrentDictionary<int, IMessageReceiver> messageReceivers;
-    private static readonly byte[] DefaultInterfaceAddress = { 0 };
+    private static readonly byte[] DefaultInterfaceAddress = [0];
     private CancellationTokenSource cancellationTokenSource;
     private Task inputQueueTask;
     private Task outputQueueTask;
     private readonly Stopwatch inputProcessWatch;
+    
+    // Optimization: cached receiver snapshot to avoid allocating list on every message
+    private volatile IMessageReceiver[] cachedReceivers = Array.Empty<IMessageReceiver>();
+    private int receiversVersion;
+    
+    // Configuration for high-throughput scenarios
+    private const int MaxParallelReceivers = 8; // Limit parallel execution per message
+    private const int MessageBatchSize = 10; // Process multiple messages in batch when queue is full
 
     [ImportingConstructor]
     public BiDiBMessageService(IConnectionService connectionService, IBiDiBMessageExtractor messageExtractor, ILoggerFactory loggerFactory)
@@ -109,6 +117,8 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     private void ProcessQueue()
     {
+        var messageBatch = new List<BiDiBInputMessage>(MessageBatchSize);
+        
         while (IsActive)
         {
             if (cancellationTokenSource.IsCancellationRequested) { continue; }
@@ -128,7 +138,29 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
                 continue;
             }
 
-            ProcessInputMessage(messageItem);
+            // Batch processing: collect multiple messages if queue is under load
+            messageBatch.Add(messageItem);
+            
+            // Try to get more messages without blocking if queue has many items
+            while (messageBatch.Count < MessageBatchSize && messageQueue.Count > 0)
+            {
+                if (messageQueue.TryTake(out var nextMessage, 0))
+                {
+                    messageBatch.Add(nextMessage);
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            // Process all messages in batch
+            foreach (var msg in messageBatch)
+            {
+                ProcessInputMessage(msg);
+            }
+            
+            messageBatch.Clear();
         }
 
         logger.LogDebug("Input message queue processing finished");
@@ -136,13 +168,40 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     private void ProcessInputMessage(BiDiBInputMessage messageItem)
     {
-        var currentReceivers = messageReceivers.Values.ToList(); // take a copy to avoid modification
+        // Use cached receiver snapshot to avoid allocating on every message
+        var currentReceivers = cachedReceivers;
+        
+        if (currentReceivers.Length == 0)
+        {
+            return; // No receivers registered
+        }
 
         inputProcessWatch.Restart();
 
-        Task.WaitAll(
-            currentReceivers.Select(receiver => Task.Run(() => SendMessageToReceiver(messageItem, receiver))).ToArray(),
-            10_000);
+        // Use Parallel.ForEach for better throughput with high-frequency messages
+        // This avoids the overhead of Task.WaitAll and allows concurrent processing
+        var parallelOptions = new ParallelOptions 
+        { 
+            MaxDegreeOfParallelism = MaxParallelReceivers,
+            CancellationToken = cancellationTokenSource.Token
+        };
+
+        try
+        {
+            Parallel.ForEach(currentReceivers, parallelOptions, receiver =>
+            {
+                SendMessageToReceiver(messageItem, receiver);
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected during shutdown
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error during parallel message processing for '{Sequence}-{MessageType}'",
+                messageItem.SequenceNumber, messageItem.MessageType);
+        }
 
         inputProcessWatch.Stop();
 
@@ -153,10 +212,13 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         }
     }
 
+    private readonly ThreadLocal<Stopwatch> threadLocalStopwatch = new ThreadLocal<Stopwatch>(() => new Stopwatch());
+
     private void SendMessageToReceiver(BiDiBInputMessage messageItem, IMessageReceiver receiver)
     {
-        var receiverWatch = new Stopwatch();
-        receiverWatch.Start();
+        var receiverWatch = threadLocalStopwatch.Value;
+        receiverWatch.Restart();
+        
         try
         {
             receiver.ProcessMessage(messageItem);
@@ -346,6 +408,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         if (messageReceiver != null && !messageReceivers.ContainsKey(messageReceiver.GetHashCode()))
         {
             messageReceivers.AddOrUpdate(messageReceiver.GetHashCode(), messageReceiver, (_, receiver) => receiver);
+            UpdateReceiverCache();
         }
     }
 
@@ -356,7 +419,17 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             return;
         }
 
-        messageReceivers.TryRemove(messageReceiver.GetHashCode(), out _);
+        if (messageReceivers.TryRemove(messageReceiver.GetHashCode(), out _))
+        {
+            UpdateReceiverCache();
+        }
+    }
+
+    private void UpdateReceiverCache()
+    {
+        // Update the cached snapshot atomically
+        cachedReceivers = messageReceivers.Values.ToArray();
+        Interlocked.Increment(ref receiversVersion);
     }
 
     #endregion
@@ -371,5 +444,6 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         cancellationTokenSource?.Dispose();
         inputQueueTask?.Dispose();
         outputQueueTask?.Dispose();
+        threadLocalStopwatch?.Dispose();
     }
 }
