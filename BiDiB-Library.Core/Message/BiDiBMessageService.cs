@@ -41,7 +41,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private readonly Stopwatch inputProcessWatch;
     
     // Optimization: cached receiver snapshot to avoid allocating list on every message
-    private volatile IMessageReceiver[] cachedReceivers = Array.Empty<IMessageReceiver>();
+    private volatile IMessageReceiver[] cachedReceivers = [];
     private int receiversVersion;
     
     // Configuration for high-throughput scenarios
@@ -405,11 +405,13 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     public void Register(IMessageReceiver messageReceiver)
     {
-        if (messageReceiver != null && !messageReceivers.ContainsKey(messageReceiver.GetHashCode()))
+        if (messageReceiver == null || messageReceivers.ContainsKey(messageReceiver.GetHashCode()))
         {
-            messageReceivers.AddOrUpdate(messageReceiver.GetHashCode(), messageReceiver, (_, receiver) => receiver);
-            UpdateReceiverCache();
+            return;
         }
+        
+        messageReceivers.AddOrUpdate(messageReceiver.GetHashCode(), messageReceiver, (_, receiver) => receiver);
+        UpdateReceiverCache();
     }
 
     public void Unregister(IMessageReceiver messageReceiver)
@@ -428,7 +430,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private void UpdateReceiverCache()
     {
         // Update the cached snapshot atomically
-        cachedReceivers = messageReceivers.Values.ToArray();
+        cachedReceivers = [.. messageReceivers.Values];
         Interlocked.Increment(ref receiversVersion);
     }
 
