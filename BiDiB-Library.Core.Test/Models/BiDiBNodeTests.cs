@@ -96,7 +96,7 @@ namespace org.bidib.Net.Core.Test.Models
             // Arrange
             byte[] bytes = GetBytes("09-01-00-0A-A2-00-18-00-01-00");
             FeedbackMultipleMessage message = new FeedbackMultipleMessage(bytes);
-            messageProcessor.Setup(x => x.SendMessage<FeedbackMultipleMessage>(Target, BiDiBMessage.MSG_BM_GET_RANGE, 500, 0, 20))
+            messageProcessor.Setup(x => x.SendMessage<FeedbackMultipleMessage>(Target, BiDiBMessage.MSG_BM_GET_RANGE, 500, 0, 24))
                 .Returns(message);
 
 
@@ -113,7 +113,31 @@ namespace org.bidib.Net.Core.Test.Models
             Target.FeedbackPorts[8].IsFree.Should().BeFalse();
             Target.FeedbackPorts.Count(x => x.IsFree).Should().Be(23);
 
-            messageProcessor.Verify(x => x.SendMessage(Target, BiDiBMessage.MSG_BM_ADDR_GET_RANGE, 0, 20));
+            messageProcessor.Verify(x => x.SendMessage(Target, BiDiBMessage.MSG_BM_ADDR_GET_RANGE, 0, 24));
+            messageProcessor.Verify(x => x.SendMessage(Target, BiDiBMessage.MSG_BM_GET_CONFIDENCE));
+        }
+
+        [TestMethod]
+        public void GetFeedbackInfo_ShouldSetFeedbackPorts_WhenShortResponse()
+        {
+            // Arrange
+            byte[] bytes = GetBytes("08-07-00-12-A2-00-10-00-00");
+            FeedbackMultipleMessage message = new FeedbackMultipleMessage(bytes);
+            messageProcessor.Setup(x => x.SendMessage<FeedbackMultipleMessage>(Target, BiDiBMessage.MSG_BM_GET_RANGE, 500, 0, 24))
+                .Returns(message);
+
+            // Act
+            Target
+                .GetType()
+                .GetMethod("GetFeedbackInfo", BindingFlags.NonPublic | BindingFlags.Instance)
+                ?.Invoke(Target, [new Feature { Value = 18 }]);
+
+
+            // Assert
+            Target.FeedbackPorts.Should().HaveCount(24);
+            Target.FeedbackPorts.Count(x => x.IsFree).Should().Be(24);
+
+            messageProcessor.Verify(x => x.SendMessage(Target, BiDiBMessage.MSG_BM_ADDR_GET_RANGE, 0, 24));
             messageProcessor.Verify(x => x.SendMessage(Target, BiDiBMessage.MSG_BM_GET_CONFIDENCE));
         }
 

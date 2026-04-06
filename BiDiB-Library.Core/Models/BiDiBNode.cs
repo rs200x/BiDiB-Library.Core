@@ -331,13 +331,15 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
 
     private void GetFeedbackInfo(Feature feature)
     {
-        var multipleMessage = SendMessage<FeedbackMultipleMessage>(BiDiBMessage.MSG_BM_GET_RANGE, DefaultTimeout, 0, feature.Value );
-
         var stateSize = feature.Value / 8 + (feature.Value % 8 == 0 ? 0 : 1); // extend array size if value not multiple of 8
+        var portCount = (byte)(stateSize * 8);
+        var multipleMessage = SendMessage<FeedbackMultipleMessage>(BiDiBMessage.MSG_BM_GET_RANGE, DefaultTimeout, 0, portCount);
+        
         var feedbackStateBytes = new byte[stateSize];
         if (multipleMessage != null)
         {
-            Array.Copy(multipleMessage.MessageParameters, 2, feedbackStateBytes, 0, stateSize);
+            var messageStateBytes = multipleMessage.MessageParameters.Skip(2).ToArray();
+            Array.Copy(multipleMessage.MessageParameters, 2, feedbackStateBytes, 0, messageStateBytes.Length < stateSize ? messageStateBytes.Length : stateSize);
         }
 
         List<FeedbackPort> feedbackPorts = [];
@@ -347,9 +349,9 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
         {
             feedbackPorts.Add(new FeedbackPort { Number = i, IsFree = !feedbackStates[i] });
         }
-        FeedbackPorts = feedbackPorts.ToArray();
+        FeedbackPorts = [.. feedbackPorts];
 
-        SendMessage(BiDiBMessage.MSG_BM_ADDR_GET_RANGE, 0, feature.Value);
+        SendMessage(BiDiBMessage.MSG_BM_ADDR_GET_RANGE, 0, portCount);
         SendMessage(BiDiBMessage.MSG_BM_GET_CONFIDENCE);
     }
 
