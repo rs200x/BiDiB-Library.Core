@@ -273,7 +273,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
             }
 
             var inputMessages = MessageProcessor.SendMessages<FeatureMessage>(nextMessages, DefaultTimeout);
-            ProcessFeatureMessages(inputMessages.ToList());
+            ProcessFeatureMessages([.. inputMessages]);
             nextMessages.Clear();
         }
     }
@@ -294,7 +294,18 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
                 feature.Value = featureMessage.Value;
             }
 
-            EvaluateFeature(feature);
+            try
+            {
+                EvaluateFeature(feature);
+            }
+            catch (Exception ex) {
+
+                logger.LogError(ex, 
+                    "Processing of feature {Feature} with value {FeatureValue} for node {NodeAddress} failed", 
+                    feature.FeatureType, 
+                    feature.Value, 
+                    this.GetFullAddressString());
+            }            
         }
 
         Features = [..features.OrderBy(x => x.FeatureId)];
