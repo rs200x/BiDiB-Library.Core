@@ -8,6 +8,7 @@ using org.bidib.Net.Core.Controllers.Interfaces;
 using org.bidib.Net.Core.Enumerations;
 using org.bidib.Net.Core.Message;
 using org.bidib.Net.Core.Models;
+using org.bidib.Net.Core.Models.BiDiB.Extensions;
 using org.bidib.Net.Core.Models.Messages.Input;
 using org.bidib.Net.Core.Models.Messages.Output;
 using org.bidib.Net.Core.Properties;
@@ -167,16 +168,14 @@ public sealed class BiDiBInterface : IBiDiBInterface
     {
         if (newNode == null) { return; }
 
-        newNode.GetMagic(1500);
-        newNode.GetProtocolVersion();
-        newNode.GetSoftwareVersion();
-
-        if (newNode.UniqueId == 0)
+        try
         {
-            newNode.GetUniqueId();
+            InitializeNode(newNode);
         }
+        catch (Exception ex) {
 
-        newNode.GetFeatures();
+            logger.LogError(ex, "Initialization of node {NodeAddress} failed", newNode.GetFullAddressString());
+        }
 
         NodeAdded?.Invoke(this, new BiDiBNodeAddedEventArgs(newNode));
         boosterNodesManager.NodeAdded(newNode);
@@ -192,6 +191,20 @@ public sealed class BiDiBInterface : IBiDiBInterface
         {
             newNode.Enable();
         }
+    }
+
+    private static void InitializeNode(BiDiBNode newNode)
+    {
+        newNode.GetMagic(1500);
+        newNode.GetProtocolVersion();
+        newNode.GetSoftwareVersion();
+
+        if (newNode.UniqueId == 0)
+        {
+            newNode.GetUniqueId();
+        }
+
+        newNode.GetFeatures();
     }
 
     private void HandleNodesFactoryNodeRemoved(BiDiBNode removedNode)
