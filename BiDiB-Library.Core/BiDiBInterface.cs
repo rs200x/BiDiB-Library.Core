@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.Composition;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using org.bidib.Net.Core.Controllers.Interfaces;
 using org.bidib.Net.Core.Enumerations;
 using org.bidib.Net.Core.Message;
@@ -14,6 +9,12 @@ using org.bidib.Net.Core.Models.Messages.Output;
 using org.bidib.Net.Core.Properties;
 using org.bidib.Net.Core.Services.EventArgs;
 using org.bidib.Net.Core.Services.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace org.bidib.Net.Core;
 
@@ -168,6 +169,7 @@ public sealed class BiDiBInterface : IBiDiBInterface
     {
         if (newNode == null) { return; }
 
+        var watch = Stopwatch.StartNew();
         try
         {
             InitializeNode(newNode);
@@ -175,6 +177,11 @@ public sealed class BiDiBInterface : IBiDiBInterface
         catch (Exception ex) {
 
             logger.LogError(ex, "Initialization of node {NodeAddress} failed", newNode.GetFullAddressString());
+        }
+        finally
+        {
+            watch.Stop();
+            logger.LogInformation("Node {NodeAddress} initialized in {Time:ss\\.fff}s", newNode.GetFullAddressString(), watch.Elapsed);
         }
 
         NodeAdded?.Invoke(this, new BiDiBNodeAddedEventArgs(newNode));
