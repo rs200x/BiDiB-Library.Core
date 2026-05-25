@@ -14,7 +14,6 @@ public class AccessoryStateMessage : BiDiBInputMessage
 
     protected AccessoryStateMessage(byte[] messageBytes, BiDiBMessage messageType) : base(messageBytes, messageType, 5)
     {
-
         Number = MessageParameters[0];
         Aspect = MessageParameters[1];
         Total = MessageParameters[2];
@@ -28,8 +27,6 @@ public class AccessoryStateMessage : BiDiBInputMessage
         Options = new byte[MessageParameters.Length - 5];
         Array.Copy(MessageParameters, 5, Options, 0, Options.LongLength);
     }
-
-
 
     public byte[] Options { get; }
 
@@ -77,6 +74,10 @@ public class AccessoryStateMessage : BiDiBInputMessage
         else if (Aspect == 0xFE)
         {
             executionState = AccessoryExecutionState.EmergencyStop;
+        }
+        else if (Aspect == 0xFF)
+        {
+            executionState = AccessoryExecutionState.Unknown;
         }
         else
         {
