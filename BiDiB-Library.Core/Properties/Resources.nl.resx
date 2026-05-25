@@ -245,7 +245,7 @@ Controleer alstublieft de interface instellingen en de verbinding.
     <value>Fout</value>
   </data>
   <data name="Idle" xml:space="preserve">
-    <value>in bedrijf</value>
+    <value>ijdel</value>
   </data>
   <data name="Running" xml:space="preserve">
     <value>in beweging</value>
@@ -328,8 +328,38 @@ Controleer alstublieft de interface instellingen en de verbinding.
   <data name="Available" xml:space="preserve">
     <value>Beschikbaar</value>
   </data>
+  <data name="NodeAvailableForControl" xml:space="preserve">
+    <value>Het knooppunt is beschikbaar voor besturing.</value>
+  </data>
+  <data name="NodeControlledByOther" xml:space="preserve">
+    <value>Het knooppunt wordt momenteel bestuurd door '{0}'.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Niet beschikbaar</value>
+  </data>
+  <data name="LocoSound" xml:space="preserve">
+    <value>Loco met geluid</value>
+  </data>
+  <data name="SusiSound" xml:space="preserve">
+    <value>Susi w. geluid</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>alleen-lezen</value>
+  </data>
+  <data name="ReadWrite" xml:space="preserve">
+    <value>lezen / schrijven</value>
+  </data>
   <data name="ConnectionProcessTimedOut" xml:space="preserve">
     <value>Time-out! Er kon geen verbinding tot stand worden gebracht.</value>
+  </data>
+  <data name="PairingProcessAborted" xml:space="preserve">
+    <value>Het koppelingsproces is afgebroken!</value>
+  </data>
+  <data name="PairingRejectedByRemote" xml:space="preserve">
+    <value>De externe client heeft het koppelingsverzoek afgewezen.</value>
+  </data>
+  <data name="Identifying" xml:space="preserve">
+    <value>Identificeren ...</value>
   </data>
   <data name="ErrorCouldNotSaveSetting" xml:space="preserve">
     <value>De instellingen konden niet worden opgeslagen! 
@@ -352,35 +382,5 @@ Controleer de schrijfrechten voor '{0}'.</value>
   </data>
   <data name="OutputQueueProcessingFinished" xml:space="preserve">
     <value>Uitgaande berichtenstroom verwerkt</value>
-  </data>
-  <data name="Identifying" xml:space="preserve">
-    <value>Identificeren ...</value>
-  </data>
-  <data name="LocoSound" xml:space="preserve">
-    <value>Loco met geluid</value>
-  </data>
-  <data name="NodeControlledByOther" xml:space="preserve">
-    <value>Het knooppunt wordt momenteel bestuurd door '{0}'.</value>
-  </data>
-  <data name="NodeAvailableForControl" xml:space="preserve">
-    <value>Het knooppunt is beschikbaar voor besturing.</value>
-  </data>
-  <data name="PairingProcessAborted" xml:space="preserve">
-    <value>Het koppelingsproces is afgebroken!</value>
-  </data>
-  <data name="PairingRejectedByRemote" xml:space="preserve">
-    <value>De externe client heeft het koppelingsverzoek afgewezen.</value>
-  </data>
-  <data name="ReadOnly" xml:space="preserve">
-    <value>alleen-lezen</value>
-  </data>
-  <data name="ReadWrite" xml:space="preserve">
-    <value>lezen / schrijven</value>
-  </data>
-  <data name="SusiSound" xml:space="preserve">
-    <value>Susi w. geluid</value>
-  </data>
-  <data name="Unavailable" xml:space="preserve">
-    <value>Niet beschikbaar</value>
   </data>
 </root>

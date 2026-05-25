@@ -197,7 +197,7 @@ Bitte prüfen Sie die Einstellungen der Schnittstelle bzw. die Verbindung.
     <value>Fehler</value>
   </data>
   <data name="Idle" xml:space="preserve">
-    <value>in Betrieb</value>
+    <value>untätig</value>
   </data>
   <data name="Running" xml:space="preserve">
     <value>in Bewegung</value>
