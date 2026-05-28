@@ -20,7 +20,8 @@ public class AccessoryStateMessage : BiDiBInputMessage
         Execute = MessageParameters[3];
         ExecutionState = GetExecutionState();
         Wait = MessageParameters[4];
-        WaitTime = (Wait & 0x01) == 0x00 ? Wait & 127 / 10 : Wait & 127;
+        // Bit 7 of WAIT selects the time unit: 0 = 100ms steps (→ /10 to get seconds), 1 = 1s steps
+        WaitTime = (Wait & 0x80) == 0x00 ? (Wait & 0x7F) / 10.0 : Wait & 0x7F;
 
         if (MessageParameters.Length <= 5) { return; }
 
@@ -44,7 +45,8 @@ public class AccessoryStateMessage : BiDiBInputMessage
 
     public byte Number { get; }
 
-    public AccessoryErrorState ErrorState => (AccessoryErrorState)Wait;
+    // Error code is in bits 5..0 of WAIT; bit 6 = HasMoreErrors, bit 7 = reserved
+    public AccessoryErrorState ErrorState => (AccessoryErrorState)(Wait & 0x3F);
 
     public bool HasMoreErrors => (Wait & 0x40) == 0x40;
 
@@ -53,36 +55,38 @@ public class AccessoryStateMessage : BiDiBInputMessage
     {
         AccessoryExecutionState executionState;
 
-        if (Aspect < 0xFF && (Execute & (byte)AccessoryState.BIDIB_ACC_STATE_ERROR) == 0x00)
+        // ASPECT=0xFE: emergency stop (all motion halted) — must be checked before the 0xFF unknown check
+        if (Aspect == 0xFE)
         {
-            // normal operation
+            executionState = AccessoryExecutionState.EmergencyStop;
+        }
+        // ASPECT=0xFF: state unknown
+        else if (Aspect == 0xFF)
+        {
+            executionState = AccessoryExecutionState.Unknown;
+        }
+        // EXECUTE bit 7 set: error condition; WAIT carries the error code
+        else if ((Execute & (byte)AccessoryState.BIDIB_ACC_STATE_ERROR) != 0x00)
+        {
+            executionState = AccessoryExecutionState.Error;
+        }
+        else
+        {
+            // normal operation (ASPECT 0..253, no error)
             switch (Execute & 0x03)
             {
-                case (byte)AccessoryState.BIDIB_ACC_STATE_DONE: // done
-                case (byte)AccessoryState.BIDIB_ACC_STATE_NO_FB_AVAILABLE: // no feedback available
+                case (byte)AccessoryState.BIDIB_ACC_STATE_DONE:           // bit0=0, bit1=0: target reached, feedback verified
+                case (byte)AccessoryState.BIDIB_ACC_STATE_NO_FB_AVAILABLE: // bit0=0, bit1=1: target reached, no feedback
                 {
                     executionState = AccessoryExecutionState.Idle;
                     break;
                 }
-                default:
+                default: // bit0=1: target not yet reached
                 {
                     executionState = AccessoryExecutionState.Running;
                     break;
                 }
             }
-        }
-        else if (Aspect == 0xFE)
-        {
-            executionState = AccessoryExecutionState.EmergencyStop;
-        }
-        else if (Aspect == 0xFF)
-        {
-            executionState = AccessoryExecutionState.Unknown;
-        }
-        else
-        {
-            // error condition
-            executionState = AccessoryExecutionState.Error;
         }
         return executionState;
     }

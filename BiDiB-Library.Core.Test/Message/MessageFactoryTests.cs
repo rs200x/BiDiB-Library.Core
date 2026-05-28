@@ -578,7 +578,7 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         message.Aspect.Should().Be(255);
         message.Total.Should().Be(48);
         message.Execute.Should().Be(128);
-        message.ExecutionState.Should().Be(AccessoryExecutionState.Error);
+        message.ExecutionState.Should().Be(AccessoryExecutionState.Unknown);
         message.HasMoreErrors.Should().BeFalse();
         message.ErrorState.Should().Be(AccessoryErrorState.BIDIB_ACC_STATE_ERROR_VOID);
         message.Wait.Should().Be(1);
