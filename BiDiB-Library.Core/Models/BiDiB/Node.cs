@@ -59,6 +59,14 @@ public class Node : ModelBase
         get => accessories;
         set { Set(() => Accessories, ref accessories, value); }
     }
+    
+    [XmlArray("configurationVariables")]
+    [XmlArrayItem("configurationVariable")]
+    public ConfigurationVariable[] ConfigurationVariables { get; set; }
+
+    [XmlArray("flags")]
+    [XmlArrayItem("flag")]
+    public Flag[] Flags { get; set; }
 
     [XmlAttribute("manufacturerId")]
     public int ManufacturerId { get; set; }
