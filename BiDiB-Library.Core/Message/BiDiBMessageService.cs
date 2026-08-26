@@ -134,25 +134,17 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             }
             catch (OperationCanceledException operationCanceled)
             {
-                logger.LogDebug("Input message queue processing: {Message}", operationCanceled.Message);
+                if (logger.IsEnabled(LogLevel.Debug))
+                {
+                    logger.LogDebug("Input message queue processing: {Message}", operationCanceled.Message);
+                }
+
                 continue;
             }
 
             // Batch processing: collect multiple messages if queue is under load
             messageBatch.Add(messageItem);
-            
-            // Try to get more messages without blocking if queue has many items
-            while (messageBatch.Count < MessageBatchSize && messageQueue.Count > 0)
-            {
-                if (messageQueue.TryTake(out var nextMessage, 0))
-                {
-                    messageBatch.Add(nextMessage);
-                }
-                else
-                {
-                    break;
-                }
-            }
+            FillBatch(messageBatch);
 
             // Process all messages in batch
             foreach (var msg in messageBatch)
@@ -164,6 +156,14 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         }
 
         logger.LogDebug("Input message queue processing finished");
+    }
+
+    private void FillBatch(List<BiDiBInputMessage> batch)
+    {
+        while (batch.Count < MessageBatchSize && messageQueue.Count > 0 && messageQueue.TryTake(out var nextMessage, 0))
+        {
+            batch.Add(nextMessage);
+        }
     }
 
     private void ProcessInputMessage(BiDiBInputMessage messageItem)
@@ -197,7 +197,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         {
             // Expected during shutdown
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logger.LogError(ex, "Error during parallel message processing for '{Sequence}-{MessageType}'",
                 messageItem.SequenceNumber, messageItem.MessageType);
@@ -254,7 +254,8 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             }
             catch (OperationCanceledException operationCanceled)
             {
-                logger.LogDebug("Output message queue processing: {Message}", operationCanceled.Message);
+                if (logger.IsEnabled(LogLevel.Debug))
+                    logger.LogDebug("Output message queue processing: {Message}", operationCanceled.Message);
                 continue;
             }
 
@@ -381,12 +382,14 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     private void LogMessageInput(BiDiBInputMessage inputMessage)
     {
+        if (!logger.IsEnabled(LogLevel.Debug)) { return; }
         logger.LogDebug("{Message}", inputMessage);
         serviceLogger.LogDebug("{Message} {DataString}", inputMessage, inputMessage.Message.GetDataString());
     }
 
     private void LogMessageOutput(BiDiBOutputMessage outputMessage, byte[] messageBytes)
     {
+        if (!logger.IsEnabled(LogLevel.Debug)) { return; }
         logger.LogDebug("{Message}", outputMessage);
 
         if (outputMessage is MultiOutputMessage multiMessage)

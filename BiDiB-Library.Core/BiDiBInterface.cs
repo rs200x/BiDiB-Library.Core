@@ -169,19 +169,20 @@ public sealed class BiDiBInterface : IBiDiBInterface
     {
         if (newNode == null) { return; }
 
+        var nodeAddress = newNode.GetFullAddressString();
         var watch = Stopwatch.StartNew();
         try
         {
             InitializeNode(newNode);
         }
-        catch (Exception ex) {
-
-            logger.LogError(ex, "Initialization of node {NodeAddress} failed", newNode.GetFullAddressString());
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "Initialization of node {NodeAddress} failed", nodeAddress);
         }
         finally
         {
             watch.Stop();
-            logger.LogInformation("Node {NodeAddress} initialized in {Time:ss\\.fff}s", newNode.GetFullAddressString(), watch.Elapsed);
+            logger.LogInformation("Node {NodeAddress} initialized in {Time:ss\\.fff}s", nodeAddress, watch.Elapsed);
         }
 
         NodeAdded?.Invoke(this, new BiDiBNodeAddedEventArgs(newNode));

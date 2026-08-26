@@ -43,6 +43,7 @@ public abstract class PolymorphicArrayConverter<TItem, TDiscriminator> : JsonCon
                 continue;
             }
 
+            ArgumentNullException.ThrowIfNull(serializer);
             serializer.Populate(obj.CreateReader(), item);
             items.Add(item);
         }

@@ -1,6 +1,6 @@
 ﻿namespace org.bidib.Net.Core.Enumerations;
 
-public enum MacroParameterType : byte
+public enum MacroParameterType
 {
     MACRO_PARA_SLOWDOWN = 1,
     MACRO_PARA_REPEAT = 2,

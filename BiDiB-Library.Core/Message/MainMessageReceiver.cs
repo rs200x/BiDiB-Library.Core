@@ -318,7 +318,7 @@ public class MainMessageReceiver : IMessageReceiver
         node?.State = message.Enabled ? NodeState.Identifying : NodeState.Ok;
     }
     
-    private void HandleFeedbackCurrentMessage(FeedbackCurrentMessage message)
+    private void HandleFeedbackCurrentMessage(FeedbackCurrentMessage message) // NOSONAR: method accesses FeedbackCurrentMessage.Value which is not on the base type
     {
         var node = nodesFactory.GetNode(message.Address);
         if (node?.FeedbackPorts == null) { return; }

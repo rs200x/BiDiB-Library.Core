@@ -298,14 +298,13 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
             {
                 EvaluateFeature(feature);
             }
-            catch (Exception ex) {
-
-                logger.LogError(ex, 
-                    "Processing of feature {Feature} with value {FeatureValue} for node {NodeAddress} failed", 
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                logger.LogError(ex, "Processing of feature {Feature} with value {FeatureValue} for node {NodeAddress} failed", 
                     feature.FeatureType, 
                     feature.Value, 
                     this.GetFullAddressString());
-            }            
+            }
         }
 
         Features = [..features.OrderBy(x => x.FeatureId)];

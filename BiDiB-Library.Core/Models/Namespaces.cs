@@ -23,7 +23,7 @@ public static class Namespaces
 
     public const string SimulationNamespaceUrl = "http://www.bidib.org/jbidibc/simulation/nodes";
 
-    public const string Simulation30NamespaceUrl = "http://www.bidib.org/jbidibc/simulation/nodes/3.0";
+    public const string Simulation30NamespaceUrl = "http://www.bidib.org/jbidibc/simulation/nodes/3.0"; // NOSONAR: must remain const — used in XML attribute arguments requiring compile-time constants
 
     public const string FirmwareNamespaceUrl = "http://www.bidib.org/schema/firmware";
 
