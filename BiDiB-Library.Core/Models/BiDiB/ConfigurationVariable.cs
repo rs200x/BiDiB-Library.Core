@@ -7,6 +7,7 @@ public class ConfigurationVariable
 {
     [XmlAttribute("name")] public string Name { get; set; }
     [XmlAttribute("value")] public string Value { get; set; }
-    [XmlAttribute("description")] public string Description { get; set; }
+    [XmlAttribute("description")]
+    public string Description { get; set; }
     [XmlAttribute("timeout")] public bool Timeout { get; set; }
 }

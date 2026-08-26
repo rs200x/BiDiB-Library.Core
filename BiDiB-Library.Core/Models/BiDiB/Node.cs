@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections;
+using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 using org.bidib.Net.Core.Models.BiDiB.Extensions;
+using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
@@ -42,6 +44,7 @@ public class Node : ModelBase
 
     [XmlArray("ports")]
     [XmlArrayItem("port", IsNullable = false)]
+    [Newtonsoft.Json.JsonConverter(typeof(PortConverter))]
     public Port[] Ports { get; set; }
 
     [XmlArray("feedbackPorts")]
@@ -111,12 +114,16 @@ public class Node : ModelBase
     /// Gets or sets the unique id bytes
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public byte[] UniqueIdBytes { get; set; }
 
     /// <summary>
     /// Gets or sets the address bytes
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public byte[] Address { get; set; }
 
     /// <summary>
@@ -126,66 +133,88 @@ public class Node : ModelBase
     /// A node can also belong to several classes at once.
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public byte ClassId { get; set; }
 
     /// <summary>
     /// ClassID Extension; this byte is reserved and must be coded with 0.
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public byte ClassIdExtended { get; set; }
 
     /// <summary>
     /// Indicates if node contains switching functions, e.g. light control
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasSwitchFunctions => (ClassId & 1) == 1;
 
     /// <summary>
     /// Indicates if node contains booster functions
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasBoosterFunctions => (ClassId & 2) == 2;
 
     /// <summary>
     /// Indicates if node contains accessory functions
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasAccessoryFunctions => (ClassId & 4) == 4;
 
     /// <summary>
     /// Indicates if node contains DCC signal generator for programming
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasCommandStationProgrammingFunctions => (ClassId & 8) == 8;
 
     /// <summary>
     /// Indicates if node contains DCC signal generator for driving, switching
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasCommandStationFunctions => (ClassId & 16) == 16;
 
     /// <summary>
     /// Indicates if node contains guest functions
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasGuestFunctions => (ClassId & 32) == 32;
 
     /// <summary>
     /// Indicates if node contains occupancy detection functions
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasFeedbackFunctions => (ClassId & 64) == 64;
 
     /// <summary>
     /// Indicates if node contains sub-nodes (is an interface itself)
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasSubNodesFunctions => (ClassId & 128) == 128;
 
     /// <summary>
     /// Indicates if node contains position detection functions
     /// </summary>
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasPositionFunctions => ProductId == 32770; // currently only supported by RF Basis Node
 
     #endregion

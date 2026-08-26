@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.Json.Serialization;
+using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 using System.Xml.Serialization;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
@@ -28,6 +30,8 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool IsFree
     {
         get => isFree;
@@ -35,6 +39,8 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public ushort TimeOccupied
     {
         get => timeOccupied;
@@ -42,6 +48,8 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public OccupancyInfo[] Occupancies
     {
         get => occupancies;
@@ -49,9 +57,13 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool IsOccupied => Occupancies is { Length: > 0 };
 
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public int CurrentValue
     {
         get => currentValue;
@@ -64,9 +76,13 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
     
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasCurrentValue => CurrentValue > 0;    
     
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public bool HasOvercurrent => CurrentValue == -2;
 
     public override string ToString()

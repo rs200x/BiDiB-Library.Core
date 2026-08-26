@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 using System.Xml.Serialization;
-using MacroParameterType = org.bidib.Net.Core.Enumerations.MacroParameter;
+using org.bidib.Net.Core.Enumerations;
+using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
@@ -15,6 +17,8 @@ public abstract class MacroParameter
     public abstract MacroParameterType Type { get; }
     
     [XmlIgnore]
+    [JsonIgnore]
+    [NJsonIgnore]
     public virtual byte[] Value { get; } = [];
 }
 
