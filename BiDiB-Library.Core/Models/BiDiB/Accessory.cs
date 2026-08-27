@@ -25,7 +25,7 @@ public class Accessory : ModelBase
 
     [XmlArray("aspects")]
     [XmlArrayItem("aspect", IsNullable = false)]
-    public Aspect[] Aspects { get; set; }
+    public Aspect[] Aspects { get; set; } = [];
 
     [XmlAttribute("number")]
     public byte Number { get; set; }
