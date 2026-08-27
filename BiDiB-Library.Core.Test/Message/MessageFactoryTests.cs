@@ -788,7 +788,7 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         // Assert
         Assert.IsNotNull(message);
         message.MacroNumber.Should().Be(1);
-        message.MacroParameter.Should().Be(MacroParameterType.MACRO_PARA_START_CLK);
+        message.MacroParameter.Should().Be(MacroParameterType.MacroParameterClockStart);
     }
 
     [TestMethod]

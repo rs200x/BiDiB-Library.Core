@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Runtime.Serialization;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using org.bidib.Net.Core.Enumerations;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
@@ -24,7 +26,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 public abstract class MacroPoint
 {
     [XmlAttribute("number")]
-    [JsonProperty("number", NullValueHandling = NullValueHandling.Ignore)]
+    [JsonProperty("number", DefaultValueHandling = DefaultValueHandling.Ignore, Order =1)]
     public int Number { get; set; }
 
     public abstract MacroPointType Type { get; }
@@ -40,6 +42,7 @@ public class MacroPointAccessoryNotification : MacroPoint
     public FunctionAccessoryNotification Function { get; set; }
 
     [XmlAttribute("inputNumber")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int InputNumber { get; set; }
 }
 
@@ -116,6 +119,7 @@ public class MacroPointFlag : MacroPoint
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionFlag
 {
     Set,
@@ -131,14 +135,17 @@ public class MacroPointInput : MacroPoint
     public override MacroPointType Type => MacroPointType.MacroPointInput;
 
     [XmlAttribute("inputNumber")]
+    [JsonProperty(Order = 2)]
     public int InputNumber { get; set; }
 
     [XmlAttribute("function")]
+    [JsonProperty(Order = 1)]
     public FunctionInput Function { get; set; }
 }
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionInput
 {
     WaitFor0,
@@ -152,17 +159,21 @@ public class MacroPointMacro : MacroPoint
     public override MacroPointType Type => MacroPointType.MacroPointMacro;
 
     [XmlAttribute("macroNumber")]
+    [JsonProperty(Order = 3)]
     public int MacroNumber { get; set; }
 
     [XmlAttribute("function")]
+    [JsonProperty(Order = 2)]
     public FunctionMacro Function { get; set; }
 }
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionMacro
 {
     Start = 0,
+    [EnumMember(Value = "STOP")]
     Stop = 1,
     End = 3
 }
@@ -179,9 +190,11 @@ public enum FunctionMacro
 public abstract class MacroPointOutput : MacroPoint
 {
     [XmlAttribute("delay")]
+    [JsonProperty(Order = 1)]
     public int Delay { get; set; }
 
     [XmlAttribute("outputNumber")]
+    [JsonProperty(Order = 5)]
     public int OutputNumber { get; set; }
 }
 
@@ -209,6 +222,7 @@ public class MacroPointOutputLight : MacroPointOutput
     public override MacroPointType Type => MacroPointType.MacroPointOutputLight;
     
     [XmlAttribute("function")]
+    [JsonProperty(Order = 2)]
     public FunctionOutputLight Function { get; set; }
 }
 
@@ -224,11 +238,14 @@ public class MacroPointOutputSwitchPair : MacroPointOutput
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionOutputLight
 {
     TurnOff,
     TurnOn,
+    [EnumMember(Value = "DIM_DOWN")]
     DimDown,
+    [EnumMember(Value = "DIM_UP")]
     DimUp,
     NeonFlicker,
     BlinkA,
@@ -270,11 +287,13 @@ public class MacroPointOutputSwitch : MacroPointOutput
     public override MacroPointType Type => MacroPointType.MacroPointOutputSwitch;
     
     [XmlAttribute("function")]
+    [JsonProperty(Order = 2)]
     public FunctionOutputSwitch Function { get; set; }
 }
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionOutputSwitch
 {
     On,

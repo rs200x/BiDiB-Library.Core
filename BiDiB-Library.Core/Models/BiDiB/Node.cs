@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
-using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 using org.bidib.Net.Core.Models.BiDiB.Extensions;
 using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 
@@ -36,6 +36,7 @@ public class Node : ModelBase
 
     [XmlArray("features")]
     [XmlArrayItem("feature", IsNullable = false)]
+    [JsonProperty(Order = 21)]
     public Feature[] Features
     {
         get => features;
@@ -44,19 +45,23 @@ public class Node : ModelBase
 
     [XmlArray("ports")]
     [XmlArrayItem("port", IsNullable = false)]
-    [Newtonsoft.Json.JsonConverter(typeof(PortConverter))]
+    [JsonConverter(typeof(PortConverter))]
+    [JsonProperty(Order = 26)]
     public Port[] Ports { get; set; }
 
     [XmlArray("feedbackPorts")]
     [XmlArrayItem("feedbackPort", IsNullable = false)]
+    [JsonProperty(Order = 23)]
     public FeedbackPort[] FeedbackPorts { get; set; }
 
     [XmlArray("macros")]
     [XmlArrayItem("macro", IsNullable = false)]
+    [JsonProperty(Order = 25)]
     public Macro[] Macros { get; set; }
 
     [XmlArray("accessories")]
     [XmlArrayItem("accessory", IsNullable = false)]
+    [JsonProperty(Order = 19)]
     public Accessory[] Accessories
     {
         get => accessories;
@@ -65,19 +70,24 @@ public class Node : ModelBase
     
     [XmlArray("configurationVariables")]
     [XmlArrayItem("configurationVariable")]
+    [JsonProperty(Order = 20)]
     public ConfigurationVariable[] ConfigurationVariables { get; set; }
 
     [XmlArray("flags")]
     [XmlArrayItem("flag")]
+    [JsonProperty(Order = 24)]
     public Flag[] Flags { get; set; }
 
     [XmlAttribute("manufacturerId")]
+    [JsonProperty(Order = 4)]
     public int ManufacturerId { get; set; }
 
     [XmlAttribute("productId")]
+    [JsonProperty(Order = 5)]
     public int ProductId { get; set; }
 
     [XmlAttribute("userName")]
+    [JsonProperty(Order = 7)]
     public string UserName
     {
         get => userName;
@@ -85,6 +95,7 @@ public class Node : ModelBase
     }
 
     [XmlAttribute("numberOfProductIdBits")]
+    [JsonProperty(Order = 99)]
     public int NumberOfProductIdBits
     {
         get => numberOfProductIdBits;
@@ -96,6 +107,7 @@ public class Node : ModelBase
     }
 
     [XmlAttribute("uniqueId")]
+    [JsonProperty(Order = 3)]
     public long UniqueId
     {
         get => uniqueId;
@@ -114,7 +126,7 @@ public class Node : ModelBase
     /// Gets or sets the unique id bytes
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public byte[] UniqueIdBytes { get; set; }
 
@@ -122,7 +134,7 @@ public class Node : ModelBase
     /// Gets or sets the address bytes
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public byte[] Address { get; set; }
 
@@ -133,7 +145,7 @@ public class Node : ModelBase
     /// A node can also belong to several classes at once.
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public byte ClassId { get; set; }
 
@@ -141,7 +153,7 @@ public class Node : ModelBase
     /// ClassID Extension; this byte is reserved and must be coded with 0.
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public byte ClassIdExtended { get; set; }
 
@@ -149,7 +161,7 @@ public class Node : ModelBase
     /// Indicates if node contains switching functions, e.g. light control
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasSwitchFunctions => (ClassId & 1) == 1;
 
@@ -157,7 +169,7 @@ public class Node : ModelBase
     /// Indicates if node contains booster functions
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasBoosterFunctions => (ClassId & 2) == 2;
 
@@ -165,7 +177,7 @@ public class Node : ModelBase
     /// Indicates if node contains accessory functions
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasAccessoryFunctions => (ClassId & 4) == 4;
 
@@ -173,7 +185,7 @@ public class Node : ModelBase
     /// Indicates if node contains DCC signal generator for programming
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasCommandStationProgrammingFunctions => (ClassId & 8) == 8;
 
@@ -181,7 +193,7 @@ public class Node : ModelBase
     /// Indicates if node contains DCC signal generator for driving, switching
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasCommandStationFunctions => (ClassId & 16) == 16;
 
@@ -189,7 +201,7 @@ public class Node : ModelBase
     /// Indicates if node contains guest functions
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasGuestFunctions => (ClassId & 32) == 32;
 
@@ -197,7 +209,7 @@ public class Node : ModelBase
     /// Indicates if node contains occupancy detection functions
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasFeedbackFunctions => (ClassId & 64) == 64;
 
@@ -205,7 +217,7 @@ public class Node : ModelBase
     /// Indicates if node contains sub-nodes (is an interface itself)
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasSubNodesFunctions => (ClassId & 128) == 128;
 
@@ -213,7 +225,7 @@ public class Node : ModelBase
     /// Indicates if node contains position detection functions
     /// </summary>
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasPositionFunctions => ProductId == 32770; // currently only supported by RF Basis Node
 

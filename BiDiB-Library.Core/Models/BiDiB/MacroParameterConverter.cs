@@ -6,9 +6,9 @@ public class MacroParameterConverter : PolymorphicArrayConverter<MacroParameter,
 {
     protected override MacroParameter CreateItem(MacroParameterType typeValue) => typeValue switch
     {
-        MacroParameterType.MACRO_PARA_REPEAT => new MacroParameterRepeat(),
-        MacroParameterType.MACRO_PARA_SLOWDOWN => new MacroParameterSlowdown(),
-        MacroParameterType.MACRO_PARA_START_CLK => new MacroParameterClockStart(),
+        MacroParameterType.MacroParameterRepeat => new MacroParameterRepeat(),
+        MacroParameterType.MacroParameterSlowdown => new MacroParameterSlowdown(),
+        MacroParameterType.MacroParameterClockStart => new MacroParameterClockStart(),
         _ => null
     };
 }

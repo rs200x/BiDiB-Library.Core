@@ -26,7 +26,7 @@ public abstract class MacroParameter
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
 public class MacroParameterSlowdown : MacroParameter
 {
-    public override MacroParameterType Type => MacroParameterType.MACRO_PARA_SLOWDOWN;
+    public override MacroParameterType Type => MacroParameterType.MacroParameterSlowdown;
 
     [XmlAttribute("speed")]
     public byte Speed { get; set; }
@@ -38,7 +38,7 @@ public class MacroParameterSlowdown : MacroParameter
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
 public class MacroParameterRepeat : MacroParameter
 {
-    public override MacroParameterType Type => MacroParameterType.MACRO_PARA_REPEAT;
+    public override MacroParameterType Type => MacroParameterType.MacroParameterRepeat;
 
     [XmlAttribute("repetitions")]
     public byte Repetitions { get; set; }
@@ -50,7 +50,7 @@ public class MacroParameterRepeat : MacroParameter
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
 public class MacroParameterClockStart : MacroParameter
 {
-    public override MacroParameterType Type => MacroParameterType.MACRO_PARA_START_CLK;
+    public override MacroParameterType Type => MacroParameterType.MacroParameterClockStart;
 
     [XmlAttribute("isEnabled")]
     public bool IsEnabled { get; set; }

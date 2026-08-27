@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
@@ -10,10 +11,12 @@ public class Aspect : ModelBase
     private string name;
 
     [XmlAttribute("number")]
+    [JsonProperty(Order = 3)]
     public int Number { get; set; }
 
     
     [XmlAttribute("name")]
+    [JsonProperty(Order = 2)]
     public string Name
     {
         get => name;
@@ -22,6 +25,7 @@ public class Aspect : ModelBase
 
 
     [XmlAttribute("macroNumber")]
+    [JsonProperty(Order = 1, DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int MacroNumber { get; set; }
 
     public override string ToString()

@@ -1,13 +1,24 @@
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [XmlType("ConfigurationVariable", Namespace = Namespaces.BiDiB20NamespaceUrl)]
 public class ConfigurationVariable
 {
-    [XmlAttribute("name")] public string Name { get; set; }
-    [XmlAttribute("value")] public string Value { get; set; }
+    [XmlAttribute("name")]
+    [JsonProperty(Order = 2)]
+    public string Name { get; set; }
+    
+    [XmlAttribute("value")] 
+    [JsonProperty(Order = 3)]
+    public string Value { get; set; }
+    
     [XmlAttribute("description")]
+    [JsonProperty(Order = 1)]
     public string Description { get; set; }
-    [XmlAttribute("timeout")] public bool Timeout { get; set; }
+    
+    [XmlAttribute("timeout")] 
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool Timeout { get; set; }
 }

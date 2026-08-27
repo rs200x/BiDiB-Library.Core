@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Text.Json.Serialization;
 using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
@@ -20,9 +20,11 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     private string name;
 
     [XmlAttribute("number")]
+    [JsonProperty(Order = 2)]
     public int Number { get; set; }
 
     [XmlAttribute("name")]
+    [JsonProperty(Order = 1)]
     public string Name
     {
         get => name;
@@ -30,7 +32,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool IsFree
     {
@@ -39,7 +41,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public ushort TimeOccupied
     {
@@ -48,7 +50,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public OccupancyInfo[] Occupancies
     {
@@ -57,12 +59,12 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool IsOccupied => Occupancies is { Length: > 0 };
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public int CurrentValue
     {
@@ -76,12 +78,12 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     }
     
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasCurrentValue => CurrentValue > 0;    
     
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public bool HasOvercurrent => CurrentValue == -2;
 

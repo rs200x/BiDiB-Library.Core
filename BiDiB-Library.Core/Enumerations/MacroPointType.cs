@@ -1,5 +1,9 @@
-﻿namespace org.bidib.Net.Core.Enumerations;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 
+namespace org.bidib.Net.Core.Enumerations;
+
+[JsonConverter(typeof(StringEnumConverter))]
 public enum MacroPointType
 {
     Unknown = 0,

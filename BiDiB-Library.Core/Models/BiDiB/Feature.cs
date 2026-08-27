@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Text.Json.Serialization;
 using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
@@ -13,6 +13,7 @@ public class Feature : ModelBase
     private byte value;
 
     [XmlAttribute("featureCodeId")]
+    [JsonProperty("featureCodeId")]
     public byte FeatureId
     {
         get => featureId;
@@ -31,7 +32,7 @@ public class Feature : ModelBase
     }
 
     [XmlIgnore]
-    [JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]
     public BiDiBFeature FeatureType { get; private set; }
 

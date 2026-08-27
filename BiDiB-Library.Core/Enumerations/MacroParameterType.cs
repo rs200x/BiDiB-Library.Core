@@ -1,8 +1,12 @@
-﻿namespace org.bidib.Net.Core.Enumerations;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 
+namespace org.bidib.Net.Core.Enumerations;
+
+[JsonConverter(typeof(StringEnumConverter))]
 public enum MacroParameterType
 {
-    MACRO_PARA_SLOWDOWN = 1,
-    MACRO_PARA_REPEAT = 2,
-    MACRO_PARA_START_CLK = 3
+    MacroParameterSlowdown = 1,
+    MacroParameterRepeat = 2,
+    MacroParameterClockStart = 3
 }

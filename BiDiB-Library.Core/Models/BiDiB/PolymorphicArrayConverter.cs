@@ -36,7 +36,8 @@ public abstract class PolymorphicArrayConverter<TItem, TDiscriminator> : JsonCon
                 continue;
             }
 
-            var typeValue = (TDiscriminator)Enum.ToObject(typeof(TDiscriminator), typeToken.Value<int>());
+            var tokenValue = typeToken.Value<string>();
+            var typeValue = Enum.Parse<TDiscriminator>(tokenValue);
             var item = CreateItem(typeValue);
             if (item == null)
             {

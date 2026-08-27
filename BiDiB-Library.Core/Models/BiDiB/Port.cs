@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Xml.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Serialization;
 using org.bidib.Net.Core.Enumerations;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
@@ -18,12 +21,15 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 public abstract class Port
 {
     [XmlAttribute("number")]
+    [JsonProperty(Order = 3)]
     public int Number { get; set; }
 
     [XmlAttribute("name")]
+    [JsonProperty(Order = 2)]
     public string Name { get; set; }
 
     [XmlAttribute("disabled")]
+    [JsonProperty(Order = 1)]
     public bool Disabled { get; set; }
     
     public abstract NodePortType Type { get; }
@@ -154,6 +160,7 @@ public class OutputSwitchPair : Port
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOBehaviour")]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum IoBehaviour
 {
     OUTPUT,
@@ -167,6 +174,7 @@ public enum IoBehaviour
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOSwitchBehaviour")]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum IoSwitchBehaviour
 {
     LOW,
@@ -178,6 +186,7 @@ public enum IoSwitchBehaviour
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOInputBehaviour")]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum IoInputBehaviour
 {
     ACTIVE_LOW,
@@ -188,6 +197,7 @@ public enum IoInputBehaviour
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "LoadType")]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum LoadType
 {
     SWICH_ONLY,
