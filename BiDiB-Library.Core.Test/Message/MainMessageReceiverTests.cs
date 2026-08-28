@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -553,5 +554,148 @@ public class MainMessageReceiverTests : TestClass<MainMessageReceiver>
         var propValue = propertyExpression(node.GlobalOccupancies[3]);
         (Math.Abs(propValue - expectedValue) < 0.1).Should().BeTrue();
         node.GlobalOccupancies[3].Direction.Should().Be(DecoderDirection.BackwardDirection);
+    }
+
+    [TestMethod]
+    public void ProcessMessage_ShouldReturnGracefully_WhenNull()
+    {
+        // Act / Assert
+        Action act = () => Target.ProcessMessage(null);
+        act.Should().NotThrow();
+    }
+
+    [TestMethod]
+    public void ProcessMessage_ShouldIgnoreUnknownMessageType()
+    {
+        // Arrange — MSG_SYS_GET_MAGIC (0x01) has no handler registered
+        var bytes = GetBytes("03-00-01-01");
+        var message = new BiDiBInputMessage(bytes);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert
+        messageService.Verify(
+            x => x.SendMessage(It.IsAny<BiDiBMessage>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()),
+            Times.Never);
+    }
+
+    [TestMethod]
+    public void HandleNodeLost_ShouldResetMessageSequenceNumber()
+    {
+        // Arrange
+        var bytes = GetBytes("0C-00-28-8C-05-01-45-00-0D-79-00-01-EC-B3-FE");
+        var message = new NodeLostMessage(bytes);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert
+        messageService.Verify(x => x.ResetMessageSequenceNumber(message.NodeAddress));
+    }
+
+    [TestMethod]
+    public void HandleFeedbackMultiple_ShouldMirrorMessage_WhenNodeNull()
+    {
+        // Arrange
+        var bytes = GetBytes("06-00-25-A2-00-08-A0-D3-FE");
+        var message = new FeedbackMultipleMessage(bytes);
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns((BiDiBNode)null);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert
+        messageService.Verify(x =>
+            x.SendMessage(BiDiBMessage.MSG_BM_MIRROR_MULTIPLE, message.Address, message.MessageParameters));
+    }
+
+    [TestMethod]
+    public void HandleFeedbackCurrentMessage_ShouldSetCurrentValue()
+    {
+        // Arrange — MSG_BM_CURRENT=0xA7, feedbackNum=3, currentByte=0x0A
+        var bytes = GetBytes("05-00-10-A7-03-0A-FE");
+        var message = new FeedbackCurrentMessage(bytes);
+
+        var node = new BiDiBNode { FeedbackPorts = new FeedbackPort[4] };
+        var feedbackPort = new FeedbackPort { Number = 3 };
+        node.FeedbackPorts[3] = feedbackPort;
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns(node);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert
+        feedbackPort.CurrentValue.Should().Be(message.Value);
+    }
+
+    [TestMethod]
+    public void HandleFeedbackCurrentMessage_ShouldDoNothing_WhenNodeNull()
+    {
+        // Arrange
+        var bytes = GetBytes("05-00-10-A7-03-0A-FE");
+        var message = new FeedbackCurrentMessage(bytes);
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns((BiDiBNode)null);
+
+        // Act / Assert
+        Action act = () => Target.ProcessMessage(message);
+        act.Should().NotThrow();
+    }
+
+    [TestMethod]
+    public void HandleFeedbackCurrentMessage_ShouldNotSetValue_WhenPortOutOfRange()
+    {
+        // Arrange — feedbackNum=5 but only 4 ports exist
+        var bytes = GetBytes("05-00-10-A7-05-0A-FE");
+        var message = new FeedbackCurrentMessage(bytes);
+
+        var node = new BiDiBNode { FeedbackPorts = new FeedbackPort[4] };
+        for (var i = 0; i < 4; i++) node.FeedbackPorts[i] = new FeedbackPort { Number = i };
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns(node);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert — no port current value set, no exception
+        node.FeedbackPorts.All(p => p.CurrentValue == 0).Should().BeTrue();
+    }
+
+    [TestMethod]
+    public void HandleFeedbackAddressMessage_ShouldDoNothing_WhenNodeNull()
+    {
+        // Arrange
+        var bytes = GetBytes("08-00-18-A3-06-04-80-03-00-95-FE");
+        var addressMessage = new FeedbackAddressMessage(bytes);
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns((BiDiBNode)null);
+
+        // Act / Assert
+        Action act = () => Target.ProcessMessage(addressMessage);
+        act.Should().NotThrow();
+    }
+
+    [TestMethod]
+    public void HandleFeedbackDynStateMessage_ShouldSetDynValue_ForTemperature2()
+    {
+        HandleFeedbackDynStateMessage(
+            DynState.Temperature2,
+            o => o.Temperature ?? 0,
+            -29);
+    }
+
+    [TestMethod]
+    public void HandleFeedbackDynStateMessage_ShouldNotUpdateOccupancyState_ForReservedState()
+    {
+        // Arrange — DynState.Reserved = 0x00
+        var bytes = GetBytes($"08-00-00-AA-06-03-80-{(int)DynState.Reserved:X2}-E3-C9-FE");
+        var message = new FeedbackDynStateMessage(bytes);
+        var node = new BiDiBNode();
+        nodesFactory.Setup(x => x.GetNode(It.IsAny<byte[]>())).Returns(node);
+
+        // Act
+        Target.ProcessMessage(message);
+
+        // Assert — occupancy created but no state properties set
+        node.GlobalOccupancies[3].Temperature.Should().BeNull();
+        node.GlobalOccupancies[3].Quality.Should().BeNull();
     }
 }
