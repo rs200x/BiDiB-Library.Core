@@ -12,6 +12,7 @@ using org.bidib.Net.Core.Message;
 using org.bidib.Net.Core.Models;
 using org.bidib.Net.Core.Models.Messages.Output;
 using org.bidib.Net.Core.Services.Interfaces;
+using org.bidib.Net.Core.Services.Logging;
 using org.bidib.Net.Testing;
 
 namespace org.bidib.Net.Core.Test.Message;
@@ -22,6 +23,7 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
 {
     private Mock<IConnectionService> connectionServiceMock;
     private IBiDiBMessageExtractor messageExtractor;
+    private Mock<IDataMessageLogger> messageLogger;
 
     protected override void OnTestInitialize()
     {
@@ -29,7 +31,9 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
 
         connectionServiceMock = new Mock<IConnectionService>();
         messageExtractor = new BiDiBMessageExtractor(Mock.Of<IMessageFactory>());
-        Target = new BiDiBMessageService(connectionServiceMock.Object, messageExtractor, NullLoggerFactory.Instance);
+        messageLogger = new Mock<IDataMessageLogger>();
+        Target = new BiDiBMessageService(connectionServiceMock.Object, messageExtractor, messageLogger.Object,
+            NullLoggerFactory.Instance);
     }
 
     [TestMethod]
@@ -71,10 +75,11 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType().GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+        var dynMethod = Target.GetType()
+            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
 
         var message = new BiDiBOutputMessage(defaultAddress, BiDiBMessage.MSG_BM_CV);
-            
+
         // Act
         var sequence1 = (byte)dynMethod.Invoke(Target, [message]);
         var sequence2 = (byte)dynMethod.Invoke(Target, [message]);
@@ -87,23 +92,24 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
         sequence3.Should().Be(0x02);
         sequence4.Should().Be(0x03);
     }
-        
+
     [TestMethod]
     public void GetNextSequenceNumber_ShouldReturnNull_WhenLocalMessageType()
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType().GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+        var dynMethod = Target.GetType()
+            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
 
         var localTypes = Enum.GetValues<BiDiBMessage>().Where(x => x >= BiDiBMessage.MSG_LOCAL_LOGON).ToList();
 
         foreach (var type in localTypes)
         {
             var message = new BiDiBOutputMessage(defaultAddress, type);
-                
+
             // Act
             var sequence = (byte)dynMethod?.Invoke(Target, [message]);
-                
+
             // Assert
             sequence.Should().Be(0x00);
         }
@@ -114,10 +120,12 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType().GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
-        var start = (ConcurrentDictionary<int, byte>)Target.GetType().GetField("addressSequenceNumbers", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(Target);
+        var dynMethod = Target.GetType()
+            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+        var start = (ConcurrentDictionary<int, byte>)Target.GetType()
+            .GetField("addressSequenceNumbers", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(Target);
         start?.AddOrUpdate(0, 254, (_, value) => value);
-            
+
         var message = new BiDiBOutputMessage(defaultAddress, BiDiBMessage.MSG_BM_CV);
 
         // Act
@@ -207,7 +215,8 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         connectionServiceMock.Setup(x => x.ConnectionState)
-            .Returns(new ConnectionStateInfo(InterfaceConnectionState.Disconnected, InterfaceConnectionType.SerialPort));
+            .Returns(new ConnectionStateInfo(InterfaceConnectionState.Disconnected,
+                InterfaceConnectionType.SerialPort));
         var message = new BiDiBOutputMessage([0], BiDiBMessage.MSG_BM_CV);
 
         // Act
@@ -230,7 +239,8 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         connectionServiceMock.Setup(x => x.ConnectionState)
-            .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialPort));
+            .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected,
+                InterfaceConnectionType.SerialPort));
         var messages = new List<BiDiBOutputMessage> { new([0], BiDiBMessage.MSG_BM_CV) };
 
         // Act
@@ -248,7 +258,8 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         connectionServiceMock.Setup(x => x.ConnectionState)
-            .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialPort));
+            .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected,
+                InterfaceConnectionType.SerialPort));
         var messages = new List<BiDiBOutputMessage>
         {
             new([0], BiDiBMessage.MSG_BM_CV),
@@ -270,7 +281,8 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] address = [0];
-        var dynMethod = Target.GetType().GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+        var dynMethod = Target.GetType()
+            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
         var message = new BiDiBOutputMessage(address, BiDiBMessage.MSG_BM_CV);
 
         dynMethod!.Invoke(Target, [message]);

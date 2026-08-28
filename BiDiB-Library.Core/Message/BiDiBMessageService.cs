@@ -12,6 +12,7 @@ using org.bidib.Net.Core.Enumerations;
 using org.bidib.Net.Core.Models.Messages.Input;
 using org.bidib.Net.Core.Models.Messages.Output;
 using org.bidib.Net.Core.Services.Interfaces;
+using org.bidib.Net.Core.Services.Logging;
 using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Message;
@@ -28,8 +29,8 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 {
     private readonly IConnectionService connectionService;
     private readonly IBiDiBMessageExtractor messageExtractor;
+    private readonly IDataMessageLogger dataMessageLogger;
     private readonly ILogger<BiDiBMessageService> logger;
-    private readonly ILogger serviceLogger;
     private readonly BlockingCollection<BiDiBInputMessage> messageQueue;
     private readonly BlockingCollection<BiDiBOutputMessage> outputMessageQueue;
     private readonly ConcurrentDictionary<int, byte> addressSequenceNumbers;
@@ -49,14 +50,18 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private const int MessageBatchSize = 10; // Process multiple messages in batch when queue is full
 
     [ImportingConstructor]
-    public BiDiBMessageService(IConnectionService connectionService, IBiDiBMessageExtractor messageExtractor, ILoggerFactory loggerFactory)
+    public BiDiBMessageService(
+        IConnectionService connectionService, 
+        IBiDiBMessageExtractor messageExtractor,
+        IDataMessageLogger dataMessageLogger,
+        ILoggerFactory loggerFactory)
     {
         logger = loggerFactory.CreateLogger<BiDiBMessageService>();
-        serviceLogger = loggerFactory.CreateLogger(BiDiBConstants.LoggerContextMessage);
 
         this.connectionService = connectionService;
         this.connectionService.DataReceived += ProcessMessage;
         this.messageExtractor = messageExtractor;
+        this.dataMessageLogger = dataMessageLogger;
 
         messageQueue = new BlockingCollection<BiDiBInputMessage>(new ConcurrentQueue<BiDiBInputMessage>());
         outputMessageQueue = new BlockingCollection<BiDiBOutputMessage>(new ConcurrentQueue<BiDiBOutputMessage>());
@@ -342,10 +347,10 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         }
     }
 
-    private static int GetMessageSize(IList<byte> messageBytes)
+    private static int GetMessageSize(byte[] messageBytes)
     {
         var lastDataIndex = 0;
-        for (var i = 0; i < messageBytes.Count; i++)
+        for (var i = 0; i < messageBytes.Length; i++)
         {
             var data = messageBytes[i];
             if (data != 0)
@@ -386,26 +391,25 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     {
         if (!logger.IsEnabled(LogLevel.Debug)) { return; }
         logger.LogDebug("{Message}", inputMessage);
-        serviceLogger.LogDebug("{Message} {DataString}", inputMessage, inputMessage.Message.GetDataString());
+        dataMessageLogger.Log(inputMessage);
     }
 
     private void LogMessageOutput(BiDiBOutputMessage outputMessage, byte[] messageBytes)
     {
         if (!logger.IsEnabled(LogLevel.Debug)) { return; }
         logger.LogDebug("{Message}", outputMessage);
-
-        if (!serviceLogger.IsEnabled(LogLevel.Debug)) { return; }
+        
         if (outputMessage is MultiOutputMessage multiMessage)
         {
-            serviceLogger.LogDebug("{MessagePrefix} {Type,-25} {DataString}", BiDiBConstants.OutMessagePrefix, "\"MULTI_MESSAGE\"", messageBytes.GetDataString());
+            dataMessageLogger.Log(messageBytes, "\"MULTI_MESSAGE\"");
             foreach (var message in multiMessage.Messages)
             {
-                serviceLogger.LogDebug("{Message} {DataString}", message, message.GetMessageBytes().GetDataString());
+                dataMessageLogger.Log(message);
             }
         }
         else
         {
-            serviceLogger.LogDebug("{Message} {DataString}", outputMessage, outputMessage.GetMessageBytes().GetDataString());
+            dataMessageLogger.Log(outputMessage);
         }
     }
 
@@ -441,8 +445,6 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         cachedReceivers = [.. messageReceivers.Values];
         Interlocked.Increment(ref receiversVersion);
     }
-
-
 
     public void Dispose()
     {

@@ -3,6 +3,7 @@ using org.bidib.Net.Core.Message;
 using org.bidib.Net.Core.Services;
 using org.bidib.Net.Core.Services.ConnectionStrategies;
 using org.bidib.Net.Core.Services.Interfaces;
+using org.bidib.Net.Core.Services.Logging;
 
 namespace org.bidib.Net.Core;
 
@@ -27,5 +28,6 @@ public static class DependencyExtensions
         services.AddSingleton<IConnectionStrategy, DefaultStrategy>();
         services.AddSingleton<IConnectionStrategy, ConnectOnlyStrategy>();
         services.AddSingleton<IMessageFactory, MessageFactory>();
+        services.AddSingleton<IDataMessageLogger, DataMessageLogger>();
     }
 }
