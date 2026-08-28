@@ -249,7 +249,7 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
         // Assert
         var queue = GetOutputQueue();
         queue.Count.Should().Be(1);
-        queue.TryTake(out var item, 0);
+        queue.TryTake(out var item, 0, TestContext.CancellationToken);
         item.Should().NotBeOfType<MultiOutputMessage>();
     }
 
@@ -272,7 +272,7 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
         // Assert
         var queue = GetOutputQueue();
         queue.Count.Should().Be(1);
-        queue.TryTake(out var item, 0);
+        queue.TryTake(out var item, 0, TestContext.CancellationToken);
         item.Should().BeOfType<MultiOutputMessage>();
     }
 

@@ -16,7 +16,9 @@ namespace org.bidib.Net.Core.Controllers;
 [Localizable(false)]
 public class SerialPortController : ConnectionController<ISerialPortConfig>, ISerialPortController
 {
-    private readonly SerialPortWrapper serialPort;
+#pragma warning disable CA1859
+    private readonly ISerialPort serialPort;
+#pragma warning restore CA1859
     private readonly ILogger<SerialPortController> logger;
     private readonly ILogger rawLogger;
 

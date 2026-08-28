@@ -163,7 +163,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         logger.LogDebug("Input message queue processing finished");
     }
 
-    private void FillBatch(List<BiDiBInputMessage> batch)
+    private void FillBatch(ICollection<BiDiBInputMessage> batch)
     {
         while (batch.Count < MessageBatchSize && messageQueue.Count > 0 && messageQueue.TryTake(out var nextMessage, 0))
         {

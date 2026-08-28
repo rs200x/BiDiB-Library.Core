@@ -18,7 +18,6 @@ public interface IDataMessageLogger : ILoggingService
 [Export(typeof(IDataMessageLogger))]
 [PartCreationPolicy(CreationPolicy.Shared)]
 [method: ImportingConstructor]
-[SuppressMessage("Performance", "CA1873:Avoid potentially expensive logging")]
 public partial class DataMessageLogger(ILoggerFactory loggerFactory) : IDataMessageLogger
 {
     private readonly ILogger logger  = loggerFactory.CreateLogger(BiDiBConstants.LoggerContextMessage);
@@ -26,20 +25,26 @@ public partial class DataMessageLogger(ILoggerFactory loggerFactory) : IDataMess
     public void Log(BiDiBInputMessage inputMessage)
     {
         if(inputMessage == null || !logger.IsEnabled(LogLevel.Debug)) { return; }
+#pragma warning disable CA1873
         LogDataMessage(inputMessage.ToString(), inputMessage.Message.GetDataString());
+#pragma warning restore CA1873
     }
 
     public void Log(BiDiBOutputMessage outputMessage)
     {
         if(outputMessage == null || !logger.IsEnabled(LogLevel.Debug)) { return; }
+#pragma warning disable CA1873
         LogDataMessage(outputMessage.ToString(), outputMessage.GetMessageBytes().GetDataString());
+#pragma warning restore CA1873
     }
     
     public void Log(byte[] messageBytes, string type)
     {
         if(messageBytes == null || !logger.IsEnabled(LogLevel.Debug)) { return; }
         
+#pragma warning disable CA1873
         LogDataMessageWithPrefix(BiDiBConstants.OutMessagePrefix, type, messageBytes.GetDataString());
+#pragma warning restore CA1873
     }
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "{Message} {DataString}")]

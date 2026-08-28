@@ -40,5 +40,8 @@ public interface IBiDiBMessageProcessor
     IEnumerable<Port> GetPorts(BiDiBNode node, PortType portType, int expectedItems);
 
     IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages,
-        int timeout = 300) where TResponseMessage : BiDiBInputMessage;
+        int timeout) where TResponseMessage : BiDiBInputMessage;
+
+    IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages)
+        where TResponseMessage : BiDiBInputMessage;
 }

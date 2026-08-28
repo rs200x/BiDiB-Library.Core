@@ -129,15 +129,20 @@ public class BiDiBMessageProcessor : IBiDiBMessageProcessor
         where TResponseMessage : BiDiBInputMessage
     {
         return outputMessage == null ?
-            default
+            null
             : SendMessageMultiResponseMessage<TResponseMessage>(outputMessage.Address, [outputMessage], 1, timeout, acceptFromAnySender)
                 .FirstOrDefault();
     }
+    
+    public IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages) where TResponseMessage : BiDiBInputMessage
+    {
+        return SendMessages<TResponseMessage>(outputMessages, ResponseTimeout);
+    }
 
-    public IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages, int timeout = 300)
+    public IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages, int timeout)
         where TResponseMessage : BiDiBInputMessage
     {
-        if (outputMessages == null || !outputMessages.Any())
+        if (outputMessages == null || outputMessages.Count == 0)
         {
             return [];
         }

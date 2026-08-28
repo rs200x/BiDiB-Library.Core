@@ -1,7 +1,7 @@
 ﻿// ReSharper disable InconsistentNaming
 namespace org.bidib.Net.Core.Enumerations;
 
-public enum FirmwareUpdateStatus : byte
+public enum FirmwareUpdateStatus
 {
     BIDIB_MSG_FW_UPDATE_STAT_READY = 0x00,
     BIDIB_MSG_FW_UPDATE_STAT_EXIT = 0x01,
