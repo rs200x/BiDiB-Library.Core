@@ -22,14 +22,8 @@ using FeatureGetAllMessage = org.bidib.Net.Core.Models.Messages.Output.FeatureGe
 
 namespace org.bidib.Net.Core.Models;
 
-public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
+public partial class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
 {
-    private string fullUserName;
-    private int serialNumber;
-    private bool isEnabled;
-    private NodeState state;
-    private string stateInfo;
-
     public event EventHandler<PositionPortUpdatedEventArgs> PositionPortUpdated;
     public event EventHandler<OccupanciesCollectionUpdatedEventArgs> GlobalOccupanciesCollectionChanged;
     private const int DefaultTimeout = 500;
@@ -58,28 +52,28 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
     [XmlIgnore]
     public int SerialNumber
     {
-        get => serialNumber;
-        private set { Set(() => SerialNumber, ref serialNumber, value); }
+        get;
+        private set { Set(() => SerialNumber, ref field, value); }
     }
 
     public string FullUserName
     {
         get
         {
-            if (!string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(fullUserName) &&
-                fullUserName.StartsWith(UserName, StringComparison.CurrentCultureIgnoreCase))
+            if (!string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(field) &&
+                field.StartsWith(UserName, StringComparison.CurrentCultureIgnoreCase))
             {
-                return fullUserName;
+                return field;
             }
 
             if (!string.IsNullOrEmpty(UserName)) { return UserName; }
-            if (!string.IsNullOrEmpty(fullUserName)) { return fullUserName; }
+            if (!string.IsNullOrEmpty(field)) { return field; }
 
             var name = VendorProductId;
             if (!string.IsNullOrEmpty(ProductName)) { name += $" ({ProductName})"; }
             return name;
         }
-        set { Set(() => FullUserName, ref fullUserName, value); }
+        set { Set(() => FullUserName, ref field, value); }
     }
 
     public string ProductName { get; set; }
@@ -120,8 +114,8 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
 
     public bool IsEnabled
     {
-        get => isEnabled;
-        set => Set(() => IsEnabled, ref isEnabled, value);
+        get;
+        set => Set(() => IsEnabled, ref field, value);
     }
 
     /// <summary>
@@ -129,8 +123,8 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
     /// </summary>
     public NodeState State
     {
-        get => state;
-        set => Set(() => State, ref state, value);
+        get;
+        set => Set(() => State, ref field, value);
     }
 
     /// <summary>
@@ -138,8 +132,8 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
     /// </summary>
     public string StateInfo
     {
-        get => stateInfo;
-        set => Set(() => StateInfo, ref stateInfo, value);
+        get;
+        set => Set(() => StateInfo, ref field, value);
     }
 
     internal IBiDiBMessageProcessor MessageProcessor { get; }
@@ -152,7 +146,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
 
         if (uniqueIdBytes == null || uniqueIdBytes.Length < 7) { return; }
 
-        BitArray pidBits = new(new[] { uniqueIdBytes[3], uniqueIdBytes[4], uniqueIdBytes[5], uniqueIdBytes[6] });
+        BitArray pidBits = new([uniqueIdBytes[3], uniqueIdBytes[4], uniqueIdBytes[5], uniqueIdBytes[6]]);
         var newSerial = 0;
 
         for (var i = NumberOfProductIdBits; i < pidBits.Length; i++)
@@ -205,7 +199,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
     public ushort GetMagic(int timeout)
     {
         var magicMessage = SendMessage<SysMagicMessage>(BiDiBMessage.MSG_SYS_GET_MAGIC, timeout);
-        logger.LogDebug("Get magic processed: {Magic}", magicMessage?.Magic);
+        LogMagicProcessed(magicMessage?.Magic);
 
         if (magicMessage is not { MagicLow: 0x0d } || magicMessage.MagicHigh != 0xb0)
         {
@@ -439,7 +433,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
         ports.AddRange(GetPorts(PortType.Backlight, BiDiBFeature.FEATURE_CTRL_BACKLIGHT_COUNT));
         ports.AddRange(GetPorts(PortType.Switchpair, BiDiBFeature.FEATURE_CTRL_SWITCH_COUNT));
 
-        Ports = ports.ToArray();
+        Ports = [..ports];
     }
 
     private IEnumerable<Port> GetPorts(PortType portType, BiDiBFeature countFeature)
@@ -486,7 +480,7 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
 
     public ICollection<OccupancyInfo> GetOccupanciesByFilter(Func<OccupancyInfo, bool> filter)
     {
-        return GlobalOccupancies.Values.Where(filter).ToList();
+        return [..GlobalOccupancies.Values.Where(filter)];
     }
 
     public void AddOccupancy(OccupancyInfo occupancy)
@@ -525,8 +519,9 @@ public class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHost
             GlobalOccupancies.Clear();
         }
     }
+    
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Get magic processed: {Magic}")]
+    private partial void LogMagicProcessed(ushort? magic);
 
     #endregion
-
-
 }

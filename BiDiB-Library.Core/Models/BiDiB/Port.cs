@@ -2,7 +2,6 @@
 using System.Xml.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
-using Newtonsoft.Json.Serialization;
 using org.bidib.Net.Core.Enumerations;
 
 namespace org.bidib.Net.Core.Models.BiDiB;

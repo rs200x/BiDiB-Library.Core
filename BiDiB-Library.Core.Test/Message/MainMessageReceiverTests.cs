@@ -54,7 +54,7 @@ public class MainMessageReceiverTests : TestClass<MainMessageReceiver>
 
         // Act
         Target.ProcessMessage(message);
-        await Task.Delay(200);
+        await Task.Delay(200, TestContext.CancellationToken);
 
         // Assert
         nodesFactory.Verify(x => x.CreateNode(message.NodeAddress, message.UniqueId));
@@ -113,16 +113,16 @@ public class MainMessageReceiverTests : TestClass<MainMessageReceiver>
         var message = new FeedbackMultipleMessage(bytes);
 
         FeedbackPort[] ports =
-        {
-            new FeedbackPort { Number = 0, IsFree = false },
-            new FeedbackPort { Number = 1, IsFree = false },
-            new FeedbackPort { Number = 2, IsFree = false },
-            new FeedbackPort { Number = 3, IsFree = false },
-            new FeedbackPort { Number = 4, IsFree = false },
-            new FeedbackPort { Number = 5, IsFree = true },
-            new FeedbackPort { Number = 6, IsFree = false },
+        [
+            new() { Number = 0, IsFree = false },
+            new() { Number = 1, IsFree = false },
+            new() { Number = 2, IsFree = false },
+            new() { Number = 3, IsFree = false },
+            new() { Number = 4, IsFree = false },
+            new() { Number = 5, IsFree = true },
+            new() { Number = 6, IsFree = false }
             // set up only 7 ports to check out of range handling
-        };
+        ];
 
         var node = new BiDiBNode { FeedbackPorts = ports };
 

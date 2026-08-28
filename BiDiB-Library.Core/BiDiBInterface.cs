@@ -20,7 +20,7 @@ namespace org.bidib.Net.Core;
 
 [Export(typeof(IBiDiBInterface))]
 [PartCreationPolicy(CreationPolicy.Shared)]
-public sealed class BiDiBInterface : IBiDiBInterface
+public sealed partial class BiDiBInterface : IBiDiBInterface
 {
     private readonly IConnectionService connectionService;
     private readonly IBiDiBMessageService messageService;
@@ -30,7 +30,6 @@ public sealed class BiDiBInterface : IBiDiBInterface
     private readonly ILogger<BiDiBInterface> logger;
     private readonly IEnumerable<IMessageReceiver> messageReceivers;
     private readonly IEnumerable<IConnectionStrategy> connectionStrategies;
-    private ConnectionStateInfo connectionState;
     private bool isInitialized;
     private IConnectionStrategy currentConnectionStrategy;
 
@@ -182,7 +181,7 @@ public sealed class BiDiBInterface : IBiDiBInterface
         finally
         {
             watch.Stop();
-            logger.LogInformation("Node {NodeAddress} initialized in {Time:ss\\.fff}s", nodeAddress, watch.Elapsed);
+            LogNodeInitialized(nodeAddress, watch.Elapsed);
         }
 
         NodeAdded?.Invoke(this, new BiDiBNodeAddedEventArgs(newNode));
@@ -200,6 +199,9 @@ public sealed class BiDiBInterface : IBiDiBInterface
             newNode.Enable();
         }
     }
+    
+    [LoggerMessage(Level = LogLevel.Information, Message = "Node {NodeAddress} initialized in {Time:ss'.'fff}s")]
+    private partial void LogNodeInitialized(string nodeAddress, TimeSpan time);
 
     private static void InitializeNode(BiDiBNode newNode)
     {
@@ -244,11 +246,11 @@ public sealed class BiDiBInterface : IBiDiBInterface
 
     public ConnectionStateInfo ConnectionState
     {
-        get => connectionState;
+        get;
         private set
         {
-            connectionState = value;
-            OnConnectionStatusChanged(connectionState);
+            field = value;
+            OnConnectionStatusChanged(field);
         }
     }
 

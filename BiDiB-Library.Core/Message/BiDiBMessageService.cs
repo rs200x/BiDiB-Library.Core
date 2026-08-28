@@ -255,7 +255,9 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             catch (OperationCanceledException operationCanceled)
             {
                 if (logger.IsEnabled(LogLevel.Debug))
+                {
                     logger.LogDebug("Output message queue processing: {Message}", operationCanceled.Message);
+                }
                 continue;
             }
 
@@ -392,6 +394,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         if (!logger.IsEnabled(LogLevel.Debug)) { return; }
         logger.LogDebug("{Message}", outputMessage);
 
+        if (!serviceLogger.IsEnabled(LogLevel.Debug)) { return; }
         if (outputMessage is MultiOutputMessage multiMessage)
         {
             serviceLogger.LogDebug("{MessagePrefix} {Type,-25} {DataString}", BiDiBConstants.OutMessagePrefix, "\"MULTI_MESSAGE\"", messageBytes.GetDataString());
@@ -406,6 +409,8 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         }
     }
 
+    #endregion
+    
     public void Register(IMessageReceiver messageReceiver)
     {
         if (messageReceiver == null || messageReceivers.ContainsKey(messageReceiver.GetHashCode()))
@@ -437,7 +442,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         Interlocked.Increment(ref receiversVersion);
     }
 
-    #endregion
+
 
     public void Dispose()
     {

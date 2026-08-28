@@ -16,22 +16,16 @@ namespace org.bidib.Net.Core.Controllers;
 [Localizable(false)]
 public class SerialPortController : ConnectionController<ISerialPortConfig>, ISerialPortController
 {
-    private readonly ISerialPort serialPort;
+    private readonly SerialPortWrapper serialPort;
     private readonly ILogger<SerialPortController> logger;
     private readonly ILogger rawLogger;
 
-    private sealed class SerialPortWrapper : SerialPort, ISerialPort
-    {
-
-    }
+    private sealed class SerialPortWrapper : SerialPort, ISerialPort;
 
     public SerialPortController(ILoggerFactory loggerFactory)
     {
-        if (loggerFactory == null)
-        {
-            throw new ArgumentNullException(nameof(loggerFactory));
-        }
-        
+        ArgumentNullException.ThrowIfNull(loggerFactory);
+
         logger = loggerFactory.CreateLogger<SerialPortController>();
         rawLogger = loggerFactory.CreateLogger(BiDiBConstants.LoggerContextRaw);
 
@@ -59,10 +53,7 @@ public class SerialPortController : ConnectionController<ISerialPortConfig>, ISe
         // close if open, just in case
         Close();
 
-        if (config == null)
-        {
-            throw new ArgumentNullException(nameof(config));
-        }
+        ArgumentNullException.ThrowIfNull(config);
 
         if (config.Baudrate != 19200 && config.Baudrate != 115200 && config.Baudrate != 1_000_000)
         {

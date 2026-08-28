@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Reflection;
-using System.Threading;
+using System.Threading.Tasks;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using org.bidib.Net.Core.Enumerations;
@@ -8,82 +8,81 @@ using org.bidib.Net.Core.Models.BiDiB;
 using org.bidib.Net.Testing;
 using Timer = System.Timers.Timer;
 
-namespace org.bidib.Net.Core.Test.Models
+namespace org.bidib.Net.Core.Test.Models;
+
+[TestClass]
+[TestCategory(TestCategory.UnitTest)]
+public class OccupancyInfoTests : TestClass<OccupancyInfo>
 {
-    [TestClass]
-    [TestCategory(TestCategory.UnitTest)]
-    public class OccupancyInfoTests : TestClass<OccupancyInfo>
+    protected override void OnTestInitialize()
     {
-        protected override void OnTestInitialize()
-        {
-            base.OnTestInitialize();
+        base.OnTestInitialize();
 
-            Target = new OccupancyInfo();
-        }
+        Target = new OccupancyInfo();
+    }
 
-        [TestMethod]
-        [DataRow(nameof(OccupancyInfo.Address), (ushort)1)]
-        [DataRow(nameof(OccupancyInfo.Container1), 1)]
-        [DataRow(nameof(OccupancyInfo.Container2), 1)]
-        [DataRow(nameof(OccupancyInfo.Container3), 1)]
-        [DataRow(nameof(OccupancyInfo.Direction), DecoderDirection.BackwardDirection)]
-        [DataRow(nameof(OccupancyInfo.Speed), 20)]
-        [DataRow(nameof(OccupancyInfo.Temperature), 20)]
-        [DataRow(nameof(OccupancyInfo.Quality), 20)]
-        public void PropertyChange_ShouldSetIsAliveAndLastUpdate(string propertyName, object value)
-        {
-            // Arrange
-            PropertyInfo pi = typeof(OccupancyInfo).GetProperty(propertyName);
-            pi.Should().NotBeNull();
+    [TestMethod]
+    [DataRow(nameof(OccupancyInfo.Address), (ushort)1)]
+    [DataRow(nameof(OccupancyInfo.Container1), 1)]
+    [DataRow(nameof(OccupancyInfo.Container2), 1)]
+    [DataRow(nameof(OccupancyInfo.Container3), 1)]
+    [DataRow(nameof(OccupancyInfo.Direction), DecoderDirection.BackwardDirection)]
+    [DataRow(nameof(OccupancyInfo.Speed), 20)]
+    [DataRow(nameof(OccupancyInfo.Temperature), 20)]
+    [DataRow(nameof(OccupancyInfo.Quality), 20)]
+    public void PropertyChange_ShouldSetIsAliveAndLastUpdate(string propertyName, object value)
+    {
+        // Arrange
+        var pi = typeof(OccupancyInfo).GetProperty(propertyName);
+        pi.Should().NotBeNull();
 
-            // Act
-            pi.SetValue(Target, value);
+        // Act
+        pi.SetValue(Target, value);
 
-            // Assert
-            Target.IsAlive.Should().BeTrue();
-            Target.LastUpdate.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(50));
-        }
+        // Assert
+        Target.IsAlive.Should().BeTrue();
+        Target.LastUpdate.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(50));
+    }
 
-        [TestMethod]
-        public void TimerEvent_ShouldSetIsAliveToFalse()
-        {
-            // Arrange
-            ((Timer)Target.GetType().GetField("resetTimer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Target)).Interval = 50;
+    [TestMethod]
+    public async Task TimerEvent_ShouldSetIsAliveToFalse()
+    {
+        // Arrange
+        ((Timer)Target.GetType().GetField("resetTimer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Target)).Interval = 50;
 
-            // Act
-            Target.Container1 = 20;
-            Thread.Sleep(100);
+        // Act
+        Target.Container1 = 20;
+        await Task.Delay(100, TestContext.CancellationToken);
 
-            // Assert
-            Target.IsAlive.Should().BeFalse();
-        }
+        // Assert
+        Target.IsAlive.Should().BeFalse();
+    }
 
-        [TestMethod]
-        public void ToString_ShouldReturnAddressValue()
-        {
-            // Arrange
-            Target.Address = 100;
+    [TestMethod]
+    public void ToString_ShouldReturnAddressValue()
+    {
+        // Arrange
+        Target.Address = 100;
 
-            // Act
-            string stringValue = Target.ToString();
+        // Act
+        var stringValue = Target.ToString();
 
-            // Assert
-            stringValue.Should().Be("OccupancyInfo A:100");
-        }
+        // Assert
+        stringValue.Should().Be("OccupancyInfo A:100");
+    }
 
-        [TestMethod]
-        public void Dispose_ShouldDisposeTimer()
-        {
-            // Arrange
-            var timer = ((Timer)Target.GetType().GetField("resetTimer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Target));
-            var timerDisposed = false;
-            timer.Disposed += (_, _) => timerDisposed = true;
+    [TestMethod]
+    public void Dispose_ShouldDisposeTimer()
+    {
+        // Arrange
+        var timer = ((Timer)Target.GetType().GetField("resetTimer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Target));
+        var timerDisposed = false;
+        timer.Disposed += (_, _) => timerDisposed = true;
 
-            // Act
-            Target.Dispose();
+        // Act
+        Target.Dispose();
 
-            // Assert
-            timerDisposed.Should().BeTrue();
-        }
+        // Assert
+        timerDisposed.Should().BeTrue();
     }
 }

@@ -14,7 +14,7 @@ namespace org.bidib.Net.Core.Message;
 
 [Export(typeof(IMessageReceiver))]
 [PartCreationPolicy(CreationPolicy.Shared)]
-public class MainMessageReceiver : IMessageReceiver
+public partial class MainMessageReceiver : IMessageReceiver
 {
     private readonly ILogger<MainMessageReceiver> logger;
     private readonly IBiDiBMessageService messageService;
@@ -292,13 +292,16 @@ public class MainMessageReceiver : IMessageReceiver
             }
             default:
             {
-                logger.LogDebug("Dyn state {DynState} is not handled to occupancy!", dynState);
+                LogUnhandledDynState(dynState);
                 break;
             }
         }
 
     }
 
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Dyn state {DynState} is not handled to occupancy!")]
+    private partial void LogUnhandledDynState(DynState dynState);
+    
     private static void SetTemperature(OccupancyInfo occupancyInfo, int value)
     {
         occupancyInfo.Temperature = value switch

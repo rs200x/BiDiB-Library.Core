@@ -30,11 +30,8 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
 
     protected SocketController(ILoggerFactory loggerFactory)
     {
-        if (loggerFactory == null)
-        {
-            throw new ArgumentNullException(nameof(loggerFactory));
-        }
-        
+        ArgumentNullException.ThrowIfNull(loggerFactory);
+
         logger = loggerFactory.CreateLogger<SocketController>();
         rawLogger = loggerFactory.CreateLogger(BiDiBConstants.LoggerContextRaw);
     }
@@ -49,10 +46,7 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
     
     public override void Initialize(TConfig config)
     {
-        if (Equals(config, default(TConfig)))
-        {
-            throw new ArgumentNullException(nameof(config));
-        }
+        ArgumentNullException.ThrowIfNull(config);
 
         try
         {
