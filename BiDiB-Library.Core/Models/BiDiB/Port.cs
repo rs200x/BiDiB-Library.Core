@@ -41,9 +41,11 @@ public class InputKey : Port
     public override NodePortType Type => NodePortType.InputKey;
 
     [XmlAttribute("ioInputBehaviour")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public IoInputBehaviour IoInputBehaviour { get; set; }
     
     [XmlAttribute("switchOffTime")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int SwitchOffTime { get; set; }
 }
 
@@ -77,21 +79,27 @@ public class OutputLight : Port
     public override NodePortType Type => NodePortType.OutputLight;
 
     [XmlAttribute("brightnessOff")]
+    //[JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int BrightnessOff { get; set; }
 
     [XmlAttribute("brightnessOn")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int BrightnessOn { get; set; }
 
     [XmlAttribute("dimmingDownSpeed")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int DimmingDownSpeed { get; set; }
 
     [XmlAttribute("dimmingUpSpeed")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int DimmingUpSpeed { get; set; }
 
     [XmlAttribute("rgbValue")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int Rgb { get; set; }
     
     [XmlAttribute("transitionTime")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int TransitionTime { get; set; }
 }
 
@@ -132,15 +140,19 @@ public class OutputSwitch : Port
     public override NodePortType Type => NodePortType.OutputSwitch;
     
     [XmlAttribute("ioBehaviour")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public IoBehaviour IoBehaviour { get; set; }
 
     [XmlAttribute("switchOffTime")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int SwitchOffTime { get; set; }
 
     [XmlAttribute("ioSwitchBehaviour")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public IoSwitchBehaviour IoSwitchBehaviour { get; set; }
     
     [XmlAttribute("loadType")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public LoadType LoadType { get; set; }
 }
 
@@ -162,13 +174,13 @@ public class OutputSwitchPair : Port
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoBehaviour
 {
-    OUTPUT,
-    HIGH_PULSE,
-    LOW_PULSE,
-    TRI_STATE,
-    INPUT_PULLUP,
-    INPUT_PULLDOWN,
-    OUTPUT_LOW_ACTIVE,
+    Output,
+    HighPulse,
+    LowPulse,
+    TriState,
+    InputPullup,
+    InputPulldown,
+    OutputPullActive,
 }
 
 [Serializable]
@@ -176,11 +188,11 @@ public enum IoBehaviour
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoSwitchBehaviour
 {
-    LOW,
-    HIGH,
+    Low,
+    High,
     Z,
-    WEAK_LOW,
-    WEAK_HIGH
+    WeakLow,
+    WeakHigh
 }
 
 [Serializable]
@@ -188,10 +200,10 @@ public enum IoSwitchBehaviour
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoInputBehaviour
 {
-    ACTIVE_LOW,
-    ACTIVE_HIGH,
-    ACTIVE_LOW_PULLUP,
-    ACTIVE_HIGH_PULLDOWN
+    ActiveLow,
+    ActiveHigh,
+    ActiveLowPullup,
+    ActiveLowPulldown
 }
 
 [Serializable]
@@ -199,9 +211,9 @@ public enum IoInputBehaviour
 [JsonConverter(typeof(StringEnumConverter))]
 public enum LoadType
 {
-    SWICH_ONLY,
-    RESISTIVE,
-    MAG_COIL_NO_LIMITSTOP,
+    SwitchOnly,
+    Resistive,
+    MagCoilNoLimitstop,
     MAG_COIL_WITH_LIMITSTOP,
     UNKNOWN
 }

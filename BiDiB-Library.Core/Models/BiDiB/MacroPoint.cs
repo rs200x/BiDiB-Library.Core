@@ -48,6 +48,7 @@ public class MacroPointAccessoryNotification : MacroPoint
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionAccessoryNotification
 {
     Okay,
@@ -67,6 +68,7 @@ public class MacroPointCriticalSection : MacroPoint
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionCriticalSection
 {
     Begin,
@@ -98,6 +100,7 @@ public class MacroPointDelay : MacroPoint
 
 [Serializable]
 [XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionDelay
 {
     Fixed = 0,
@@ -173,7 +176,6 @@ public class MacroPointMacro : MacroPoint
 public enum FunctionMacro
 {
     Start = 0,
-    [EnumMember(Value = "STOP")]
     Stop = 1,
     End = 3
 }
@@ -243,9 +245,7 @@ public enum FunctionOutputLight
 {
     TurnOff,
     TurnOn,
-    [EnumMember(Value = "DIM_DOWN")]
     DimDown,
-    [EnumMember(Value = "DIM_UP")]
     DimUp,
     NeonFlicker,
     BlinkA,
