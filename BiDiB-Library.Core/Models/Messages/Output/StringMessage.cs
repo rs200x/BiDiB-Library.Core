@@ -10,11 +10,14 @@ public class StringMessage : BiDiBOutputMessage
     {
         Namespace = @namespace;
         StringId = stringId;
-        StringSize = (byte)value.Trim().Length;
-        StringValue = value;
+        var trimmedValue = value.Trim();
+        StringValue = trimmedValue;
+
+        // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
+        var stringBytes = trimmedValue.GetBytesWithLength(Namespace.GetStringEncoding());
+        StringSize = stringBytes[0];
 
         var parameters = new List<byte> { (byte)Namespace, StringId };
-        var stringBytes = value.Trim().GetBytesWithLength();
         parameters.AddRange(stringBytes);
         Parameters = parameters.ToArray();       
     }

@@ -1,6 +1,5 @@
-﻿using System;
-using System.Text;
-using org.bidib.Net.Core.Enumerations;
+﻿using org.bidib.Net.Core.Enumerations;
+using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Models.Messages.Input;
 
@@ -13,14 +12,10 @@ public class StringMessage : BiDiBInputMessage
         StringId = MessageParameters[1];
         StringSize = MessageParameters[2];
 
-        StringBuilder sb = new();
-
-        for (var i = 3; i < StringSize + 3; i++)
-        {
-            sb.Append(Convert.ToChar(MessageParameters[i]));
-        }
-
-        StringValue = sb.ToString();
+        // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
+        StringValue = StringSize > 0
+            ? Namespace.GetStringEncoding().GetString(MessageParameters, 3, StringSize)
+            : string.Empty;
     }
 
     public string StringValue { get; }

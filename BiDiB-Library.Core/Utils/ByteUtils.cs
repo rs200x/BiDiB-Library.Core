@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using org.bidib.Net.Core.Enumerations;
 
 namespace org.bidib.Net.Core.Utils;
@@ -16,7 +17,7 @@ public static class ByteUtils
 
     public static string GetBitString(this byte @byte)
     {
-        var array = new BitArray(new[] { @byte });
+        var array = new BitArray([@byte]);
         return string.Join(string.Empty, array.OfType<bool>().Select(x => x ? '1' : '0'));
     }
     
@@ -51,7 +52,7 @@ public static class ByteUtils
     public static ushort GetDecoderAddress(byte low, byte high)
     {
         var addrHigh = Convert.ToByte(high & 0x3f);
-        return BitConverter.ToUInt16(new[] { low, addrHigh }, 0);
+        return BitConverter.ToUInt16([low, addrHigh], 0);
     }
 
     public static DecoderDirection GetDecoderDirection(this byte addressHigh)
@@ -68,19 +69,36 @@ public static class ByteUtils
     {
         if (string.IsNullOrEmpty(value))
         {
-            return new byte[] { 0 };
+            return [0];
         }
 
-        List<byte> parameters = new() { Convert.ToByte(value.Length) };
+        List<byte> parameters = [Convert.ToByte(value.Length)];
         parameters.AddRange(value.Select(Convert.ToByte));
         return parameters.ToArray();
     }
+
+    public static byte[] GetBytesWithLength(this string value, Encoding encoding)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return [0];
+        }
+
+        var stringBytes = encoding.GetBytes(value);
+        List<byte> parameters = [Convert.ToByte(stringBytes.Length)];
+        parameters.AddRange(stringBytes);
+        return parameters.ToArray();
+    }
+
+    // Namespace 0 (NodeInfo) is coded ISO 8859-1, all other string namespaces are coded utf-8.
+    public static Encoding GetStringEncoding(this StringNamespace @namespace) =>
+        @namespace == StringNamespace.NodeInfo ? Encoding.GetEncoding("ISO-8859-1") : Encoding.UTF8;
 
     public static byte[] GetBytesFromDataString(this string value)
     {
         if (string.IsNullOrEmpty(value))
         {
-            return Array.Empty<byte>();
+            return [];
         }
 
         var parameters = value.Split('-');
@@ -96,7 +114,7 @@ public static class ByteUtils
 
     public static IEnumerable<byte[]> SplitByFirst(this byte[] bytes)
     {
-        List<byte[]> messages = new();
+        List<byte[]> messages = [];
 
         var allSplit = false;
         do
