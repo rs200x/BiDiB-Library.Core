@@ -1,0 +1,21 @@
+﻿using org.bidib.Net.Core.Enumerations;
+using org.bidib.Net.Core.Utils;
+
+namespace org.bidib.Net.Core.Models.Messages.Output;
+
+public class StringSetMessage : StringMessage
+{
+    public StringSetMessage(byte[] address, StringNamespace @namespace, byte stringId, string value, byte[] target) :
+        this(address, @namespace, stringId, value)
+    {
+        Target = target;
+        Parameters = [..Parameters, ..target];
+    }
+
+    public StringSetMessage(byte[] address, StringNamespace @namespace, byte stringId, string value) : base(address,
+        @namespace, stringId, value, BiDiBMessage.MSG_STRING_SET){}
+    
+    public byte[] Target { get; set; }
+
+    public override string ToString() => $"{base.ToString()}, NS: {Namespace}, Id: {StringId}, Size: {StringSize}, Value: {StringValue}, Target: {Target.GetDataString()}";
+}

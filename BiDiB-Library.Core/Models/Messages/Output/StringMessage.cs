@@ -6,7 +6,10 @@ namespace org.bidib.Net.Core.Models.Messages.Output;
 
 public class StringMessage : BiDiBOutputMessage
 {
-    public StringMessage(byte[] address, StringNamespace @namespace, byte stringId, string value) : base(address, BiDiBMessage.MSG_STRING)
+    public StringMessage(byte[] address, StringNamespace @namespace, byte stringId, string value) : this(address,
+        @namespace, stringId, value, BiDiBMessage.MSG_STRING){}
+    
+    public StringMessage(byte[] address, StringNamespace @namespace, byte stringId, string value, BiDiBMessage type) : base(address, type)
     {
         Namespace = @namespace;
         StringId = stringId;
