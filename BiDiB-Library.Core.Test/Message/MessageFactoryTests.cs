@@ -83,7 +83,7 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         Assert.IsNotNull(message);
         message.VendorProducerId.Should().Be("V 0D P 6800F1EA");
         message.HexUId.Should().Be("DA.00.0D.68.00.F1.EA");
-        message.Fingerprint.Should().Be(0);
+        message.MainHash.Should().Be(0);
     }
 
     [TestMethod]
@@ -99,7 +99,7 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         Assert.IsNotNull(message);
         message.VendorProducerId.Should().Be("V 0D P 6800F1EA");
         message.HexUId.Should().Be("DA.00.0D.68.00.F1.EA");
-        message.Fingerprint.Should().Be(1875778432);
+        message.MainHash.Should().Be(1875778432);
     }
 
     [TestMethod]
