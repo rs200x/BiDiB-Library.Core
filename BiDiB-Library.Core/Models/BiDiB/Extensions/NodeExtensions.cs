@@ -201,4 +201,10 @@ public static class NodeExtensions
                && (enabledFeature.Value & 4) == 4
                && (extFeature.Value & 4) == 4;
     }
+    
+    public static bool SupportsObjectNames(this Node node)
+    {
+        var namespacesAvailable = node.GetFeature(BiDiBFeature.FEATURE_STRING_NAMESPACES_AVAILABLE)?.Value ?? 0;
+        return (namespacesAvailable & 16) == 16;
+    }
 }
