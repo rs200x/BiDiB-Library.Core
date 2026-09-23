@@ -17,17 +17,19 @@ public class StringMessage : BiDiBOutputMessage
         StringValue = trimmedValue;
 
         // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
-        var stringBytes = trimmedValue.GetBytesWithLength(Namespace.GetStringEncoding());
-        StringSize = stringBytes[0];
+        StringBytes = trimmedValue.GetBytesWithLength(Namespace.GetStringEncoding());
+        StringSize = StringBytes[0];
 
         var parameters = new List<byte> { (byte)Namespace, StringId };
-        parameters.AddRange(stringBytes);
-        Parameters = parameters.ToArray();       
+        parameters.AddRange(StringBytes);
+        Parameters = [..parameters];       
     }
 
     public string StringValue { get; }
 
     public byte StringSize { get; }
+    
+    protected byte[] StringBytes { get; }
 
     public byte StringId { get; }
 

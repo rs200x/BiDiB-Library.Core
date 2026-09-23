@@ -9,7 +9,11 @@ public class StringSetMessage : StringMessage
         this(address, @namespace, stringId, value)
     {
         Target = target;
-        Parameters = [..Parameters, ..target];
+
+        if (@namespace == StringNamespace.ObjectNames)
+        {
+            Parameters = [(byte)Namespace, StringId, ..target, ..StringBytes];
+        }
     }
 
     public StringSetMessage(byte[] address, StringNamespace @namespace, byte stringId, string value) : base(address,
@@ -17,5 +21,5 @@ public class StringSetMessage : StringMessage
     
     public byte[] Target { get; set; }
 
-    public override string ToString() => $"{base.ToString()}, NS: {Namespace}, Id: {StringId}, Size: {StringSize}, Value: {StringValue}, Target: {Target.GetDataString()}";
+    public override string ToString() => $"{base.ToString()}, NS: {Namespace}, Id: {StringId}, Target: {Target.GetDataString()}, Size: {StringSize}, Value: {StringValue}";
 }

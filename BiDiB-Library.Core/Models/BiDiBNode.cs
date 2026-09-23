@@ -19,6 +19,7 @@ using SysProtocolMessage = org.bidib.Net.Core.Models.Messages.Input.SysProtocolM
 using FeatureCountMessage = org.bidib.Net.Core.Models.Messages.Input.FeatureCountMessage;
 using FeatureMessage = org.bidib.Net.Core.Models.Messages.Input.FeatureMessage;
 using FeatureGetAllMessage = org.bidib.Net.Core.Models.Messages.Output.FeatureGetAllMessage;
+using StringGetMessage = org.bidib.Net.Core.Models.Messages.Output.StringGetMessage;
 
 namespace org.bidib.Net.Core.Models;
 
@@ -329,8 +330,8 @@ public partial class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHo
 
     private void GetNames()
     {
-        SendMessage<Messages.Input.StringMessage>( BiDiBMessage.MSG_STRING_GET, DefaultTimeout, 0, 0 );
-        SendMessage<Messages.Input.StringMessage>(BiDiBMessage.MSG_STRING_GET, DefaultTimeout, 0, 1 );
+        SendMessage<Messages.Input.StringMessage>(new StringGetMessage(Address, StringNamespace.NodeInfo,0, []));
+        SendMessage<Messages.Input.StringMessage>(new StringGetMessage(Address, StringNamespace.NodeInfo,1, []));
     }
 
     private void GetFeedbackInfo(Feature feature)
