@@ -32,7 +32,7 @@ steps:
       nugetConfigPath: 'nuget.config'
       restoreArguments: '/property:Configuration=$(BuildConfiguration)'
 
-  - task: SonarCloudPrepare@3
+  - task: SonarCloudPrepare@4.2.6
     inputs:
       SonarCloud: 'rs200x'
       organization: 'rs200x-github'
@@ -61,9 +61,9 @@ steps:
       codeCoverageEnabled: true
       runSettingsFile: '$(System.DefaultWorkingDirectory)\CodeCoverage.runsettings'
 
-  - task: SonarCloudAnalyze@3
+  - task: SonarCloudAnalyze@4.2.6
 
-  - task: ResharperCli@2
+  - task: ResharperCli@2.0.16
     enabled: false
     displayName: "Run R# Code Analysis"
     continueOnError: true
@@ -73,7 +73,7 @@ steps:
       failBuildOnCodeIssues: false
       additionalArguments: '--properties:Configuration=$(buildConfiguration)'
 
-  - task: BuildQualityChecks@10
+  - task: BuildQualityChecks@10.0.0
     continueOnError: true
     inputs:
       checkWarnings: true
@@ -120,6 +120,6 @@ steps:
       publishVstsFeed: '318ba8a7-6ebb-41b0-994d-1baee3e08af0'
       allowPackageConflicts: true
 
-  - task: SonarCloudPublish@3
+  - task: SonarCloudPublish@4.2.6
     inputs:
       pollingTimeoutSec: "300"
