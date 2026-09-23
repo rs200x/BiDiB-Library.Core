@@ -10,7 +10,7 @@ public class SysUniqueIdMessage : BiDiBInputMessage
 {
     // Layout: 7 bytes UniqueId, optional 4 byte overall Fingerprint,
     // optional list of up to 8 HASH_PAIR (1 byte D_BUCKET + 4 byte hash each).
-    private const int HashPairSize = 5;
+    private const int FingerprintPairSize = 5;
 
     public SysUniqueIdMessage(byte[] messageBytes) : base(messageBytes, BiDiBMessage.MSG_SYS_UNIQUE_ID, 7)
     {
@@ -21,29 +21,29 @@ public class SysUniqueIdMessage : BiDiBInputMessage
         VendorId = MessageParameters[2];
         ProducerId = [MessageParameters[3], MessageParameters[4], MessageParameters[5], MessageParameters[6]];
 
-        MainHash = 0;
-        var bucketHashes = new Dictionary<NodeHashBucketType, int>();
+        MainFingerprint = 0;
+        var bucketFingerprints = new Dictionary<NodeFingerprintBucketType, int>();
 
         if (MessageParameters.Length >= 11)
         {
-            MainHash = BitConverter.ToInt32(MessageParameters, 7);
+            MainFingerprint = BitConverter.ToInt32(MessageParameters, 7);
 
             var index = 11;
-            while (index + HashPairSize <= MessageParameters.Length)
+            while (index + FingerprintPairSize <= MessageParameters.Length)
             {
-                var bucket = (NodeHashBucketType)MessageParameters[index];
+                var bucket = (NodeFingerprintBucketType)MessageParameters[index];
                 var hash = BitConverter.ToInt32(MessageParameters, index + 1);
-                bucketHashes.Add(bucket, hash);
-                index += HashPairSize;
+                bucketFingerprints.Add(bucket, hash);
+                index += FingerprintPairSize;
             }
         }
 
-        BucketHashes = bucketHashes;
+        BucketFingerprints = bucketFingerprints;
     }
 
-    public int MainHash { get; set; }
+    public int MainFingerprint { get; set; }
 
-    public IReadOnlyDictionary<NodeHashBucketType, int> BucketHashes { get; }
+    public IReadOnlyDictionary<NodeFingerprintBucketType, int> BucketFingerprints { get; }
 
     public byte[] UniqueId { get; }
 
@@ -59,10 +59,10 @@ public class SysUniqueIdMessage : BiDiBInputMessage
 
     public override string ToString()
     {
-        var fingerprintsString = BucketHashes.Count > 0
-            ? $", Bs: {string.Join(", ", BucketHashes.Select(f => f.ToString()))}"
+        var fingerprintsString = BucketFingerprints.Count > 0
+            ? $", Bs: {string.Join(", ", BucketFingerprints.Select(f => f.ToString()))}"
             : string.Empty;
 
-        return $"{base.ToString()}, ID:{HexUId}, MH:{MainHash}{fingerprintsString}";
+        return $"{base.ToString()}, ID:{HexUId}, MF:{MainFingerprint}{fingerprintsString}";
     }
 }

@@ -83,7 +83,7 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         Assert.IsNotNull(message);
         message.VendorProducerId.Should().Be("V 0D P 6800F1EA");
         message.HexUId.Should().Be("DA.00.0D.68.00.F1.EA");
-        message.MainHash.Should().Be(0);
+        message.MainFingerprint.Should().Be(0);
     }
 
     [TestMethod]
@@ -99,7 +99,26 @@ public class MessageFactoryTests : TestClass<MessageFactory>
         Assert.IsNotNull(message);
         message.VendorProducerId.Should().Be("V 0D P 6800F1EA");
         message.HexUId.Should().Be("DA.00.0D.68.00.F1.EA");
-        message.MainHash.Should().Be(1875778432);
+        message.MainFingerprint.Should().Be(1875778432);
+    }
+
+    [TestMethod]
+    public void CreateInputMessage_ShouldReturnSysUniqueIdMessageWithFingerprintAndBucketFingerprints()
+    {
+        // Arrange
+        var bytes = GetBytes("18-00-04-84-DA-00-0D-68-00-F1-EA-80-1B-CE-6F-01-78-56-34-12-02-0D-0C-0B-0A-FE");
+
+        // Act
+        var message = Target.CreateInputMessage(bytes) as SysUniqueIdMessage;
+
+        // Assert
+        Assert.IsNotNull(message);
+        message.VendorProducerId.Should().Be("V 0D P 6800F1EA");
+        message.HexUId.Should().Be("DA.00.0D.68.00.F1.EA");
+        message.MainFingerprint.Should().Be(1875778432);
+        message.BucketFingerprints.Should().HaveCount(2);
+        message.BucketFingerprints[NodeFingerprintBucketType.Features].Should().Be(305419896);
+        message.BucketFingerprints[NodeFingerprintBucketType.UserConfig].Should().Be(168496141);
     }
 
     [TestMethod]

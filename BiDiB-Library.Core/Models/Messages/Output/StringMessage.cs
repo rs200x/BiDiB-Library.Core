@@ -13,7 +13,7 @@ public class StringMessage : BiDiBOutputMessage
     {
         Namespace = @namespace;
         StringId = stringId;
-        var trimmedValue = value.Trim();
+        var trimmedValue = string.IsNullOrEmpty(value) ? string.Empty : value.Trim();
         StringValue = trimmedValue;
 
         // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
