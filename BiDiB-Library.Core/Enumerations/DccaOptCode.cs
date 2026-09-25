@@ -30,19 +30,19 @@ public enum DccaOptCode
     Select = 0x10,
 
     // BIDIB_DCCA_SELECT_SHORTINFO
-    SelectShortInfo = 0x1F,
+    SelectReadShortInfo = 0xFF,
 
     // BIDIB_DCCA_SELECT_READ_BLOCK
-    SelectReadBlock = 0x1E,
+    SelectReadBlock = 0xFE,
 
     // BIDIB_DCCA_SELECT_READ_BACKGROUND
-    SelectReadBackground = 0x1D,
+    SelectReadBackground = 0xFD,
 
     // BIDIB_DCCA_SELECT_WRITE_BLOCK
-    SelectWriteBlock = 0x1C,
+    SelectWriteBlock = 0xFC,
 
     // BIDIB_DCCA_SELECT_SET_DEC_STATE
-    SelectSetDecState = 0x1B,
+    SelectSetDecState = 0xFB,
 
     // BIDIB_DCCA_TID
     Tid = 0x20,
