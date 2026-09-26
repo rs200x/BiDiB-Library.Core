@@ -39,7 +39,7 @@ public class Cv : CvBase
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexHigh = int.Parse(value);
+                IndexHigh = byte.Parse(value);
             }
         }
     }
@@ -47,7 +47,7 @@ public class Cv : CvBase
     [JsonProperty("indexHigh", DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue(null)]
     [XmlIgnore]
-    public int? IndexHigh { get; set; }
+    public byte? IndexHigh { get; set; }
 
     [XmlAttribute("indexLow")]
     [JsonIgnore]
@@ -58,14 +58,14 @@ public class Cv : CvBase
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexLow = int.Parse(value);
+                IndexLow = byte.Parse(value);
             }
         }
     }
 
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [XmlIgnore]
-    public int? IndexLow { get; set; }
+    public byte? IndexLow { get; set; }
 
     [XmlAttribute("initialRead")]
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
