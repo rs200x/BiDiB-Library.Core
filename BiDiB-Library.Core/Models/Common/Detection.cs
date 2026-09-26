@@ -27,14 +27,41 @@ public class Detection
     public string DisplayFormat { get; set; }
 
     [XmlAttribute("indexHigh")]
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-    [DefaultValue(0)]
-    public int IndexHigh { get; set; }
+    [JsonIgnore]
+    public string IndexHighValue
+    {
+        get => IndexHigh.HasValue ? IndexHigh.Value.ToString() : null;
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                IndexHigh = int.Parse(value);
+            }
+        }
+    }
+
+    [JsonProperty("indexHigh", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(null)]
+    [XmlIgnore]
+    public int? IndexHigh { get; set; }
 
     [XmlAttribute("indexLow")]
+    [JsonIgnore]
+    public string IndexLowValue
+    {
+        get => IndexLow.HasValue ? IndexLow.Value.ToString() : null;
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                IndexLow = int.Parse(value);
+            }
+        }
+    }
+
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-    [DefaultValue(0)]
-    public int IndexLow { get; set; }
+    [XmlIgnore]
+    public int? IndexLow { get; set; }
 
     [XmlAttribute("value")]
     public string Value { get; set; }
