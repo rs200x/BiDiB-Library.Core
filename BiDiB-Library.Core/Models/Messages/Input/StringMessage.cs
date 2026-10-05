@@ -10,12 +10,32 @@ public class StringMessage : BiDiBInputMessage
     {
         Namespace = (StringNamespace)MessageParameters[0];
         StringId = MessageParameters[1];
-        StringSize = MessageParameters[2];
 
-        // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
-        StringValue = StringSize > 0
-            ? Namespace.GetStringEncoding().GetString(MessageParameters, 3, StringSize)
-            : string.Empty;
+
+        switch (Namespace)
+        {
+            case StringNamespace.NodeInfo:
+                {
+                    StringSize = MessageParameters[2];
+
+                    // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
+                    StringValue = StringSize > 0
+                        ? Namespace.GetStringEncoding().GetString(MessageParameters, 3, StringSize)
+                        : string.Empty;
+                    break;
+                }
+            case StringNamespace.ObjectNames:
+                {
+                    StringSize = MessageParameters[3];
+
+                    // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
+                    StringValue = StringSize > 0
+                        ? Namespace.GetStringEncoding().GetString(MessageParameters, 4, StringSize)
+                        : string.Empty;
+                    break;
+                }
+        }
+   
     }
 
     public string StringValue { get; }

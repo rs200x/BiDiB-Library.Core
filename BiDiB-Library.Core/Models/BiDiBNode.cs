@@ -396,6 +396,20 @@ public partial class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHo
         }
     }
 
+    public void GetAccessoryNames()
+    {
+        var feature = this.GetFeature(BiDiBFeature.FEATURE_ACCESSORY_COUNT);
+        if (feature == null || feature.Value == 0) { return; }
+
+        var nsFeature = this.GetFeature(BiDiBFeature.FEATURE_STRING_NAMESPACES_AVAILABLE);
+        if (nsFeature == null || (nsFeature.Value & 8) != 8) { return; }
+
+        MessageProcessor.SendMessage(new StringGetMessage(this.Address, StringNamespace.ObjectNames, (byte)StringIdTarget.Accessory, []));
+        foreach (var accessory in Accessories)
+        {
+           MessageProcessor.SendMessage(new StringGetMessage(this.Address, StringNamespace.ObjectNames,(byte) StringIdTarget.Aspect, [accessory.Number]));
+        }
+    }
 
     private TResponseMessage SendMessage<TResponseMessage>(BiDiBMessage messageType, params byte[] parameters) where TResponseMessage : BiDiBInputMessage
     {
@@ -523,6 +537,8 @@ public partial class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHo
     
     [LoggerMessage(Level = LogLevel.Debug, Message = "Get magic processed: {Magic}")]
     private partial void LogMagicProcessed(ushort? magic);
+
+
 
     #endregion
 }
