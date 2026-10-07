@@ -98,7 +98,8 @@ public class Cv : CvBase
 
     [XmlIgnore]
     [JsonIgnore]
-    public string FullNumber => $"{Number}.{IndexHigh}.{IndexLow}";
+    public string FullNumber =>
+        $"{Number}.{IndexHigh ?? 0}.{IndexLow ?? 0}";
 
     [XmlIgnore]
     [JsonIgnore]
