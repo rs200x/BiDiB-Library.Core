@@ -6,5 +6,6 @@ public enum StringNamespace
     DebugStream = 0x01,  // text terminal and debug logging
     TextDisplay = 0x02,  // texts to output on displays via accessory commands
     NodeStorage = 0x03,   // read/write text to storage on node
-    ObjectNames = 0x04,  // names of objects (accessories, macros, etc.) on the node
+    ManufacturerNames = 0x04, // names of objects (accessories, macros, etc.) defined by manufacturer (read-only)
+    ObjectNames = 0x05,  // names of objects (accessories, macros, etc.) defined by user
 }

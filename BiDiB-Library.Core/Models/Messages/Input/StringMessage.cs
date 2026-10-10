@@ -11,7 +11,6 @@ public class StringMessage : BiDiBInputMessage
         Namespace = (StringNamespace)MessageParameters[0];
         StringId = MessageParameters[1];
 
-
         switch (Namespace)
         {
             case StringNamespace.NodeInfo:
@@ -24,13 +23,14 @@ public class StringMessage : BiDiBInputMessage
                         : string.Empty;
                     break;
                 }
+            case StringNamespace.ManufacturerNames:
             case StringNamespace.ObjectNames:
                 {
-                    StringSize = MessageParameters[3];
+                    StringSize = MessageParameters[4];
 
                     // Namespace 0 is coded ISO 8859-1, all other namespaces are coded utf-8.
                     StringValue = StringSize > 0
-                        ? Namespace.GetStringEncoding().GetString(MessageParameters, 4, StringSize)
+                        ? Namespace.GetStringEncoding().GetString(MessageParameters, 5, StringSize)
                         : string.Empty;
                     break;
                 }
