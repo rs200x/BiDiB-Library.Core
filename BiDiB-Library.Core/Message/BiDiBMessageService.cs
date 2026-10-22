@@ -40,18 +40,18 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private Task inputQueueTask;
     private Task outputQueueTask;
     private readonly Stopwatch inputProcessWatch;
-    
+
     // Optimization: cached receiver snapshot to avoid allocating list on every message
     private volatile IMessageReceiver[] cachedReceivers = [];
     private int receiversVersion;
-    
+
     // Configuration for high-throughput scenarios
     private const int MaxParallelReceivers = 8; // Limit parallel execution per message
     private const int MessageBatchSize = 10; // Process multiple messages in batch when queue is full
 
     [ImportingConstructor]
     public BiDiBMessageService(
-        IConnectionService connectionService, 
+        IConnectionService connectionService,
         IBiDiBMessageExtractor messageExtractor,
         IDataMessageLogger dataMessageLogger,
         ILoggerFactory loggerFactory)
@@ -86,7 +86,10 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     public void Deactivate()
     {
-        if (!IsActive) { return; }
+        if (!IsActive)
+        {
+            return;
+        }
 
         IsActive = false;
         cancellationTokenSource.Cancel();
@@ -111,7 +114,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             foreach (var inputMessage in inputMessages)
             {
                 LogMessageInput(inputMessage);
-                messageQueue.Add(inputMessage);
+                messageQueue.Add(inputMessage, cancellationTokenSource.Token);
             }
         }
         catch (Exception e) when (e is ArgumentOutOfRangeException or IndexOutOfRangeException)
@@ -123,10 +126,13 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     private void ProcessQueue()
     {
         var messageBatch = new List<BiDiBInputMessage>(MessageBatchSize);
-        
+
         while (IsActive)
         {
-            if (cancellationTokenSource.IsCancellationRequested) { continue; }
+            if (cancellationTokenSource.IsCancellationRequested)
+            {
+                continue;
+            }
 
             BiDiBInputMessage messageItem;
 
@@ -141,7 +147,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             {
                 if (logger.IsEnabled(LogLevel.Debug))
                 {
-                    logger.LogDebug("Input message queue processing: {Message}", operationCanceled.Message);
+                    logger.LogDebug(operationCanceled, "Input message queue processing: {Message}", operationCanceled.Message);
                 }
 
                 continue;
@@ -156,7 +162,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             {
                 ProcessInputMessage(msg);
             }
-            
+
             messageBatch.Clear();
         }
 
@@ -165,7 +171,9 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     private void FillBatch(List<BiDiBInputMessage> batch)
     {
-        while (batch.Count < MessageBatchSize && messageQueue.Count > 0 && messageQueue.TryTake(out var nextMessage, 0))
+        while (batch.Count < MessageBatchSize && messageQueue.Count > 0
+                                              && messageQueue.TryTake(out var nextMessage, 0,
+                                                  cancellationTokenSource.Token))
         {
             batch.Add(nextMessage);
         }
@@ -175,7 +183,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     {
         // Use cached receiver snapshot to avoid allocating on every message
         var currentReceivers = cachedReceivers;
-        
+
         if (currentReceivers.Length == 0)
         {
             return; // No receivers registered
@@ -185,18 +193,16 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
         // Use Parallel.ForEach for better throughput with high-frequency messages
         // This avoids the overhead of Task.WaitAll and allows concurrent processing
-        var parallelOptions = new ParallelOptions 
-        { 
+        var parallelOptions = new ParallelOptions
+        {
             MaxDegreeOfParallelism = MaxParallelReceivers,
             CancellationToken = cancellationTokenSource.Token
         };
 
         try
         {
-            Parallel.ForEach(currentReceivers, parallelOptions, receiver =>
-            {
-                SendMessageToReceiver(messageItem, receiver);
-            });
+            Parallel.ForEach(currentReceivers, parallelOptions,
+                receiver => { SendMessageToReceiver(messageItem, receiver); });
         }
         catch (OperationCanceledException)
         {
@@ -223,14 +229,15 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     {
         var receiverWatch = threadLocalStopwatch.Value;
         receiverWatch.Restart();
-        
+
         try
         {
             receiver.ProcessMessage(messageItem);
         }
         catch (Exception e)
         {
-            logger.LogError(e, "Message could not be processed by {ReceiverName}. {MessageItem}", receiver.GetType().Name, messageItem);
+            logger.LogError(e, "Message could not be processed by {ReceiverName}. {MessageItem}",
+                receiver.GetType().Name, messageItem);
         }
 
         receiverWatch.Stop();
@@ -248,8 +255,10 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     {
         while (IsActive)
         {
-
-            if (cancellationTokenSource.IsCancellationRequested) { continue; }
+            if (cancellationTokenSource.IsCancellationRequested)
+            {
+                continue;
+            }
 
             BiDiBOutputMessage outputMessageItem;
 
@@ -261,8 +270,9 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
             {
                 if (logger.IsEnabled(LogLevel.Debug))
                 {
-                    logger.LogDebug("Output message queue processing: {Message}", operationCanceled.Message);
+                    logger.LogDebug(operationCanceled, "Output message queue processing: {Message}", operationCanceled.Message);
                 }
+
                 continue;
             }
 
@@ -288,12 +298,12 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     {
         while (messageQueue.Count > 0)
         {
-            messageQueue.TryTake(out _, 10);
+            messageQueue.TryTake(out _, 10, cancellationTokenSource.Token);
         }
 
         while (outputMessageQueue.Count > 0)
         {
-            outputMessageQueue.TryTake(out _, 10);
+            outputMessageQueue.TryTake(out _, 10, cancellationTokenSource.Token);
         }
     }
 
@@ -312,7 +322,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         {
             throw new ArgumentNullException(nameof(outputMessage));
         }
-        
+
         outputMessage.SequenceNumber = GetNextSequenceNumber(outputMessage);
         AddToOutputQueue(outputMessage);
     }
@@ -343,7 +353,7 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         if (!outputMessageQueue.TryAdd(outputMessage))
         {
             logger.LogError("Adding message to output queue failed {Message}", outputMessage);
-            outputMessageQueue.Add(outputMessage);
+            outputMessageQueue.Add(outputMessage, cancellationTokenSource.Token);
         }
     }
 
@@ -376,9 +386,10 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
         {
             return 0;
         }
-            
+
         var addressNumber = outputMessage.Address.GetArrayValue();
-        var newSequenceNumber = addressSequenceNumbers.AddOrUpdate(addressNumber, 0, (_, oldValue) => (byte)(oldValue == 0xff ? 1 : oldValue + 1));
+        var newSequenceNumber = addressSequenceNumbers.AddOrUpdate(addressNumber, 0,
+            (_, oldValue) => (byte)(oldValue == 0xff ? 1 : oldValue + 1));
 
         return newSequenceNumber;
     }
@@ -389,16 +400,24 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
 
     private void LogMessageInput(BiDiBInputMessage inputMessage)
     {
-        if (!logger.IsEnabled(LogLevel.Debug)) { return; }
+        if (!logger.IsEnabled(LogLevel.Debug))
+        {
+            return;
+        }
+
         logger.LogDebug("{Message}", inputMessage);
         dataMessageLogger.Log(inputMessage);
     }
 
     private void LogMessageOutput(BiDiBOutputMessage outputMessage, byte[] messageBytes)
     {
-        if (!logger.IsEnabled(LogLevel.Debug)) { return; }
+        if (!logger.IsEnabled(LogLevel.Debug))
+        {
+            return;
+        }
+
         logger.LogDebug("{Message}", outputMessage);
-        
+
         if (outputMessage is MultiOutputMessage multiMessage)
         {
             dataMessageLogger.Log(messageBytes, "\"MULTI_MESSAGE\"");
@@ -414,14 +433,14 @@ public sealed class BiDiBMessageService : IBiDiBMessageService
     }
 
     #endregion
-    
+
     public void Register(IMessageReceiver messageReceiver)
     {
         if (messageReceiver == null || messageReceivers.ContainsKey(messageReceiver.GetHashCode()))
         {
             return;
         }
-        
+
         messageReceivers.AddOrUpdate(messageReceiver.GetHashCode(), messageReceiver, (_, receiver) => receiver);
         UpdateReceiverCache();
     }
