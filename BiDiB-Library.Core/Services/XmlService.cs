@@ -56,7 +56,7 @@ public class XmlService : IXmlService
             else
             {
                 errorString.AppendLine(string.Format(CultureInfo.CurrentUICulture, Resources.FileHasNoDefinedSchema, filePath, schema));
-                logger.LogError("Schema validation error:" + errorString);
+                logger.LogError("Schema validation error: {Error}", errorString);
                 return new XmlValidationInfo(XmlValidationResult.NoSchema, errorString.ToString());
             }
         }
@@ -78,8 +78,8 @@ public class XmlService : IXmlService
         var errorMessage = errorString.ToString();
 
         if (string.IsNullOrEmpty(errorMessage)) { return new XmlValidationInfo(XmlValidationResult.Valid, null); }
-
-        logger.LogError(string.Format(CultureInfo.CurrentUICulture, Resources.FileNotValidWithSchema, filePath, xsdFilePath));
+        var fileMessage = string.Format(CultureInfo.CurrentUICulture, Resources.FileNotValidWithSchema, filePath, xsdFilePath);
+        logger.LogError(fileMessage);
         logger.LogError(errorMessage);
         return new XmlValidationInfo(XmlValidationResult.ValidationError, errorMessage);
     }
@@ -122,7 +122,7 @@ public class XmlService : IXmlService
         }
         catch (Exception ex) when (ex is ArgumentNullException or SecurityException or InvalidOperationException)
         {
-            logger.LogError(ex, $"Content of stream could not be deserialized into object of type '{typeof(T)}'");
+            logger.LogError(ex, "Content of stream could not be deserialized into object of type '{Type}'", typeof(T));
         }
 
         return data;
@@ -148,7 +148,7 @@ public class XmlService : IXmlService
         }
         catch (Exception ex)
         {
-            logger.LogError($"Instance of type '{instance.GetType()}' could not be serialized to file '{filePath}'");
+            logger.LogError("Instance of type '{InstanceType}' could not be serialized to file '{FilePath}'", instance.GetType(), filePath);
             exceptionLogger.LogError(ex, "serialization error");
             return false;
         }
@@ -203,7 +203,7 @@ public class XmlService : IXmlService
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, $"Migration of '{filePath}' failed!");
+            logger.LogError(ex, "Migration of '{filePath}' failed!", filePath);
             return false;
         }
     }

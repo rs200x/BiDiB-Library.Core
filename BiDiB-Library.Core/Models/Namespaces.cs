@@ -8,6 +8,7 @@ public static class Namespaces
     public const string BiDiB10NamespaceUrl = "http://www.bidib.org/schema/bidib";
 
     public const string BiDiB20NamespaceUrl = "http://www.bidib.org/schema/bidib/2.0";
+    public const string BiDiB21NamespaceUrl = "http://www.bidib.org/schema/bidib/2.1";
 
     public const string BiDiBBase10NamespaceUrl = "http://www.bidib.org/schema/bidibbase/1.0";
 

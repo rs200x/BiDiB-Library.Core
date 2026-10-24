@@ -16,7 +16,7 @@ public class Nodes
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Node : ModelBase
 {
     private int numberOfProductIdBits;

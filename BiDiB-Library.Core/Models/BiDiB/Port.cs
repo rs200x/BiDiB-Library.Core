@@ -16,7 +16,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 [XmlInclude(typeof(OutputAnalog))]
 [XmlInclude(typeof(InputKey))]
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public abstract class Port
 {
     [XmlAttribute("number")]
@@ -35,7 +35,7 @@ public abstract class Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class InputKey : Port
 {
     public override NodePortType Type => NodePortType.InputKey;
@@ -50,14 +50,14 @@ public class InputKey : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputAnalog : Port
 {
     public override NodePortType Type => NodePortType.OutputAnalog;
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputBacklight : Port
 {
     public override NodePortType Type => NodePortType.OutputBacklight;
@@ -73,7 +73,7 @@ public class OutputBacklight : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputLight : Port
 {
     public override NodePortType Type => NodePortType.OutputLight;
@@ -104,14 +104,14 @@ public class OutputLight : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputMotor : Port
 {
     public override NodePortType Type => NodePortType.OutputMotor;
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputServo : Port
 {
     public override NodePortType Type => NodePortType.OutputServo;
@@ -127,14 +127,14 @@ public class OutputServo : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputSound : Port
 {
     public override NodePortType Type => NodePortType.OutputSound;
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputSwitch : Port
 {
     public override NodePortType Type => NodePortType.OutputSwitch;
@@ -157,7 +157,7 @@ public class OutputSwitch : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class OutputSwitchPair : Port
 {
     public override NodePortType Type => NodePortType.OutputSwitchPair;
@@ -170,7 +170,7 @@ public class OutputSwitchPair : Port
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOBehaviour")]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl, TypeName = "IOBehaviour")]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoBehaviour
 {
@@ -184,7 +184,7 @@ public enum IoBehaviour
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOSwitchBehaviour")]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl, TypeName = "IOSwitchBehaviour")]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoSwitchBehaviour
 {
@@ -196,7 +196,7 @@ public enum IoSwitchBehaviour
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "IOInputBehaviour")]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl, TypeName = "IOInputBehaviour")]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum IoInputBehaviour
 {
@@ -207,7 +207,7 @@ public enum IoInputBehaviour
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "LoadType")]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl, TypeName = "LoadType")]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum LoadType
 {
