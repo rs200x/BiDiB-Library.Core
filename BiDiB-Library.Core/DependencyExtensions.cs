@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using org.bidib.Net.Core.Controllers;
+using org.bidib.Net.Core.Controllers.Interfaces;
 using org.bidib.Net.Core.Message;
 using org.bidib.Net.Core.Services;
 using org.bidib.Net.Core.Services.ConnectionStrategies;
@@ -29,5 +31,8 @@ public static class DependencyExtensions
         services.AddSingleton<IConnectionStrategy, ConnectOnlyStrategy>();
         services.AddSingleton<IMessageFactory, MessageFactory>();
         services.AddSingleton<IDataMessageLogger, DataMessageLogger>();
+
+        services.AddSingleton<IConnectionControllerFactory, SerialPortControllerFactory>();
+        services.AddSingleton<IConnectionControllerFactory, SerialOverTcpControllerFactory>();
     }
 }
