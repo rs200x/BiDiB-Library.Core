@@ -48,7 +48,7 @@ namespace org.bidib.Net.Core.Test.Controllers
             socket.Connect(target);
 
             // schedule the first receive operation:
-            socket.BeginReceive(data, 0, data.Length, SocketFlags.None, new AsyncCallback(OnUdpData), socket);
+            socket.BeginReceive(data, 0, data.Length, SocketFlags.None, OnUdpData, socket);
 
             byte[] message = BiDiBMessageGenerator.GenerateMessage(new byte[] {0}, BiDiBMessage.MSG_SYS_GET_MAGIC);
             byte[] msgToSend = new byte[message.Length + 4];
@@ -83,7 +83,7 @@ namespace org.bidib.Net.Core.Test.Controllers
             // schedule the next receive operation once reading is done:
             try
             {
-                socket.BeginReceive(data, 0, data.Length, SocketFlags.None,  new AsyncCallback(OnUdpData), socket);
+                socket.BeginReceive(data, 0, data.Length, SocketFlags.None, OnUdpData, socket);
             }
             catch (Exception e)
             {
