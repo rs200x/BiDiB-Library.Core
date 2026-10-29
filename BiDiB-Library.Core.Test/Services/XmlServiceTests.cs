@@ -10,157 +10,156 @@ using org.bidib.Net.Core.Services;
 using org.bidib.Net.Core.Services.Interfaces;
 using org.bidib.Net.Testing;
 
-namespace org.bidib.Net.Core.Test.Services
+namespace org.bidib.Net.Core.Test.Services;
+
+[TestClass]
+[TestCategory(TestCategory.UnitTest)]
+[DeploymentItem(SampleCvFile, "TestData")]
+[DeploymentItem(XsdFile, "TestData")]
+[DeploymentItem("TestData/commonTypes.xsd", "TestData")]
+public class XmlServiceTests : TestClass<XmlService>
 {
-    [TestClass]
-    [TestCategory(TestCategory.UnitTest)]
-    [DeploymentItem(SampleCvFile, "TestData")]
-    [DeploymentItem(XsdFile, "TestData")]
-    [DeploymentItem("TestData/commonTypes.xsd", "TestData")]
-    public class XmlServiceTests : TestClass<XmlService>
+    private Mock<IIoService> ioService;
+    private const string SampleCvFile = "TestData/BiDiBCV-13-104.xml";
+    private const string XsdFile = "TestData/commonTypes.xsd";
+
+    protected override void OnTestInitialize()
     {
-        private Mock<IIoService> ioService;
-        private const string SampleCvFile = "TestData/BiDiBCV-13-104.xml";
-        private const string XsdFile = "TestData/commonTypes.xsd";
+        base.OnTestInitialize();
 
-        protected override void OnTestInitialize()
-        {
-            base.OnTestInitialize();
+        ioService = new Mock<IIoService>();
+        Target = new XmlService(ioService.Object, NullLoggerFactory.Instance);
+    }
 
-            ioService = new Mock<IIoService>();
-            Target = new XmlService(ioService.Object, NullLoggerFactory.Instance);
-        }
+    [TestMethod]
+    public void LoadFromFile_ShouldDeserializeFile()
+    {
+        // Arrange
 
-        [TestMethod]
-        public void LoadFromFile_ShouldDeserializeFile()
-        {
-            // Arrange
+        // Act
+        var vendorCv = Target.LoadFromFile<VendorCv>(SampleCvFile);
 
-            // Act
-            var vendorCv = Target.LoadFromFile<VendorCv>(SampleCvFile);
+        // Assert
+        vendorCv.Should().NotBeNull();
+        vendorCv.Templates.Should().HaveCount(6);
+    }
 
-            // Assert
-            vendorCv.Should().NotBeNull();
-            vendorCv.Templates.Should().HaveCount(6);
-        }
+    [TestMethod]
+    public void LoadFromFile_ShouldReturnNull_WhenFileNotExist()
+    {
+        // Arrange
 
-        [TestMethod]
-        public void LoadFromFile_ShouldReturnNull_WhenFileNotExist()
-        {
-            // Arrange
+        // Act
+        var vendorCv = Target.LoadFromFile<VendorCv>("Data.xml");
 
-            // Act
-            var vendorCv = Target.LoadFromFile<VendorCv>("Data.xml");
+        // Assert
+        vendorCv.Should().BeNull();
+    }
 
-            // Assert
-            vendorCv.Should().BeNull();
-        }
+    [TestMethod]
+    public void LoadFromStream_ShouldDeserializeStream()
+    {
+        // Arrange
+        var fileStream = new FileStream(SampleCvFile, FileMode.Open);
 
-        [TestMethod]
-        public void LoadFromStream_ShouldDeserializeStream()
-        {
-            // Arrange
-            var fileStream = new FileStream(SampleCvFile, FileMode.Open);
+        // Act
+        var vendorCv = Target.LoadFromStream<VendorCv>(fileStream);
 
-            // Act
-            var vendorCv = Target.LoadFromStream<VendorCv>(fileStream);
+        // Assert
+        vendorCv.Should().NotBeNull();
+        vendorCv.Templates.Should().HaveCount(6);
+        fileStream.Dispose();
+    }
 
-            // Assert
-            vendorCv.Should().NotBeNull();
-            vendorCv.Templates.Should().HaveCount(6);
-            fileStream.Dispose();
-        }
+    [TestMethod]
+    public void LoadFromStream_ShouldReturnNull_WhenNoStream()
+    {
+        // Arrange
 
-        [TestMethod]
-        public void LoadFromStream_ShouldReturnNull_WhenNoStream()
-        {
-            // Arrange
+        // Act
+        var vendorCv = Target.LoadFromStream<VendorCv>(null);
 
-            // Act
-            var vendorCv = Target.LoadFromStream<VendorCv>(null);
+        // Assert
+        vendorCv.Should().BeNull();
+    }
 
-            // Assert
-            vendorCv.Should().BeNull();
-        }
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenFileNull()
+    {
+        // Act
+        var info = Target.ValidateFile(null, null, null);
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenFileNull()
-        {
-            // Act
-            var info = Target.ValidateFile(null, null, null);
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.FileError);
+    }
 
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.FileError);
-        }
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenFileNotExists()
+    {
+        // Act
+        ioService.Setup(x => x.FileExists(It.IsAny<string>())).Returns(false);
+        var info = Target.ValidateFile("file", null, null);
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenFileNotExists()
-        {
-            // Act
-            ioService.Setup(x => x.FileExists(It.IsAny<string>())).Returns(false);
-            var info = Target.ValidateFile("file", null, null);
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.FileError);
+    }
 
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.FileError);
-        }
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenSchemaNull()
+    {
+        // Arrange
+        File.WriteAllText("test.xml", "Test");
+        ioService.Setup(x => x.FileExists("test.xml")).Returns(true);
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenSchemaNull()
-        {
-            // Arrange
-            File.WriteAllText("test.xml", "Test");
-            ioService.Setup(x => x.FileExists("test.xml")).Returns(true);
+        // Act
+        var info = Target.ValidateFile("test.xml", null, null);
 
-            // Act
-            var info = Target.ValidateFile("test.xml", null, null);
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.NoSchema);
+    }
 
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.NoSchema);
-        }
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenXsdNull()
+    {
+        // Arrange
+        File.WriteAllText("test.xml", "Test");
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenXsdNull()
-        {
-            // Arrange
-            File.WriteAllText("test.xml", "Test");
+        // Act
+        var info = Target.ValidateFile("test.xml", "http://www", null);
 
-            // Act
-            var info = Target.ValidateFile("test.xml", "http://www", null);
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.FileError);
+    }
 
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.FileError);
-        }
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenXsdNotExists()
+    {
+        // Arrange
+        File.WriteAllText("test.xml", "Test");
+        ioService.Setup(x => x.FileExists("test.xml")).Returns(true);
+        ioService.Setup(x => x.FileExists("xsd")).Returns(false);
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenXsdNotExists()
-        {
-            // Arrange
-            File.WriteAllText("test.xml", "Test");
-            ioService.Setup(x => x.FileExists("test.xml")).Returns(true);
-            ioService.Setup(x => x.FileExists("xsd")).Returns(false);
+        // Act
+        var info = Target.ValidateFile("test.xml", "http://www", "xsd");
 
-            // Act
-            var info = Target.ValidateFile("test.xml", "http://www", "xsd");
-
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.FileError);
-        }
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.FileError);
+    }
 
 
-        [TestMethod]
-        public void ValidateFile_ShouldBeFalse_WhenSchemaNotValid()
-        {
-            // Arrange
-            File.WriteAllText("test.xml", "<?xml version=\"1.0\" encoding=\"utf-8\"?><DccUserDevices></DccUserDevices>");
-            ioService.Setup(x => x.FileExists(It.IsAny<string>())).Returns(true);
-            ioService.Setup(x => x.GetDirectory(XsdFile)).Returns("TestData");
-            ioService.Setup(x => x.GetPath(It.IsAny<string[]>())).Returns("TestData/commonTypes.xsd");
+    [TestMethod]
+    public void ValidateFile_ShouldBeFalse_WhenSchemaNotValid()
+    {
+        // Arrange
+        File.WriteAllText("test.xml", "<?xml version=\"1.0\" encoding=\"utf-8\"?><DccUserDevices></DccUserDevices>");
+        ioService.Setup(x => x.FileExists(It.IsAny<string>())).Returns(true);
+        ioService.Setup(x => x.GetDirectory(XsdFile)).Returns("TestData");
+        ioService.Setup(x => x.GetPath(It.IsAny<string[]>())).Returns("TestData/commonTypes.xsd");
 
-            // Act
-            var info = Target.ValidateFile("test.xml", Namespaces.CommonTypesNamespaceUrl, XsdFile);
+        // Act
+        var info = Target.ValidateFile("test.xml", Namespaces.CommonTypesNamespaceUrl, XsdFile);
 
-            // Assert
-            info.Result.Should().Be(XmlValidationResult.NoSchema);
-        }
+        // Assert
+        info.Result.Should().Be(XmlValidationResult.NoSchema);
     }
 }

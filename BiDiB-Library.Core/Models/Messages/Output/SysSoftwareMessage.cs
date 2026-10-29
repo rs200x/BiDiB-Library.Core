@@ -6,8 +6,8 @@ public class SysSoftwareMessage : BiDiBOutputMessage
 {
     public SysSoftwareMessage(byte[] address, byte major, byte minor, byte patch) : base(address, BiDiBMessage.MSG_SYS_SW_VERSION)
     {
-        Parameters = new byte[] { patch, minor, major };
-        Version = Parameters.Reverse().ToArray();
+        Parameters = [patch, minor, major];
+        Version = [.. Parameters.Reverse()];
     }
 
     public byte[] Version { get; }

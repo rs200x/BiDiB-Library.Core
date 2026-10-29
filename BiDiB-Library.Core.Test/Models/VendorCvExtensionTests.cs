@@ -17,24 +17,24 @@ public class VendorCvExtensionTests : TestClass
 
         var level2Node = new CvNode
         {
-            Description = new[] { new CvDescription { Text = "Level2" } },
+            Description = [new CvDescription { Text = "Level2" }],
 
         };
 
         var vendorCv = new VendorCv
         {
-            CvDefinition = new[]
-            {
+            CvDefinition =
+            [
                 new CvNode
                 {
-                    Description = new[] { new CvDescription { Text = "Level1" } },
-                    Nodes = new[]
-                    {
+                    Description = [new CvDescription { Text = "Level1" }],
+                    Nodes =
+                    [
                         level2Node
-                    }
+                    ]
 
                 }
-            }
+            ]
         };
 
         // Act
@@ -53,7 +53,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new []{ cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -73,7 +73,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new []{ cv1, cv2, cv3 }
+            Cvs = [cv1, cv2, cv3]
         };
 
         // Act
@@ -81,7 +81,7 @@ public class VendorCvExtensionTests : TestClass
 
         // Assert
         result.Should().HaveCount(2);
-        result.Should().Contain(new[] { cv2, cv3 });
+        result.Should().Contain([cv2, cv3]);
     }    
     
     [TestMethod]
@@ -94,7 +94,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new []{ cv1, cv2, cv3 }
+            Cvs = [cv1, cv2, cv3]
         };
 
         // Act
@@ -102,7 +102,7 @@ public class VendorCvExtensionTests : TestClass
 
         // Assert
         result.Should().HaveCount(2);
-        result.Should().Contain(new[] { cv2, cv3 });
+        result.Should().Contain([cv2, cv3]);
     } 
     
     [TestMethod]
@@ -114,7 +114,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new []{ cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -133,7 +133,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -155,7 +155,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2, cv3, cv4 }
+            Cvs = [cv1, cv2, cv3, cv4]
         };
 
         // Act
@@ -175,11 +175,11 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
-        vendorCv.SetValue((ushort)2565, "C1", "C2");
+        vendorCv.SetValue(2565, "C1", "C2");
 
         // Assert
         cv1.NewValue.Should().Be("5");
@@ -195,7 +195,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -214,7 +214,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -233,7 +233,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2 }
+            Cvs = [cv1, cv2]
         };
 
         // Act
@@ -254,7 +254,7 @@ public class VendorCvExtensionTests : TestClass
 
         var vendorCv = new VendorCv
         {
-            Cvs = new[] { cv1, cv2, cv3, cv4 }
+            Cvs = [cv1, cv2, cv3, cv4]
         };
 
         // Act

@@ -11,86 +11,85 @@ using org.bidib.Net.Core.Models;
 using org.bidib.Net.Core.Services;
 using org.bidib.Net.Testing;
 
-namespace org.bidib.Net.Core.Test
+namespace org.bidib.Net.Core.Test;
+
+[TestClass]
+[TestCategory(TestCategory.UnitTest)]
+public class ConnectionServiceTests : TestClass<IBiDiBMessageService>
 {
-    [TestClass]
-    [TestCategory(TestCategory.UnitTest)]
-    public class ConnectionServiceTests : TestClass<IBiDiBMessageService>
+    private ConnectionService target;
+    private Mock<IConnectionController> connectionControllerMock;
+
+    [TestInitialize]
+    public void TestInitialize()
     {
-        private ConnectionService target;
-        private Mock<IConnectionController> connectionControllerMock;
+        connectionControllerMock = new Mock<IConnectionController>();
+        target = new ConnectionService(Array.Empty<IConnectionControllerFactory>(), NullLoggerFactory.Instance);
+    }
 
-        [TestInitialize]
-        public void TestInitialize()
-        {
-            connectionControllerMock = new Mock<IConnectionController>();
-            target = new ConnectionService(Array.Empty<IConnectionControllerFactory>(), NullLoggerFactory.Instance);
-        }
+    [TestMethod]
+    public void OpenConnection_ShouldThrow_WhenNoActiveConnectionController()
+    {
+        // Arrange
 
-        [TestMethod]
-        public void OpenConnection_ShouldThrow_WhenNoActiveConnectionController()
-        {
-            // Arrange
+        // Act
+        Func<Task> action = async () => await target.OpenConnectionAsync();
 
-            // Act
-            Func<Task> action = async () => await target.OpenConnectionAsync();
+        // Assert
+        action.Should().ThrowAsync<InvalidOperationException>().WithMessage("connection service is not configured for any connection");
+    }
 
-            // Assert
-            action.Should().ThrowAsync<InvalidOperationException>().WithMessage("connection service is not configured for any connection");
-        }
+    [TestMethod]
+    public async Task OpenConnection_ShouldOpenConnectionOnActiveController()
+    {
+        // Arrange
+        SetConnectionController();
+        connectionControllerMock.Setup(x => x.OpenConnectionAsync()).Returns(Task.Factory.StartNew(() => new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation)));
 
-        [TestMethod]
-        public async Task OpenConnection_ShouldOpenConnectionOnActiveController()
-        {
-            // Arrange
-            SetConnectionController();
-            connectionControllerMock.Setup(x => x.OpenConnectionAsync()).Returns(Task.Factory.StartNew(() => new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation)));
+        // Act
+        await target.OpenConnectionAsync();
 
-            // Act
-            await target.OpenConnectionAsync();
+        // Assert
+        connectionControllerMock.Verify(x => x.OpenConnectionAsync(), Times.Once);
+    }
 
-            // Assert
-            connectionControllerMock.Verify(x => x.OpenConnectionAsync(), Times.Once);
-        }
+    [TestMethod]
+    public async Task OpenConnection_ShouldReturnStatusFromActiveController()
+    {
+        // Arrange
+        SetConnectionController();
+        connectionControllerMock.Setup(x => x.ConnectionState)
+            .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation));
+        connectionControllerMock.Setup(x => x.OpenConnectionAsync())
+            .Returns(Task.Factory.StartNew(() => new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation)));
 
-        [TestMethod]
-        public async Task OpenConnection_ShouldReturnStatusFromActiveController()
-        {
-            // Arrange
-            SetConnectionController();
-            connectionControllerMock.Setup(x => x.ConnectionState)
-                .Returns(new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation));
-            connectionControllerMock.Setup(x => x.OpenConnectionAsync())
-                .Returns(Task.Factory.StartNew(() => new ConnectionStateInfo(InterfaceConnectionState.FullyConnected, InterfaceConnectionType.SerialSimulation)));
+        // Act
+        var state = await target.OpenConnectionAsync();
 
-            // Act
-            var state = await target.OpenConnectionAsync();
+        // Assert
+        state.IsConnected.Should().BeTrue();
+        target.ConnectionState.InterfaceState.Should().Be(InterfaceConnectionState.FullyConnected);
+    }
 
-            // Assert
-            state.IsConnected.Should().BeTrue();
-            target.ConnectionState.InterfaceState.Should().Be(InterfaceConnectionState.FullyConnected);
-        }
+    [TestMethod]
+    public void CloseConnection_ShouldCloseOnActiveController()
+    {
+        // Arrange
+        SetConnectionController();
 
-        [TestMethod]
-        public void CloseConnection_ShouldCloseOnActiveController()
-        {
-            // Arrange
-            SetConnectionController();
+        // Act
+        target.CloseConnection();
 
-            // Act
-            target.CloseConnection();
+        // Assert
+        connectionControllerMock.Verify(x => x.Close(), Times.Once);
+    }
 
-            // Assert
-            connectionControllerMock.Verify(x => x.Close(), Times.Once);
-        }
-
-        private void SetConnectionController()
-        {
-            var prop = target.GetType()
-                .GetField("activeConnectionController", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            prop.SetValue(target, connectionControllerMock.Object);
+    private void SetConnectionController()
+    {
+        var prop = target.GetType()
+            .GetField("activeConnectionController", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        prop.SetValue(target, connectionControllerMock.Object);
 
 
-        }
     }
 }

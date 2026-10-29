@@ -1,6 +1,3 @@
-﻿namespace org.bidib.Net.Core.Services;
+﻿namespace org.bidib.Net.Core.Services.Logging;
 
-public interface ILoggingService
-{
-    
-}
+public interface ILoggingService;
