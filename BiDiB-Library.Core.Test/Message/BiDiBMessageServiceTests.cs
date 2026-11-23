@@ -45,23 +45,14 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
         byte[] adr2 = [0, 0, 1, 1];
         byte[] adr3 = [0, 0, 0, 2];
         byte[] adr4 = [1, 1, 0, 0];
-        byte[] adr5 = [2, 0, 0, 0];
         byte[] adr6 = [1, 1, 0, 0];
 
         // Act
-        var adr1N = adr1.Aggregate(0, (current, b) => current + b);
         var adr2N = adr2.Aggregate(0, (current, b) => current + b);
         var adr3N = adr3.Aggregate(0, (current, b) => current + b);
-        var adr4N = adr4.Aggregate(0, (current, b) => current + b);
-        var adr5N = adr5.Aggregate(0, (current, b) => current + b);
-
-        var adr1H = adr1.GetHashCode();
-        var adr1xH = adr1X.GetHashCode();
+        
         var adr2H = adr2.GetHashCode();
         var adr3H = adr3.GetHashCode();
-        var adr4H = adr4.GetHashCode();
-        var adr5H = adr5.GetHashCode();
-        var adr6H = adr6.GetHashCode();
 
         // Assert
         adr2N.Should().Be(adr3N);
@@ -75,16 +66,19 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType()
-            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
 
         var message = new BiDiBOutputMessage(defaultAddress, BiDiBMessage.MSG_BM_CV);
 
+        if (!TryGetSeqMethod(out var dynMethod))
+        {
+            return;
+        }
+        
         // Act
-        var sequence1 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence2 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence3 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence4 = (byte)dynMethod.Invoke(Target, [message]);
+        var sequence1 = dynMethod.Invoke(Target, [message]);
+        var sequence2 = dynMethod.Invoke(Target, [message]);
+        var sequence3 = dynMethod.Invoke(Target, [message]);
+        var sequence4 = dynMethod.Invoke(Target, [message]);
 
         // Assert
         sequence1.Should().Be(0x00);
@@ -98,17 +92,21 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType()
-            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
 
         var localTypes = Enum.GetValues<BiDiBMessage>().Where(x => x >= BiDiBMessage.MSG_LOCAL_LOGON).ToList();
 
+        if(!TryGetSeqMethod(out var dynMethod))
+        {
+            Assert.Fail("GetNextSequenceNumber method not found.");
+            return;
+        }
+        
         foreach (var type in localTypes)
         {
             var message = new BiDiBOutputMessage(defaultAddress, type);
 
             // Act
-            var sequence = (byte)dynMethod?.Invoke(Target, [message]);
+            var sequence = dynMethod.Invoke(Target, [message]);
 
             // Assert
             sequence.Should().Be(0x00);
@@ -120,25 +118,39 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] defaultAddress = [0];
-        var dynMethod = Target.GetType()
-            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
         var start = (ConcurrentDictionary<int, byte>)Target.GetType()
             .GetField("addressSequenceNumbers", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(Target);
         start?.AddOrUpdate(0, 254, (_, value) => value);
 
         var message = new BiDiBOutputMessage(defaultAddress, BiDiBMessage.MSG_BM_CV);
 
+        if (!TryGetSeqMethod(out var dynMethod))
+        {
+            return;
+        }
+        
         // Act
-        var sequence1 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence2 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence3 = (byte)dynMethod.Invoke(Target, [message]);
-        var sequence4 = (byte)dynMethod.Invoke(Target, [message]);
+        var sequence1 = dynMethod.Invoke(Target, [message]);
+        var sequence2 = dynMethod.Invoke(Target, [message]);
+        var sequence3 = dynMethod.Invoke(Target, [message]);
+        var sequence4 = dynMethod.Invoke(Target, [message]);
 
         // Assert
         sequence1.Should().Be(0xff);
         sequence2.Should().Be(0x01);
         sequence3.Should().Be(0x02);
         sequence4.Should().Be(0x03);
+    }
+
+    private bool TryGetSeqMethod(out MethodInfo method)
+    {
+        method = Target.GetType()
+            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        if (method != null) return true;
+        
+        Assert.Fail("GetNextSequenceNumber method not found.");
+        return false;
     }
 
     [TestMethod]
@@ -204,7 +216,7 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     public void SendMessage_ShouldThrow_WhenMessageNull()
     {
         // Act
-        var act = () => Target.SendMessage((BiDiBOutputMessage)null);
+        var act = () => Target.SendMessage(null);
 
         // Assert
         act.Should().Throw<ArgumentNullException>();
@@ -281,11 +293,14 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
     {
         // Arrange
         byte[] address = [0];
-        var dynMethod = Target.GetType()
-            .GetMethod("GetNextSequenceNumber", BindingFlags.NonPublic | BindingFlags.Instance);
+        if(!TryGetSeqMethod(out var dynMethod))
+        {
+            return;
+        }
+        
         var message = new BiDiBOutputMessage(address, BiDiBMessage.MSG_BM_CV);
 
-        dynMethod!.Invoke(Target, [message]);
+        dynMethod.Invoke(Target, [message]);
         dynMethod.Invoke(Target, [message]);
         dynMethod.Invoke(Target, [message]); // seq now at 2
 
@@ -293,7 +308,7 @@ public class BiDiBMessageServiceTests : TestClass<BiDiBMessageService>
         Target.ResetMessageSequenceNumber(address);
 
         // Assert — sequence restarts from 1 after reset
-        var seq = (byte)dynMethod!.Invoke(Target, [message]);
+        var seq = dynMethod.Invoke(Target, [message]);
         seq.Should().Be(0x01);
     }
 

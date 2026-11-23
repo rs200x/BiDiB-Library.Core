@@ -48,6 +48,10 @@ public class JsonService(ILoggerFactory loggerFactory) : IJsonService
         {
             HandleError($"Content of '{filePath}' could not be deserialized into object of type '{typeof(T)}'", ex);
         }
+        catch (Exception ex) when(ex is JsonReaderException or JsonSerializationException)
+        {
+            HandleError($"An unexpected error occurred while deserializing '{filePath}' into object of type '{typeof(T)}'", ex);
+        }
 
         return data;
     }

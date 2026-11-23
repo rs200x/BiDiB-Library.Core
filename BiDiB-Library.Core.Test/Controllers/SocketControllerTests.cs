@@ -42,16 +42,16 @@ public class SocketControllerTests : TestClass<SocketController>
     public void Test()
     {
         // Arrange
-        IPEndPoint target = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 62875);
+        var target = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 62875);
 
-        Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         socket.Connect(target);
 
         // schedule the first receive operation:
         socket.BeginReceive(data, 0, data.Length, SocketFlags.None, OnUdpData, socket);
 
-        byte[] message = BiDiBMessageGenerator.GenerateMessage(new byte[] {0}, BiDiBMessage.MSG_SYS_GET_MAGIC);
-        byte[] msgToSend = new byte[message.Length + 4];
+        var message = BiDiBMessageGenerator.GenerateMessage(new byte[] {0}, BiDiBMessage.MSG_SYS_GET_MAGIC);
+        var msgToSend = new byte[message.Length + 4];
 
         Array.Copy(message, 0, msgToSend, 4, message.Length);
 
@@ -69,15 +69,20 @@ public class SocketControllerTests : TestClass<SocketController>
     private void OnUdpData(IAsyncResult result)
     {
         // this is what had been passed into BeginReceive as the second parameter:
-        Socket socket = result.AsyncState as Socket;
+
+        if(result.AsyncState is not Socket socket)
+        {
+            return;
+        }
+        
         // points towards whoever had sent the message:
         EndPoint source = new IPEndPoint(0, 0);
         // get the actual message and fill out the source:
-        int message = socket.EndReceive(result);
+        var message = socket.EndReceive(result);
         // do what you'd like with `message` here:
-        Console.WriteLine("Got " + message + " bytes from " + source);
-        Console.WriteLine($"Socket data received {BitConverter.ToString(data, 0, message)}");
-        byte[] messageData = new byte[data.Length - 4];
+        Console.WriteLine($@"Got {message} bytes from {source}");
+        Console.WriteLine($@"Socket data received {BitConverter.ToString(data, 0, message)}");
+        var messageData = new byte[data.Length - 4];
         Array.Copy(data, 4, messageData, 0, data.Length - 4);
 
         // schedule the next receive operation once reading is done:

@@ -307,7 +307,7 @@ public partial class MainMessageReceiver : IMessageReceiver
         occupancyInfo.Temperature = value switch
         {
             <= 127 => value,
-            >= 226 and <= 255 => (sbyte)value,
+            >= 226 and <= 255 => value,
             _ => occupancyInfo.Temperature
         };
     }

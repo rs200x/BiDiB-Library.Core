@@ -338,4 +338,73 @@ Bitte überprüfen Sie die Schreibrechte für „{0}“.</value>
   <data name="SerialPortConnectionError" xml:space="preserve">
     <value>Verbindung zum seriellen Port '{0}' konnte nicht geöffnet werden! {1}</value>
   </data>
+  <data name="KilometerPerHour" xml:space="preserve">
+    <value>km/h</value>
+  </data>
+  <data name="Kilowatts" xml:space="preserve">
+    <value>kw</value>
+  </data>
+  <data name="MilliAmpere" xml:space="preserve">
+    <value>mA</value>
+  </data>
+  <data name="AccessoryDirection" xml:space="preserve">
+    <value>AA</value>
+  </data>
+  <data name="BackwardDirection" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="Millimeter" xml:space="preserve">
+    <value>mm</value>
+  </data>
+  <data name="MillimeterPerSecond" xml:space="preserve">
+    <value>mm/s</value>
+  </data>
+  <data name="MilliOhm" xml:space="preserve">
+    <value>mΩ</value>
+  </data>
+  <data name="Millisecond" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="Minute" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Ohm" xml:space="preserve">
+    <value>Ω</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="RadPerSecond" xml:space="preserve">
+    <value>rad/s</value>
+  </data>
+  <data name="Meter" xml:space="preserve">
+    <value>m</value>
+  </data>
+  <data name="RevolutionsPerMinute" xml:space="preserve">
+    <value>rpm</value>
+  </data>
+  <data name="RevolutionsPerMinutePerVolt" xml:space="preserve">
+    <value>rpm/V</value>
+  </data>
+  <data name="Second" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="Tonnes" xml:space="preserve">
+    <value>t</value>
+  </data>
+  <data name="Volts" xml:space="preserve">
+    <value>V</value>
+  </data>
+  <data name="Hertz" xml:space="preserve">
+    <value>Hz</value>
+  </data>
+  <data name="ExtendedAccessoryDirection" xml:space="preserve">
+    <value>EA</value>
+  </data>
+  <data name="Error_NotConfiguredForConnection" xml:space="preserve">
+    <value>Der Verbindungsdienst ist für keine Verbindung konfiguriert.</value>
+  </data>
+  <data name="ForwardDirection" xml:space="preserve">
+    <value>&gt;&gt;</value>
+  </data>
 </root>

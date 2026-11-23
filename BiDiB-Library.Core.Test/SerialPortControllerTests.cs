@@ -21,13 +21,15 @@ public class SerialPortControllerTests
     [TestInitialize]
     public void TestInitialize()
     {
-        serialPortMock = new Mock<ISerialPort>();            
+        serialPortMock = new Mock<ISerialPort>();
 
         target = new SerialPortController(NullLoggerFactory.Instance);
 
-        target.GetType().GetField("serialPort", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, serialPortMock.Object);
+        GetField(out var getField);
+        getField
+            ?.SetValue(target, serialPortMock.Object);
     }
-        
+
     [TestMethod]
     public void Ctor_ShouldThrow_WhenLoggerFactoryNull()
     {
@@ -49,7 +51,16 @@ public class SerialPortControllerTests
         target = new SerialPortController(NullLoggerFactory.Instance);
 
         // Assert
-        var serialPort = target.GetType().GetField("serialPort", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(target) as ISerialPort;
+        if(!GetField(out var fieldInfo))
+        {
+            return;
+        }
+
+        if(fieldInfo.GetValue(target) is not ISerialPort serialPort)
+        {
+            Assert.Fail("Field 'serialPort' is null.");
+            return;
+        }
 
         serialPort.ReadBufferSize.Should().Be(8192);
         serialPort.WriteBufferSize.Should().Be(4096);
@@ -59,7 +70,7 @@ public class SerialPortControllerTests
         serialPort.Handshake.Should().Be(Handshake.None);
         serialPort.WriteTimeout.Should().Be(200);
     }
-        
+
     [TestMethod]
     public void Initialize_ShouldThrow_WhenConfigNull()
     {
@@ -84,8 +95,8 @@ public class SerialPortControllerTests
         target.Initialize(portConfig.Object);
 
         // Assert
-        serialPortMock.VerifySet(x=>x.PortName = "COM1");
-        serialPortMock.VerifySet(x=>x.BaudRate = 115200);
+        serialPortMock.VerifySet(x => x.PortName = "COM1");
+        serialPortMock.VerifySet(x => x.BaudRate = 115200);
     }
 
     [TestMethod]
@@ -119,6 +130,20 @@ public class SerialPortControllerTests
         var action = () => target.Initialize(portConfig.Object);
 
         // Assert
-        action.Should().Throw<InvalidOperationException>().WithMessage("Invalid baud rate configuration 11! Valid values are 19.200 or 115.200");
+        action.Should().Throw<InvalidOperationException>()
+            .WithMessage("Invalid baud rate configuration 11! Valid values are 19.200 or 115.200");
+    }
+    
+    private bool GetField(out FieldInfo getField)
+    {
+        getField = target.GetType().GetField("serialPort", BindingFlags.NonPublic | BindingFlags.Instance);
+        
+        if(getField != null)
+        {
+            return true;
+        }
+        
+        Assert.Fail("Field 'serialPort' not found.");
+        return false;
     }
 }

@@ -4,7 +4,9 @@ public class FeatureGetAllMessage : BiDiBOutputMessage
 {
     public FeatureGetAllMessage(byte[] address, bool requestStreaming) : base(address, BiDiBMessage.MSG_FEATURE_GETALL)
     {
-
-        //Parameters = new[] { (byte) (requestStreaming ? 0x01 : 0x00) };
+        if(requestStreaming)
+        {
+            Parameters = [0x01];
+        }
     }
 }

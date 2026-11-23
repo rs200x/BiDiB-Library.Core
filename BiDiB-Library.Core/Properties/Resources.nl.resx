@@ -148,7 +148,7 @@
     <value>ms</value>
   </data>
   <data name="Minute" xml:space="preserve">
-    <value>Minimaliseren</value>
+    <value>min</value>
   </data>
   <data name="Percent" xml:space="preserve">
     <value>%</value>
@@ -178,7 +178,7 @@
     <value>rpm/V</value>
   </data>
   <data name="FileHasNoDefinedSchema" xml:space="preserve">
-    <value>Het bestand '{0}' is niet voor dit schema gedefinieerd.</value>
+    <value>Het bestand '{0}' is niet voor dit schema {1} gedefinieerd.</value>
   </data>
   <data name="FileNotValidWithSchema" xml:space="preserve">
     <value>Xml bestand '{0}' is niet geldig volgens het schema {1}.</value>
@@ -380,7 +380,25 @@ Controleer de schrijfrechten voor '{0}'.</value>
   <data name="SerialPortConnectionError" xml:space="preserve">
     <value>Verbinding naar seriële poort '{0}' kon niet worden geopend! {1}</value>
   </data>
-  <data name="OutputQueueProcessingFinished" xml:space="preserve">
-    <value>Uitgaande berichtenstroom verwerkt</value>
+  <data name="AccessoryDirection" xml:space="preserve">
+    <value>AA</value>
+  </data>
+  <data name="BackwardDirection" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ExtendedAccessoryDirection" xml:space="preserve">
+    <value>EA</value>
+  </data>
+  <data name="Error_NotConfiguredForConnection" xml:space="preserve">
+    <value>De verbindingsservice is voor geen enkele verbinding geconfigureerd.</value>
+  </data>
+  <data name="ForwardDirection" xml:space="preserve">
+    <value>&gt;&gt;</value>
+  </data>
+  <data name="WriteOnly" xml:space="preserve">
+    <value>alleen schrijven</value>
   </data>
 </root>
