@@ -15,7 +15,7 @@ public class Accessories
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Accessory : ModelBase
 {
     private AccessoryExecutionState executionState;

@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Aspect : ModelBase
 {
     private string name;
