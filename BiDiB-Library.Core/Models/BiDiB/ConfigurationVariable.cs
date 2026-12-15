@@ -3,12 +3,16 @@ using Newtonsoft.Json;
 
 namespace org.bidib.Net.Core.Models.BiDiB;
 
-[XmlType("ConfigurationVariable", Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType("ConfigurationVariable", Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class ConfigurationVariable
 {
     [XmlAttribute("name")]
     [JsonProperty(Order = 2)]
     public string Name { get; set; }
+
+    [XmlAttribute("defaultValue")]
+    [JsonProperty(Order = 4)]
+    public string DefaultValue { get; set; }
     
     [XmlAttribute("value")] 
     [JsonProperty(Order = 3)]

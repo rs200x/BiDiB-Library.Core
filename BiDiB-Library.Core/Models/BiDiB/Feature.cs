@@ -31,6 +31,9 @@ public class Feature : ModelBase
         set { Set(() => Value, ref this.value, value); }
     }
 
+    [XmlAttribute("name")]
+    public string Name { get; set; }
+
     [XmlIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [NJsonIgnore]

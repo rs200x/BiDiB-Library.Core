@@ -77,7 +77,6 @@ public partial class BiDiBNode(ILogger<BiDiBNode> logger) : Node, IOccupanciesHo
         set { Set(() => FullUserName, ref field, value); }
     }
 
-    public string ProductName { get; set; }
     public string ProductDescription { get; set; }
     public string ProductText { get; set; }
     public string Homepage { get; set; }

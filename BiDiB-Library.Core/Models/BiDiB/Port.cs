@@ -19,6 +19,11 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 [XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public abstract class Port
 {
+    [XmlElement("configX")]
+    [JsonConverter(typeof(ConfigXConverter))]
+    [JsonProperty(Order = 0)]
+    public ConfigX[] ConfigX { get; set; }
+
     [XmlAttribute("number")]
     [JsonProperty(Order = 3)]
     public int Number { get; set; }
@@ -101,6 +106,10 @@ public class OutputLight : Port
     [XmlAttribute("transitionTime")]
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int TransitionTime { get; set; }
+
+    [XmlAttribute("outputMap")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int OutputMap { get; set; }
 }
 
 [Serializable]
@@ -124,6 +133,18 @@ public class OutputServo : Port
 
     [XmlAttribute("movingTime")]
     public int MovingTime { get; set; }
+
+    [XmlAttribute("curveFormUp")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int CurveFormUp { get; set; }
+
+    [XmlAttribute("curveFormDown")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int CurveFormDown { get; set; }
+
+    [XmlAttribute("servoExtra")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int ServoExtra { get; set; }
 }
 
 [Serializable]
@@ -131,6 +152,10 @@ public class OutputServo : Port
 public class OutputSound : Port
 {
     public override NodePortType Type => NodePortType.OutputSound;
+
+    [XmlAttribute("pulseTime")]
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int PulseTime { get; set; }
 }
 
 [Serializable]
@@ -180,7 +205,7 @@ public enum IoBehaviour
     TriState,
     InputPullup,
     InputPulldown,
-    OutputPullActive,
+    OutputLowActive,
 }
 
 [Serializable]
@@ -203,7 +228,7 @@ public enum IoInputBehaviour
     ActiveLow,
     ActiveHigh,
     ActiveLowPullup,
-    ActiveLowPulldown
+    ActiveHighPulldown
 }
 
 [Serializable]
@@ -214,6 +239,6 @@ public enum LoadType
     SwitchOnly,
     Resistive,
     MagCoilNoLimitstop,
-    MAG_COIL_WITH_LIMITSTOP,
-    UNKNOWN
+    MagCoilWithLimitstop,
+    Unknown
 }

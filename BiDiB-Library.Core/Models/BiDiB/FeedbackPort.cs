@@ -10,7 +10,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
 [DebuggerStepThrough]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class FeedbackPort : ModelBase, IOccupanciesHost
 {
     private bool isFree;

@@ -8,6 +8,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 
 [XmlInclude(typeof(MacroPointOutput))]
 [XmlInclude(typeof(MacroPointOutputSwitch))]
+[XmlInclude(typeof(MacroPointOutputSwitchPair))]
 [XmlInclude(typeof(MacroPointOutputSound))]
 [XmlInclude(typeof(MacroPointOutputServo))]
 [XmlInclude(typeof(MacroPointOutputMotor))]
@@ -19,9 +20,10 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 [XmlInclude(typeof(MacroPointFlag))]
 [XmlInclude(typeof(MacroPointDelay))]
 [XmlInclude(typeof(MacroPointCriticalSection))]
+[XmlInclude(typeof(MacroPointServoMoveQuery))]
 [XmlInclude(typeof(MacroPointAccessoryNotification))]
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public abstract class MacroPoint
 {
     [XmlAttribute("number")]
@@ -32,7 +34,7 @@ public abstract class MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointAccessoryNotification : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointAccessoryNotification;
@@ -46,7 +48,7 @@ public class MacroPointAccessoryNotification : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionAccessoryNotification
 {
@@ -56,7 +58,7 @@ public enum FunctionAccessoryNotification
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointCriticalSection : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointCriticalSection;
@@ -66,7 +68,7 @@ public class MacroPointCriticalSection : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionCriticalSection
 {
@@ -75,7 +77,7 @@ public enum FunctionCriticalSection
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointServoMoveQuery : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointServoMoveQuery;
@@ -85,7 +87,7 @@ public class MacroPointServoMoveQuery : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointDelay : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointDelay;
@@ -98,7 +100,7 @@ public class MacroPointDelay : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionDelay
 {
@@ -107,7 +109,7 @@ public enum FunctionDelay
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointFlag : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointFlag;
@@ -120,7 +122,7 @@ public class MacroPointFlag : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionFlag
 {
@@ -131,7 +133,7 @@ public enum FunctionFlag
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointInput : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointInput;
@@ -146,7 +148,7 @@ public class MacroPointInput : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionInput
 {
@@ -155,7 +157,7 @@ public enum FunctionInput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointMacro : MacroPoint
 {
     public override MacroPointType Type => MacroPointType.MacroPointMacro;
@@ -170,7 +172,7 @@ public class MacroPointMacro : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionMacro
 {
@@ -180,6 +182,7 @@ public enum FunctionMacro
 }
 
 [XmlInclude(typeof(MacroPointOutputSwitch))]
+[XmlInclude(typeof(MacroPointOutputSwitchPair))]
 [XmlInclude(typeof(MacroPointOutputSound))]
 [XmlInclude(typeof(MacroPointOutputServo))]
 [XmlInclude(typeof(MacroPointOutputMotor))]
@@ -187,7 +190,7 @@ public enum FunctionMacro
 [XmlInclude(typeof(MacroPointOutputBacklight))]
 [XmlInclude(typeof(MacroPointOutputAnalog))]
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public abstract class MacroPointOutput : MacroPoint
 {
     [XmlAttribute("delay")]
@@ -200,14 +203,14 @@ public abstract class MacroPointOutput : MacroPoint
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputAnalog : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputAnalog;
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputBacklight : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputBacklight;
@@ -217,7 +220,7 @@ public class MacroPointOutputBacklight : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputLight : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputLight;
@@ -228,7 +231,7 @@ public class MacroPointOutputLight : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputSwitchPair : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputSwitchPair;
@@ -238,7 +241,7 @@ public class MacroPointOutputSwitchPair : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionOutputLight
 {
@@ -255,14 +258,27 @@ public enum FunctionOutputLight
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputMotor : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputMotor;
+
+    [XmlAttribute("direction")]
+    public DirectionType Direction { get; set; }
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
+[JsonConverter(typeof(StringEnumConverter))]
+public enum DirectionType
+{
+    Forward,
+    Backward,
+    Unknown
+}
+
+[Serializable]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputServo : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputServo;
@@ -272,7 +288,7 @@ public class MacroPointOutputServo : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputSound : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputSound;
@@ -280,7 +296,7 @@ public class MacroPointOutputSound : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroPointOutputSwitch : MacroPointOutput
 {
     public override MacroPointType Type => MacroPointType.MacroPointOutputSwitch;
@@ -291,7 +307,7 @@ public class MacroPointOutputSwitch : MacroPointOutput
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 [JsonConverter(typeof(StringEnumConverter))]
 public enum FunctionOutputSwitch
 {

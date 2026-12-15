@@ -10,7 +10,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 [XmlInclude(typeof(MacroParameterRepeat))]
 [XmlInclude(typeof(MacroParameterSlowdown))]
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public abstract class MacroParameter
 {
     [XmlIgnore]
@@ -23,7 +23,7 @@ public abstract class MacroParameter
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroParameterSlowdown : MacroParameter
 {
     public override MacroParameterType Type => MacroParameterType.MacroParameterSlowdown;
@@ -35,7 +35,7 @@ public class MacroParameterSlowdown : MacroParameter
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroParameterRepeat : MacroParameter
 {
     public override MacroParameterType Type => MacroParameterType.MacroParameterRepeat;
@@ -47,7 +47,7 @@ public class MacroParameterRepeat : MacroParameter
 }
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MacroParameterClockStart : MacroParameter
 {
     public override MacroParameterType Type => MacroParameterType.MacroParameterClockStart;
@@ -63,6 +63,9 @@ public class MacroParameterClockStart : MacroParameter
 
     [XmlAttribute("minute")]
     public string Minute { get; set; }
+
+    [XmlAttribute("periodicalRepetition")]
+    public string PeriodicalRepetition { get; set; }
 
     public override byte[] Value => [0x3f, 0xbf, 0x7f, 0xff];
 }

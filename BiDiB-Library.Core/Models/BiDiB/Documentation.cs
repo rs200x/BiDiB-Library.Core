@@ -5,7 +5,7 @@ using org.bidib.Net.Core.Models.Xml;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType("DocumentationType", Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType("DocumentationType", Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Documentation
 {
     

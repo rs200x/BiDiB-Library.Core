@@ -8,7 +8,7 @@ using NJsonIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Nodes
 {
     [XmlElement("node")]
@@ -93,6 +93,22 @@ public class Node : ModelBase
         get => userName;
         set { Set(() => UserName, ref userName, value); }
     }
+
+    [XmlAttribute("productName")]
+    [JsonProperty(Order = 6)]
+    public string ProductName { get; set; }
+
+    [XmlAttribute("vidPid")]
+    [JsonProperty(Order = 11)]
+    public string VidPid { get; set; }
+
+    [XmlAttribute("firmwareRelease")]
+    [JsonProperty(Order = 9)]
+    public string FirmwareRelease { get; set; }
+
+    [XmlAttribute("protocol")]
+    [JsonProperty(Order = 8)]
+    public string Protocol { get; set; }
 
     [XmlAttribute("numberOfProductIdBits")]
     [JsonProperty(Order = 99)]

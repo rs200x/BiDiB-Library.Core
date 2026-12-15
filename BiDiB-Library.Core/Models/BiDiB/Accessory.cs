@@ -7,7 +7,7 @@ using org.bidib.Net.Core.Enumerations;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class Accessories
 {
     [XmlElement("accessory")]
@@ -44,6 +44,10 @@ public class Accessory : ModelBase
     [XmlAttribute("startupState")]
     [JsonProperty(Order = 4, DefaultValueHandling = DefaultValueHandling.Ignore)]
     public int StartupState { get; set; }
+
+    [XmlAttribute("macroMapped")]
+    [JsonProperty(Order = 5, DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool MacroMapped { get; set; }
 
     [XmlIgnore]
     [JsonIgnore]

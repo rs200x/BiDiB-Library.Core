@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl)]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
 public class MessageType
 {
     [XmlElement("documentation")]
@@ -24,8 +24,12 @@ public class MessageType
 
     [XmlAttribute("answerSize")]
     public int AnswerSize { get; set; }
+}
 
-
+[Serializable]
+[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl)]
+public class LocalLink : MessageType
+{
 }
 
 public enum MessageDirection
