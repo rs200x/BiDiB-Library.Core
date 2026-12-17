@@ -14,7 +14,7 @@ resources:
   repositories:
   - repository: githubMirror
     type: github
-    endpoint: rs200x
+    endpoint: github.com_rs200x
     name: rs200x/BiDiB-Library.Core
     ref: main
 
