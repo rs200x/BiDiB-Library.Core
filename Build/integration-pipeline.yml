@@ -14,7 +14,7 @@ resources:
   repositories:
   - repository: githubMirror
     type: github
-    endpoint: GitHub rs200x
+    endpoint: rs200x
     name: rs200x/BiDiB-Library.Core
     ref: main
 
@@ -41,7 +41,7 @@ jobs:
 
   - task: SonarCloudPrepare@5
     inputs:
-      SonarCloud: 'rs200x'
+      SonarQube: 'SonarQube_rs200x'
       organization: 'rs200x-github'
       scannerMode: 'dotnet'
       projectKey: 'BiDiB-Library.Core'
