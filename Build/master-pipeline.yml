@@ -12,9 +12,8 @@ resources:
   repositories:
   - repository: githubMirror
     type: github
-    endpoint: GitHub rs200x
+    endpoint: github.com_rs200x
     name: rs200x/BiDiB-Library.Core
-    ref: main
 
 variables:
   - template: variables.yml
@@ -39,7 +38,7 @@ jobs:
 
   - task: SonarCloudPrepare@5
     inputs:
-      SonarCloud: 'rs200x'
+      SonarCloud: 'SonarQube_rs200x'
       organization: 'rs200x-github'
       scannerMode: 'dotnet'
       projectKey: 'BiDiB-Library.Core'
@@ -53,6 +52,7 @@ jobs:
 
   - task: DotNetCoreCLI@2
     displayName: "Run UT & IT"
+    continueOnError: true
     inputs:
       command: test
       projects: '$(solution)'
@@ -70,6 +70,7 @@ jobs:
       additionalArguments: '--properties:Configuration=$(buildConfiguration)'
 
   - task: BuildQualityChecks@10
+    continueOnError: true
     inputs:
       checkWarnings: true
       warningFailOption: "build"

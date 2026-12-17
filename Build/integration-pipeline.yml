@@ -16,7 +16,6 @@ resources:
     type: github
     endpoint: github.com_rs200x
     name: rs200x/BiDiB-Library.Core
-    ref: main
 
 variables:
   - template: variables.yml
@@ -41,7 +40,7 @@ jobs:
 
   - task: SonarCloudPrepare@5
     inputs:
-      SonarQube: 'SonarQube_rs200x'
+      SonarCloud: 'SonarQube_rs200x'
       organization: 'rs200x-github'
       scannerMode: 'dotnet'
       projectKey: 'BiDiB-Library.Core'
