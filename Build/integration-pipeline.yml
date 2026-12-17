@@ -6,19 +6,26 @@ trigger:
   batch: true
   branches:
     include:
-      - "*"
-    exclude:
-      - main
-      - refs/pull/*
-      - pipeline
+      - dev/*
+      - feature/*
+      - bugfix/*
 
-pool:
-  vmImage: "windows-latest"
+resources:
+  repositories:
+  - repository: githubMirror
+    type: github
+    endpoint: GitHub rs200x
+    name: rs200x/BiDiB-Library.Core
+    ref: main
 
 variables:
   - template: variables.yml
 
-steps:
+jobs:
+- job: Build
+  pool:
+    vmImage: "windows-latest"
+  steps:
   - checkout: self
     persistCredentials: true
 
@@ -32,7 +39,7 @@ steps:
       nugetConfigPath: 'nuget.config'
       restoreArguments: '/property:Configuration=$(BuildConfiguration)'
 
-  - task: SonarCloudPrepare@4
+  - task: SonarCloudPrepare@5
     inputs:
       SonarCloud: 'rs200x'
       organization: 'rs200x-github'
@@ -55,7 +62,7 @@ steps:
        projects: '$(solution)'
        arguments: '--configuration $(buildConfiguration) --no-build --filter "TestCategory=UnitTest|TestCategory=IntegrationTest" --settings $(System.DefaultWorkingDirectory)\CodeCoverage.runsettings' 
 
-  - task: SonarCloudAnalyze@4
+  - task: SonarCloudAnalyze@5
     continueOnError: true
 
   - task: BuildQualityChecks@10
@@ -105,6 +112,13 @@ steps:
       publishVstsFeed: '318ba8a7-6ebb-41b0-994d-1baee3e08af0'
       allowPackageConflicts: true
 
-  - task: SonarCloudPublish@4
+  - task: SonarCloudPublish@5
     inputs:
       pollingTimeoutSec: "300"
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)'
+      artifact: NuGetPackages
+
+- template: publish-jobs.yml
