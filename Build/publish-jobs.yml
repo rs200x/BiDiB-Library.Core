@@ -8,10 +8,12 @@ jobs:
   steps:
   - checkout: self
     path: s/source
+    fetchDepth: 0
 
   - checkout: githubMirror
     path: s/github
     persistCredentials: true
+    fetchDepth: 0
 
   - task: PowerShell@2
     inputs:
