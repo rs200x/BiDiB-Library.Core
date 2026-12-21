@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Microsoft.Extensions.Logging;
+using org.bidib.Net.Core.Models;
+using org.bidib.Net.Core.Models.Xml;
+using org.bidib.Net.Core.Properties;
+using org.bidib.Net.Core.Services.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Globalization;
@@ -9,10 +14,6 @@ using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
 using System.Xml.Xsl;
-using Microsoft.Extensions.Logging;
-using org.bidib.Net.Core.Models.Xml;
-using org.bidib.Net.Core.Properties;
-using org.bidib.Net.Core.Services.Interfaces;
 
 namespace org.bidib.Net.Core.Services;
 
@@ -27,6 +28,9 @@ public class XmlService : IXmlService
     [ImportingConstructor]
     public XmlService(IIoService ioService, ILoggerFactory loggerFactory)
     {
+        ArgumentNullException.ThrowIfNull(ioService);
+        ArgumentNullException.ThrowIfNull(loggerFactory);
+
         this.ioService = ioService;
         logger = loggerFactory.CreateLogger<XmlService>();
         exceptionLogger = loggerFactory.CreateLogger(BiDiBConstants.LoggerContextException);
@@ -90,7 +94,7 @@ public class XmlService : IXmlService
 
         try
         {
-            var xmlSerializer = new XmlSerializer(typeof(T));
+            var xmlSerializer = new XmlSerializer(typeof(T), Namespaces.BiDiB20NamespaceUrl);
             using var reader = XmlReader.Create(filePath);
             data = xmlSerializer.Deserialize(reader) as T;
         }
@@ -118,7 +122,7 @@ public class XmlService : IXmlService
         {
             var xmlSerializer = new XmlSerializer(typeof(T));
             using var reader = XmlReader.Create(dataStream);
-            data = xmlSerializer.Deserialize(reader) as T;
+            data = xmlSerializer.Deserialize(reader ) as T;
         }
         catch (Exception ex) when (ex is ArgumentNullException or SecurityException or InvalidOperationException)
         {
@@ -130,6 +134,9 @@ public class XmlService : IXmlService
 
     public bool SaveToFile<T>(T instance, string filePath, ICollection<XmlNamespace> requiredNamespaces = null, bool prettyPrintAttributes = false) where T : class
     {
+        ArgumentNullException.ThrowIfNull(instance);
+        if (string.IsNullOrEmpty(filePath)) { throw new ArgumentNullException(nameof(filePath)); }
+
         try
         {
             var settings = new XmlWriterSettings { Indent = true, NewLineOnAttributes = prettyPrintAttributes };
