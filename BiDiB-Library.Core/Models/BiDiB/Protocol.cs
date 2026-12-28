@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 namespace org.bidib.Net.Core.Models.BiDiB;
 
 [Serializable]
-[XmlType(Namespace = Namespaces.BiDiB21NamespaceUrl, TypeName = "protocol")]
+[XmlType(Namespace = Namespaces.BiDiB20NamespaceUrl, TypeName = "protocol")]
 public class Protocol
 {
     [XmlArray("messageTypes")]
