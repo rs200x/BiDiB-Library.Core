@@ -19,7 +19,7 @@ public class FeatureCode
         set
         {
             id = value;
-            FeatureType = (BiDiBFeature) value;
+            FeatureType = (BiDiBFeature)value;
         }
     }
 
