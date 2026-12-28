@@ -63,12 +63,17 @@ dotnet_diagnostic.S5332.severity = warning
 dotnet_diagnostic.S6585.severity = warning
 dotnet_diagnostic.S6602.severity = warning
 
+dotnet_diagnostic.CA1510.severity = warning
+
 dotnet_diagnostic.S7637.severity = none
 dotnet_diagnostic.CA1716.severity = none
 dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA1873.severity = none
 dotnet_diagnostic.CA1848.severity = none
 dotnet_diagnostic.CA1863.severity = none
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.IDE0055.severity = none
+dotnet_diagnostic.IDE0058.severity = none
 dotnet_diagnostic.IDE0160.severity = none
 
 # url properties as uri

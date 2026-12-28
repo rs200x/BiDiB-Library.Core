@@ -142,12 +142,9 @@ public class BiDiBMessageProcessor : IBiDiBMessageProcessor
     public IEnumerable<TResponseMessage> SendMessages<TResponseMessage>(ICollection<BiDiBOutputMessage> outputMessages, int timeout)
         where TResponseMessage : BiDiBInputMessage
     {
-        if (outputMessages == null || outputMessages.Count == 0)
-        {
-            return [];
-        }
-
-        return SendMessageMultiResponseMessage<TResponseMessage>(outputMessages.First().Address, outputMessages, outputMessages.Count, timeout);
+        return outputMessages == null || outputMessages.Count == 0
+            ? []
+            : SendMessageMultiResponseMessage<TResponseMessage>(outputMessages.First().Address, outputMessages, outputMessages.Count, timeout);
     }
 
     public IEnumerable<Port> GetPorts(BiDiBNode node, PortType portType, int expectedItems)
