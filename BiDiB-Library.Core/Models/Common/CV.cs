@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
 
@@ -34,12 +35,12 @@ public class Cv : CvBase
     [JsonIgnore]
     public string IndexHighValue
     {
-        get => IndexHigh.HasValue ? IndexHigh.Value.ToString() : null;
+        get => IndexHigh.HasValue ? IndexHigh.Value.ToString(CultureInfo.CurrentCulture) : null;
         set
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexHigh = byte.Parse(value);
+                IndexHigh = byte.Parse(value, CultureInfo.CurrentCulture);
             }
         }
     }
@@ -53,12 +54,12 @@ public class Cv : CvBase
     [JsonIgnore]
     public string IndexLowValue
     {
-        get => IndexLow.HasValue ? IndexLow.Value.ToString() : null;
+        get => IndexLow.HasValue ? IndexLow.Value.ToString(CultureInfo.CurrentCulture) : null;
         set
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexLow = byte.Parse(value);
+                IndexLow = byte.Parse(value, CultureInfo.CurrentCulture);
             }
         }
     }
@@ -85,7 +86,7 @@ public class Cv : CvBase
     public byte Value
     {
         get => value;
-        set { Set(() => Value, ref this.value, value); }
+        set => Set(() => Value, ref this.value, value);
     }
 
     [XmlIgnore]
@@ -93,7 +94,7 @@ public class Cv : CvBase
     public byte NewValue
     {
         get => newValue;
-        set { Set(() => NewValue, ref newValue, value); }
+        set => Set(() => NewValue, ref newValue, value);
     }
 
     [XmlIgnore]

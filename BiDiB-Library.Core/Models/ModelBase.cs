@@ -32,10 +32,7 @@ public class ModelBase : INotifyPropertyChanged
 
     protected static string GetPropertyName<T>(Expression<Func<T>> propertyExpression)
     {
-        if (propertyExpression == null)
-        {
-            throw new ArgumentNullException(nameof(propertyExpression));
-        }
+        ArgumentNullException.ThrowIfNull(propertyExpression);
 
         if (propertyExpression.Body is not MemberExpression body)
         {

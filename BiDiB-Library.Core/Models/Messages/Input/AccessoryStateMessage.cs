@@ -93,7 +93,7 @@ public class AccessoryStateMessage : BiDiBInputMessage
 
     private string GetWaitInfo()
     {
-        return ExecutionState != AccessoryExecutionState.Error && ExecutionState != AccessoryExecutionState.EmergencyStop ? $"=> {WaitTime}s" : $"=>{ErrorState}";
+        return ExecutionState is not AccessoryExecutionState.Error and not AccessoryExecutionState.EmergencyStop ? $"=> {WaitTime}s" : $"=>{ErrorState}";
     }
 
     public override string ToString()

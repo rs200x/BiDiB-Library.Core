@@ -170,8 +170,8 @@ public class XmlService : IXmlService
         var xmlDocument = new XmlDocument { XmlResolver = null };
         xmlDocument.Load(filePath);
 
-        return xmlDocument.DocumentElement == null && string.IsNullOrEmpty(namespaceUri)
-               || xmlDocument.DocumentElement != null && xmlDocument.DocumentElement.NamespaceURI == namespaceUri;
+        return (xmlDocument.DocumentElement == null && string.IsNullOrEmpty(namespaceUri))
+               || (xmlDocument.DocumentElement != null && xmlDocument.DocumentElement.NamespaceURI == namespaceUri);
     }
 
     public bool TransformFile(string filePath, string transformationFilePath, string destinationFilePath = null)

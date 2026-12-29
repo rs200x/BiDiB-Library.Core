@@ -40,7 +40,7 @@ public class Node : ModelBase
     public Feature[] Features
     {
         get => features;
-        set { Set(() => Features, ref features, value); }
+        set => Set(() => Features, ref features, value);
     }
 
     [XmlArray("ports")]
@@ -65,7 +65,7 @@ public class Node : ModelBase
     public Accessory[] Accessories
     {
         get => accessories;
-        set { Set(() => Accessories, ref accessories, value); }
+        set => Set(() => Accessories, ref accessories, value);
     }
     
     [XmlArray("configurationVariables")]
@@ -91,7 +91,7 @@ public class Node : ModelBase
     public string UserName
     {
         get => userName;
-        set { Set(() => UserName, ref userName, value); }
+        set => Set(() => UserName, ref userName, value);
     }
 
     [XmlAttribute("productName")]

@@ -21,7 +21,7 @@ public class BiDiBInputMessage
 
         var index = 0;
         Message = messageBytes;
-        if (messageBytes.Length > 0 && messageBytes[0] == 0xFE)
+        if (messageBytes[0] == 0xFE)
         {
             index++; // skip first magic
             Size = 1;
@@ -38,7 +38,7 @@ public class BiDiBInputMessage
                 // handle if causing issues
             }
         }
-        if (!addrBytes.Any())
+        if (addrBytes.Count == 0)
         {
             addrBytes.Add(0);
         }
@@ -75,7 +75,7 @@ public class BiDiBInputMessage
 
     private void ValidateParameterCount(int expectedParams)
     {
-        if (expectedParams > 0 && MessageParameters == null || MessageParameters.Length < expectedParams)
+        if ((expectedParams > 0 && MessageParameters == null) || MessageParameters.Length < expectedParams)
         {
             throw new InvalidDataException($"{MessageType} contains wrong data ({expectedParams}/{MessageParameters?.Length}) {MessageParameters.GetDataString()}");
         }

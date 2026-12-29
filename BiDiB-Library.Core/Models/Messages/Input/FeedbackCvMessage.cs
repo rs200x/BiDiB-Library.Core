@@ -23,7 +23,7 @@ public class FeedbackCvMessage : BiDiBInputMessage
 
     public byte CvHigh { get; }
 
-    public int CvNumber => CvHigh * 256 + CvLow + 1;
+    public int CvNumber => (CvHigh * 256) + CvLow + 1;
 
     public byte Data { get; }
 

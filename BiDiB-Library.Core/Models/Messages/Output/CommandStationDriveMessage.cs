@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 
@@ -12,14 +13,14 @@ public class CommandStationDriveMessage : BiDiBOutputMessage
     }
 
     public int DeviceAddress { get; }
-        
+
     public override string ToString()
     {
         var sb = new StringBuilder(base.ToString());
-        sb.Append($" Dec:{DeviceAddress}");
+        sb.Append(CultureInfo.CurrentCulture, $" Dec:{DeviceAddress}");
         for (var i = 2; i < Parameters.Length; i++)
         {
-            sb.Append($" D{i - 2}:{Parameters[i]:X2}");
+            sb.Append(CultureInfo.CurrentCulture, $" D{i - 2}:{Parameters[i]:X2}");
         }
 
         return sb.ToString();

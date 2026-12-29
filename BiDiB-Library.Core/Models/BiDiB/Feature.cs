@@ -27,8 +27,7 @@ public class Feature : ModelBase
     [XmlAttribute("value")]
     public byte Value
     {
-        get => value;
-        set { Set(() => Value, ref this.value, value); }
+        get => value; set => Set(() => Value, ref this.value, value);
     }
 
     [XmlAttribute("name")]

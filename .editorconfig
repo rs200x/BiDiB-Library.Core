@@ -64,19 +64,35 @@ dotnet_diagnostic.S6585.severity = warning
 dotnet_diagnostic.S6602.severity = warning
 
 dotnet_diagnostic.CA1510.severity = warning
+dotnet_diagnostic.IDE0290.severity = suggestion
+dotnet_diagnostic.IDE0300.severity = suggestion
+dotnet_diagnostic.IDE0301.severity = suggestion
+dotnet_diagnostic.IDE0305.severity = suggestion
+dotnet_diagnostic.IDE0010.severity = suggestion
+dotnet_diagnostic.IDE0027.severity = suggestion
+dotnet_diagnostic.IDE0031.severity = suggestion
+dotnet_diagnostic.IDE0046.severity = suggestion
+dotnet_diagnostic.CA1309.severity = suggestion
+dotnet_diagnostic.CA1711.severity = suggestion
 
 dotnet_diagnostic.S7637.severity = none
 dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1727.severity = none
 dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1720.severity = none
 dotnet_diagnostic.CA1873.severity = none
 dotnet_diagnostic.CA1848.severity = none
 dotnet_diagnostic.CA1863.severity = none
+dotnet_diagnostic.CA2254.severity = none
 dotnet_diagnostic.IDE0008.severity = none
 dotnet_diagnostic.IDE0055.severity = none
 dotnet_diagnostic.IDE0058.severity = none
 dotnet_diagnostic.IDE0160.severity = none
+dotnet_diagnostic.IDE0022.severity = none
+dotnet_diagnostic.IDE0066.severity = none
 
 # url properties as uri
+dotnet_diagnostic.S3994.severity = none
 dotnet_diagnostic.S3996.severity = none
 dotnet_diagnostic.CA1056.severity = none
 

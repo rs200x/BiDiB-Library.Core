@@ -58,7 +58,7 @@ public class CommandStationDriveBaseMessage(
 
     public bool[] FunctionStates { get; private set; }
 
-    public int DecoderAddress => AddressHigh * 256 + AddressLow;
+    public int DecoderAddress => (AddressHigh * 256) + AddressLow;
 
     public override string ToString()
     {

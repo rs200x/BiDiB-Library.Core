@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using org.bidib.Net.Core.Utils;
 
 namespace org.bidib.Net.Core.Models.Extensions;
@@ -20,8 +19,8 @@ public static class BiDiBNodeExtensions
 
     public static double GetProtocolValue(this BiDiBNode node)
     {
-        if (node?.ProtocolVersion == null || !node.ProtocolVersion.Any()) { return 0; }
+        if (node?.ProtocolVersion == null || node.ProtocolVersion.Length == 0) { return 0; }
 
-        return Convert.ToDouble(node.ProtocolVersion[0]) + Convert.ToDouble(node.ProtocolVersion[1]) / 10;
+        return Convert.ToDouble(node.ProtocolVersion[0]) + (Convert.ToDouble(node.ProtocolVersion[1]) / 10);
     }
 }

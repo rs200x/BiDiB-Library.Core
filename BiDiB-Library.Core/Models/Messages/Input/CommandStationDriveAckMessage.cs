@@ -18,7 +18,7 @@ public class CommandStationDriveAckMessage : BiDiBInputMessage
 
     public byte Receipt { get; }
 
-    public int DecoderAddress => AddressHigh * 256 + AddressLow;
+    public int DecoderAddress => (AddressHigh * 256) + AddressLow;
 
     public override string ToString()
     {

@@ -36,8 +36,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     [NJsonIgnore]
     public bool IsFree
     {
-        get => isFree;
-        set { Set(() => IsFree, ref isFree, value); }
+        get => isFree; set => Set(() => IsFree, ref isFree, value);
     }
 
     [XmlIgnore]
@@ -55,7 +54,7 @@ public class FeedbackPort : ModelBase, IOccupanciesHost
     public OccupancyInfo[] Occupancies
     {
         get => occupancies;
-        protected set { Set(() => Occupancies, ref occupancies, value); }
+        protected set => Set(() => Occupancies, ref occupancies, value);
     }
 
     [XmlIgnore]

@@ -142,21 +142,21 @@ public static class NodeExtensions
 
     public static Feature GetFeature(this Node node, BiDiBFeature featureType)
     {
-        if (node?.Features == null || !node.Features.Any()) { return null; }
+        if (node?.Features == null || node.Features.Length == 0) { return null; }
 
         return Array.Find(node.Features, x => x.FeatureType == featureType);
     }
 
     public static Feature GetFeature(this Node node, byte featureId)
     {
-        if (node?.Features == null || !node.Features.Any()) { return null; }
+        if (node?.Features == null || node.Features.Length == 0) { return null; }
 
         return Array.Find(node.Features, x => x.FeatureId == featureId);
     }
 
     public static bool IsFeatureActive(this Node node, BiDiBFeature featureType)
     {
-        if (node?.Features == null || !node.Features.Any()) { return false; }
+        if (node?.Features == null || node.Features.Length == 0) { return false; }
 
         var feature = Array.Find(node.Features, x => x.FeatureType == featureType);
 

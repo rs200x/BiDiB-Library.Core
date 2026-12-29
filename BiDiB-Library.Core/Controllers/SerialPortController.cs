@@ -57,7 +57,7 @@ public class SerialPortController : ConnectionController<ISerialPortConfig>, ISe
 
         ArgumentNullException.ThrowIfNull(config);
 
-        if (config.Baudrate != 19200 && config.Baudrate != 115200 && config.Baudrate != 1_000_000)
+        if (config.Baudrate is not 19200 and not 115200 and not 1_000_000)
         {
             throw new InvalidOperationException($"Invalid baud rate configuration {config.Baudrate}! Valid values are 19.200 or 115.200");
         }
@@ -136,7 +136,7 @@ public class SerialPortController : ConnectionController<ISerialPortConfig>, ISe
             return new ConnectionStateInfo(
                 InterfaceConnectionState.Disconnected, 
                 InterfaceConnectionType.SerialPort, 
-                string.Format(CultureInfo.CurrentUICulture, Resources.Error_CouldNotConnectToSerialInterface, serialPort.PortName));
+                string.Format(CultureInfo.CurrentCulture, Resources.Error_CouldNotConnectToSerialInterface, serialPort.PortName));
         }
     }
 

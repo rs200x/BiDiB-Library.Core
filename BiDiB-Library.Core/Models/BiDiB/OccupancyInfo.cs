@@ -6,18 +6,7 @@ namespace org.bidib.Net.Core.Models.BiDiB;
 
 public sealed class OccupancyInfo : ModelBase, IDisposable
 {
-    private ushort address;
-    private int speed;
-    private DecoderDirection direction;
-    private int? quality;
-    private int? temperature;
-    private int? container1;
-    private int? container2;
-    private int? container3;
-    private DateTime lastUpdate;
     private readonly Timer resetTimer;
-    private bool isAlive;
-    private double? trackVoltage;
 
     public OccupancyInfo()
     {
@@ -27,75 +16,67 @@ public sealed class OccupancyInfo : ModelBase, IDisposable
 
     public ushort Address
     {
-        get => address;
-        set { Set(() => Address, ref address, value); }
+        get; set => Set(() => Address, ref field, value);
     }
 
     public int Speed
     {
-        get => speed;
-        set { Set(() => Speed, ref speed, value); }
+        get; set => Set(() => Speed, ref field, value);
     }
 
     public DecoderDirection Direction
     {
-        get => direction;
-        set { Set(() => Direction, ref direction, value); }
+        get; set => Set(() => Direction, ref field, value);
     }
 
     public int? Quality
     {
-        get => quality;
-        set { Set(() => Quality, ref quality, value); }
+        get; set => Set(() => Quality, ref field, value);
     }
 
     public int? Temperature
     {
-        get => temperature;
-        set { Set(() => Temperature, ref temperature, value); }
+        get; set => Set(() => Temperature, ref field, value);
     }
 
     public int? Container1
     {
-        get => container1;
-        set { Set(() => Container1, ref container1, value); }
+        get; set => Set(() => Container1, ref field, value);
     }
 
     public int? Container2
     {
-        get => container2;
-        set { Set(() => Container2, ref container2, value); }
+        get; set => Set(() => Container2, ref field, value);
     }
 
     public int? Container3
     {
-        get => container3;
-        set { Set(() => Container3, ref container3, value); }
+        get; set => Set(() => Container3, ref field, value);
     }
 
     public double? TrackVoltage
     {
-        get => trackVoltage;
-        set => Set(() => TrackVoltage, ref trackVoltage, value);
+        get;
+        set => Set(() => TrackVoltage, ref field, value);
     }
 
     public DateTime LastUpdate
     {
-        get => lastUpdate;
-        set => Set(() => LastUpdate, ref lastUpdate, value);
+        get;
+        set => Set(() => LastUpdate, ref field, value);
     }
 
     public bool IsAlive
     {
-        get => isAlive;
-        set => Set(()=>IsAlive, ref isAlive, value);
+        get;
+        set => Set(()=>IsAlive, ref field, value);
     }
 
     protected override void OnPropertyChanged(string propertyName)
     {
         base.OnPropertyChanged(propertyName);
 
-        if(propertyName == nameof(LastUpdate) || propertyName == nameof(IsAlive)) { return; }
+        if(propertyName is (nameof(LastUpdate)) or (nameof(IsAlive))) { return; }
 
         LastUpdate = DateTime.Now;
         IsAlive = true;
@@ -115,5 +96,5 @@ public sealed class OccupancyInfo : ModelBase, IDisposable
         resetTimer.Dispose();
     }
 
-    public override string ToString() => $"OccupancyInfo A:{address}";
+    public override string ToString() => $"OccupancyInfo A:{Address}";
 }

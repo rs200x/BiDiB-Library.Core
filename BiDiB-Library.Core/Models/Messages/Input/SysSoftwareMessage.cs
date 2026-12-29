@@ -16,10 +16,10 @@ public class SysSoftwareMessage : BiDiBInputMessage
         if (MessageParameters.Length > 3 && MessageParameters.Length % 3 == 0)
         {
             var subParameters = MessageParameters.Skip(3).ToList();
-            for (int i = 0; i < subParameters.Count / 3; i++)
+            for (var i = 0; i < subParameters.Count / 3; i++)
             {
                 var subIndex = i * 3;
-                subVersions.Add(new[] { subParameters[subIndex+2], subParameters[subIndex+1], subParameters[subIndex] });
+                subVersions.Add([subParameters[subIndex+2], subParameters[subIndex+1], subParameters[subIndex]]);
             }
         }
 

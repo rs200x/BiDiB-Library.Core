@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace org.bidib.Net.Core.Models.Messages.Output;
@@ -15,7 +16,7 @@ public class MultiOutputMessage : BiDiBOutputMessage
     public override string ToString()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"{BiDiBConstants.OutMessagePrefix} {"MULTI_MESSAGE",-25} c:{Messages.Count}");
+        sb.AppendLine(CultureInfo.CurrentCulture, $"{BiDiBConstants.OutMessagePrefix} {"MULTI_MESSAGE",-25} c:{Messages.Count}");
         foreach (var message in Messages)
         {
             sb.AppendLine(message.ToString());

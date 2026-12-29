@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
 using org.bidib.Net.Core.Models.Xml;
@@ -30,12 +31,12 @@ public class Detection
     [JsonIgnore]
     public string IndexHighValue
     {
-        get => IndexHigh.HasValue ? IndexHigh.Value.ToString() : null;
+        get => IndexHigh.HasValue ? IndexHigh.Value.ToString(CultureInfo.CurrentCulture) : null;
         set
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexHigh = int.Parse(value);
+                IndexHigh = int.Parse(value, CultureInfo.CurrentCulture);
             }
         }
     }
@@ -49,12 +50,12 @@ public class Detection
     [JsonIgnore]
     public string IndexLowValue
     {
-        get => IndexLow.HasValue ? IndexLow.Value.ToString() : null;
+        get => IndexLow.HasValue ? IndexLow.Value.ToString(CultureInfo.CurrentCulture) : null;
         set
         {
             if (!string.IsNullOrEmpty(value))
             {
-                IndexLow = int.Parse(value);
+                IndexLow = int.Parse(value, CultureInfo.CurrentCulture);
             }
         }
     }

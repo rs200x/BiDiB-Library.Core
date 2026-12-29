@@ -30,7 +30,7 @@ public class CommandStationPoMAckMessage : BiDiBInputMessage
 
     public byte ManufacturerId { get; }
 
-    public int DecoderAddress => AddressHigh * 256 + AddressLow;
+    public int DecoderAddress => (AddressHigh * 256) + AddressLow;
 
     public override string ToString()
     {
