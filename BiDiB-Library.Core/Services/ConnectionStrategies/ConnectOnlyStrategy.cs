@@ -38,10 +38,7 @@ public class ConnectOnlyStrategy : ConnectionStrategyBase, IConnectionStrategy
 
     public override async Task ConnectAsync(IConnectionConfig connectionConfig)
     {
-        if (connectionConfig == null)
-        {
-            throw new ArgumentNullException(nameof(connectionConfig));
-        }
+        ArgumentNullException.ThrowIfNull(connectionConfig);
 
         await ConnectInternalAsync(connectionConfig);
     }
@@ -62,7 +59,7 @@ public class ConnectOnlyStrategy : ConnectionStrategyBase, IConnectionStrategy
         }
         finally
         {
-            watch.Stop();
+            watch.Stop();            
             logger.LogInformation("Connection process finished after {Time:ss\\.fff}s", watch.Elapsed);
         }
     }

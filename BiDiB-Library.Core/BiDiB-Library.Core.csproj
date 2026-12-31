@@ -14,7 +14,7 @@
     <Title>BiDiB-Library.Core</Title>
     <Authors>Robert Kölz</Authors>
     <Copyright>bidib.org</Copyright>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>

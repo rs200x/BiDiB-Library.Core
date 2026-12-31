@@ -1,18 +1,17 @@
-﻿using System;
-using System.ComponentModel;
-using System.Globalization;
-using System.Net;
-using System.Net.Sockets;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using org.bidib.Net.Core.Controllers.Interfaces;
 using org.bidib.Net.Core.Enumerations;
 using org.bidib.Net.Core.Models;
 using org.bidib.Net.Core.Properties;
 using org.bidib.Net.Core.Utils;
+using System;
+using System.ComponentModel;
+using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading.Tasks;
 
 namespace org.bidib.Net.Core.Controllers;
-
 
 public class SocketController(ILoggerFactory loggerFactory) : SocketController<INetConfig>(loggerFactory);
 
@@ -50,8 +49,9 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
 
         try
         {
-            dnsEndPoint = new DnsEndPoint(config.NetworkHostAddress, config.NetworkPortNumber);
+            dnsEndPoint = new DnsEndPoint(config.NetworkHostAddress, config.NetworkPortNumber, AddressFamily.InterNetwork);
             senderSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            logger.LogInformation("Connect to BiDiB: {ConnectionType} via {EndPoint}",config.ConnectionType, dnsEndPoint);
         }
         catch (Exception e) when (e is SocketException or ArgumentNullException or ArgumentException)
         {
@@ -59,7 +59,6 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
             throw;
         }
     }
-
 
     public override bool SendMessage(byte[] messageBytes, int byteCount)
     {
@@ -74,7 +73,6 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
             var msgToSend = EncodeMessage(messageBytes, byteCount);
             var outMessage = messageBytes.GetDataString();
             rawLogger.LogInformation(">>> {Data}", outMessage);
-            logger.LogInformation(">>> {Data}", outMessage);
             senderSocket.Send(msgToSend);
         }
         catch (Exception e) when (e is SocketException)
@@ -110,7 +108,7 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
             return new ConnectionStateInfo(
                 InterfaceConnectionState.Disconnected,
                 InterfaceConnectionType.SerialOverTcp,
-                string.Format(CultureInfo.CurrentUICulture, Resources.Error_CouldNotConnectToSocket, dnsEndPoint));
+                string.Format(CultureInfo.CurrentCulture, Resources.Error_CouldNotConnectToSocket, dnsEndPoint));
         }
     }
 
@@ -195,7 +193,6 @@ public class SocketController<TConfig> : ConnectionController<TConfig>, ISocketC
         var messageBytes = DecodeMessage(message, messageSize);
         var messageData = messageBytes.GetDataString();
         rawLogger.LogInformation("<<< {Data}", messageData);
-        logger.LogInformation("<<< {Data}", messageData);
         ProcessReceivedData?.Invoke(messageBytes);
     }
 

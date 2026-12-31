@@ -64,7 +64,7 @@ public class SerialPortController : ConnectionController<ISerialPortConfig>, ISe
 
         serialPort.PortName = config.Comport;
         serialPort.BaudRate = config.Baudrate;
-        logger.LogInformation("BiDiB at {PortName} with {BaudRate} Baud", serialPort.PortName, serialPort.BaudRate);
+        logger.LogInformation("Connect to BiDiB: {ConnectionType} at {PortName} with {BaudRate} Baud", config.ConnectionType, serialPort.PortName, serialPort.BaudRate);
     }
 
     private void HandleSerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
